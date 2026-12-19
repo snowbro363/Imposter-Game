@@ -1,0 +1,16 @@
+import type { Game } from '../logic/types'
+import { useWakeLock } from '../../../shared/hooks/useWakeLock'
+import { Timer } from '../../../shared/ui/Timer'
+import { usePrefs } from '../../../shared/prefs'
+
+export function Discussion({ game, next }: { game: Game; next: () => void }) {
+  useWakeLock()
+  const { muted } = usePrefs()
+  return <>
+    <p className="eyebrow">Discussion {game.ballots.length + 1}</p>
+    <h1>Who’s bluffing?</h1>
+    <p>{game.settings.inPerson ? 'Vote in person, then enter the group’s decision when discussion ends.' :
+      'Compare clues and make your case before voting.'}</p>
+    <Timer seconds={game.ballots.length ? 60 : Number(game.settings.minutes)*60} muted={muted} end={next}/>
+  </>
+}

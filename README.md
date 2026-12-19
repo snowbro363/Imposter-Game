@@ -1,17 +1,17 @@
 # Party Games
 
-Choose **Imposter** (3–12 people), **Charades** (4–12 people) or **Reverse Charades** (6–12 people) on the opening screen. All three work on one shared phone. Use **Games** to switch and **How to play** for game-specific instructions. Refreshing always returns to the chooser. The site uses React 18, strict TypeScript, Parcel 2, Framer Motion and plain CSS. All game logic runs in the browser.
+Choose **Imposter** (3–12 people), **Charades** (4–12 people) or **Reverse Charades** (6–12 people) on the opening screen. All three work on one shared phone. Use **Games** to switch and **How to play** for game-specific instructions. Each game has its own address (for example `#/imposter`), so refreshing keeps you in the same game. The site uses React 19, strict TypeScript, Vite, Motion and plain CSS. All game logic runs in the browser, and the site installs as an app and works offline.
 
 ## Run locally
 
-Use Node.js 22.14+ and npm. From the project folder run
+Use Node.js 22.12+ (CI uses 24) and npm. From the project folder run
 
 ```sh
 npm install
-npm start
+npm run dev
 ```
 
-Open the URL Parcel prints, usually [localhost:1234](http://localhost:1234). Use the same phone for the entire game. To test on another device, open the deployed HTTPS site on that device.
+Open the URL Vite prints, usually [localhost:5173](http://localhost:5173). Use the same phone for the entire game. To test on another device, open the deployed HTTPS site on that device.
 
 ## Check and build
 
@@ -22,15 +22,15 @@ npm test
 npm run build
 ```
 
-Node’s built-in test runner loads TypeScript through tsx. The production command writes a complete static site to `dist/`. Serve that directory over HTTP or HTTPS. Parcel uses relative URLs for bundled assets, so a project subdirectory works without a router or rewrite rules. Nunito loads via a Google Fonts link with local system fallbacks.
+Tests run in Vitest with jsdom and Testing Library (`npm run test:watch` while developing). The production command writes a complete static site to `dist/`, including the web app manifest and a service worker that precaches every asset. `npm run preview` serves that build locally. Vite uses relative URLs (`base: './'`), so a project subdirectory works without rewrite rules. The Nunito variable font is bundled from Fontsource, so nothing loads from Google.
 
-Commit `package-lock.json`. The npm override for `@lezer/lr` pins a version compatible with Parcel’s JSON source-map reader. A newer transitive version rejected the reader’s JSON dialect during the build.
+Commit `package-lock.json`. To regenerate the PNG app icons after changing `public/ghost.svg`, run `npx pwa-assets-generator`.
 
 ## Deploy to GitHub Pages
 
-1. Put the project files at the root of a GitHub repository and include the lockfile and `.github/workflows/deploy.yml`. Leave `node_modules/`, `.parcel-cache/` and `dist/` out of Git.
+1. Put the project files at the root of a GitHub repository and include the lockfile and `.github/workflows/deploy.yml`. Leave `node_modules/` and `dist/` out of Git.
 2. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
-3. Push to `main`, or run **Deploy Imposter to Pages** manually from **Actions**. The workflow runs `npm ci`, checks the code, tests the game, builds the site and uploads only `dist/`. A separate job deploys the artifact.
+3. Push to `main`, or run **Deploy Party Games to Pages** manually from **Actions**. The workflow runs `npm ci`, checks the code, tests the game, builds the site and uploads only `dist/`. A separate job deploys the artifact.
 4. Open the URL in the deployment summary, typically `https://<owner>.github.io/<repo>/`. See [GitHub’s Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) for repository setup.
 
 ## Charades
@@ -54,7 +54,7 @@ One guesser watches their teammates act out prompts. The game takes its core rul
 4. Pause to conceal the prompt, resume or end the turn early. Leaving the tab pauses the turn. When time expires the card disappears and a recap shows the score.
 5. Both teams get one turn per round. Guessers rotate independently, wrapping around smaller teams. Highest total wins after equal turns. Equal totals are a draw. **Play again** resets the match and shuffles a new deck.
 
-The six packs in [src/data/charades.ts](src/data/charades.ts) include 150 actions, scenes and silly situations plus 150 playable words drawn from Animals, Occupations and Sports. The deck cycles only after every selected prompt has appeared. The match reducer is in [src/state/charades.ts](src/state/charades.ts).
+The six packs in [src/content/prompts/charades.ts](src/content/prompts/charades.ts) include 150 actions, scenes and silly situations plus 150 playable words for Animals, Occupations and Sports. Charades keeps its own copies of these words, so Imposter word-bank edits never change the Charades decks. The deck cycles only after every selected prompt has appeared. Both Charades games run on the shared two-team turn engine in [src/shared/engines/teamTurns.ts](src/shared/engines/teamTurns.ts).
 
 ## Imposter
 
@@ -75,11 +75,34 @@ Tap the music note to open the [Littleroot Town video](https://www.youtube.com/w
 
 Music is opt-in each time the page loads. It requires internet access and YouTube playback availability. The game only connects to YouTube when you open the player or follow the link. No music file is bundled.
 
+## Project structure
+
+```
+src/
+  main.tsx            entry: fonts, global styles, service worker
+  app/                shell: header, dialogs, music, hash routing, game chooser
+    registry.ts       the one list of games shown on the chooser
+  shared/             code any game can use
+    ui/               Button, Icon, Modal, Timer, Ghost art, PassScreen (tap-to-reveal card)
+    hooks/            useTimer, useWakeLock, usePersisted
+    audio/            sound cues and a look-ahead beat scheduler with synth drums
+    lib/              seeded RNG, shuffle, no-repeat "bag" draws with saved history, text matching
+    engines/          two-team timed-turn reducer
+    prefs.tsx         shared sound and 18+ preferences
+  games/<id>/         one folder per game: index (GameDefinition), logic, components, rules, CSS
+  content/            word banks and prompt decks, typed by content/schema.ts
+tests/                mirrors src/
+```
+
+### Add a game
+
+Create `src/games/<id>/index.ts(x)` exporting a `GameDefinition` (see [src/app/types.ts](src/app/types.ts)): its name, player range, chooser art, rules, and a `useGame` hook that returns the current screen plus a few flags the shell needs. Add it to [src/app/registry.ts](src/app/registry.ts). Keep randomness outside reducers (draw decks before dispatching), use `PassScreen` for anything secret, and filter content through the shared 18+ preference.
+
 ## Architecture and privacy
 
-`src/state/gameReducer.ts` handles phase transitions, votes and scores. Random draws happen before dispatch. Fisher–Yates shuffles the roster, and each selected word has equal weight. The shared screen uses a tap-to-flip card to support touch, mouse and keyboard. Hidden cards contain no role text in the DOM.
+`src/games/imposter/logic/reducer.ts` handles phase transitions, votes and scores. Random draws happen before dispatch. Fisher–Yates shuffles the roster, and each selected word has equal weight. The shared screen uses a tap-to-flip card to support touch, mouse and keyboard. Hidden cards contain no role text in the DOM.
 
-Each game saves its last valid setup separately in localStorage. The sound preference is shared. If storage is blocked, play continues in memory. Refreshing ends the game and resets session scores. This is a shared-device party game. Players with browser developer tools can inspect client-side state.
+Each game saves its last valid setup separately in localStorage. The sound and 18+ preferences are shared by every game. Imposter session scores live in sessionStorage, so they survive a refresh but reset when the tab closes. If storage is blocked, play continues in memory. Refreshing ends a match in progress and returns to that game's setup. This is a shared-device party game. Players with browser developer tools can inspect client-side state.
 
 The timer uses a deadline to avoid accumulating drift. Screen wake locks, vibration and Web Audio cues depend on browser support and permissions. Wake lock requires a secure context. The header speaker toggles all sound effects, including the countdown. Web Audio generates the effects locally. Card flips sound identical for both roles, and every confirmed vote makes the same sound. Reduced-motion preferences disable decorative CSS animation and limit animated transitions.
 
@@ -96,20 +119,19 @@ Open **Browse all** to choose individual categories or select a whole group. The
 
 ### Add a category
 
-In [src/data/words.ts](src/data/words.ts), find the appropriate group in `categoryGroups` and insert an object into its `categories` array. Give it a unique, stable ID, an emoji, a bright accent color and at least 50 entries. Keep categories and answers in alphabetical order within their lists. For example, start with this shape and fill out the list.
+Create `src/content/words/<id>.ts` exporting a `Category` (see [src/content/schema.ts](src/content/schema.ts)), then import it in [src/content/words/index.ts](src/content/words/index.ts) and add it to a group in `categoryGroups`. Give it a unique, stable ID, an emoji, a bright accent color, an `audience` (`'all'`, or `'adult'` for 18+ content) and at least 50 entries, each with a `level` from 1 (easy) to 3 (hard). Keep categories and answers in alphabetical order within their lists. For example, start with this shape and fill out the list.
 
 ```ts
-{
-  id: 'instruments',
-  name: 'Musical Instruments',
-  emoji: '🎷',
-  color: '#79d9fa',
+import type { Category } from '../schema'
+
+export const instruments: Category = {
+  id: 'instruments', name: 'Musical Instruments', emoji: '🎷', color: '#79d9fa', audience: 'all',
   words: [
-    { word: 'Accordion', hint: 'Expanding folds' },
-    { word: 'Banjo', hint: 'Bright plucked sound' },
+    { word: 'Accordion', hint: 'Expanding folds', level: 2 },
+    { word: 'Banjo', hint: 'Bright plucked sound', level: 2 },
     // Add at least 48 more entries.
   ],
 },
 ```
 
-Keep each hint to 1–4 words and avoid including the answer. Each answer must be unique across all groups. Run `npm test` to check the data. The picker and the game use the same category lists. The five initial shortcuts are defined in [CategoryPicker.tsx](src/components/CategoryPicker.tsx).
+Keep each hint to 1–4 words and avoid including the answer. Each answer must be unique across all groups. Run `npm test` to check the data. The picker and the game use the same category lists. The five initial shortcuts are defined in [CategoryPicker.tsx](src/games/imposter/components/CategoryPicker.tsx).

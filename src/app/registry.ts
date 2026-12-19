@@ -1,0 +1,15 @@
+import { charades, reverseCharades } from '../games/charades'
+import { imposter } from '../games/imposter'
+import type { GameDefinition } from './types'
+
+/**
+ * Every game on the chooser, in display order. To add a game, build it under src/games/<id>/ with
+ * an index exporting a GameDefinition, then add one line here.
+ */
+export const games: GameDefinition[] = [
+  imposter,
+  charades,
+  reverseCharades,
+]
+
+export const gameIds = games.map(game => game.id)

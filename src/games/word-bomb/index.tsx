@@ -1,7 +1,5 @@
 import type { GameDefinition } from '../../app/types'
 import { BombArt } from './Art'
-import { WordBombRules } from './Rules'
-import { useWordBomb } from './useWordBomb'
 import './word-bomb.css'
 
 export const wordBomb: GameDefinition = {
@@ -12,7 +10,9 @@ export const wordBomb: GameDefinition = {
   theme: 'word-bomb',
   card: 'fuse',
   Art: BombArt,
-  Rules: WordBombRules,
   quitMessage: 'This match will end. Your players and settings will stay.',
-  useGame: useWordBomb,
+  load: async () => {
+    const [{ useWordBomb }, { WordBombRules }] = await Promise.all([import('./useWordBomb'), import('./Rules')])
+    return { useGame: useWordBomb, Rules: WordBombRules }
+  },
 }

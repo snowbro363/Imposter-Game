@@ -1,7 +1,5 @@
 import type { GameDefinition } from '../../app/types'
 import { NooArt } from './Art'
-import { NooKnowRules } from './NooKnow'
-import { useNooKnow } from './useNooKnow'
 import './forehead.css'
 
 export const nooKnow: GameDefinition = {
@@ -12,7 +10,9 @@ export const nooKnow: GameDefinition = {
   theme: 'forehead',
   card: 'noo',
   Art: NooArt,
-  Rules: NooKnowRules,
   quitMessage: 'This match will end. Your players and settings will stay.',
-  useGame: useNooKnow,
+  load: async () => {
+    const [{ useNooKnow }, { NooKnowRules }] = await Promise.all([import('./useNooKnow'), import('./NooKnow')])
+    return { useGame: useNooKnow, Rules: NooKnowRules }
+  },
 }

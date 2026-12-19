@@ -1,7 +1,5 @@
 import type { GameDefinition } from '../../app/types'
 import { Mascots } from '../../shared/ui/Background'
-import { ImposterRules } from './Rules'
-import { useImposter } from './useImposter'
 import './imposter.css'
 
 export const imposter: GameDefinition = {
@@ -12,7 +10,9 @@ export const imposter: GameDefinition = {
   theme: 'imposter',
   card: 'bluff',
   Art: Mascots,
-  Rules: ImposterRules,
   quitMessage: 'Your settings and scores will stay. Any unfinished round will end.',
-  useGame: useImposter,
+  load: async () => {
+    const [{ useImposter }, { ImposterRules }] = await Promise.all([import('./useImposter'), import('./Rules')])
+    return { useGame: useImposter, Rules: ImposterRules }
+  },
 }

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { CategoryPicker } from './CategoryPicker'
 import { playSound } from '../../../shared/audio/sounds'
 import { historyKey, maxSpies, spyCount, validate, wordId, wordPool } from '../logic/reducer'
@@ -7,6 +7,9 @@ import { clearHistory, readHistory } from '../../../shared/lib/bag'
 import { Ghost, Mascots, Spark } from '../../../shared/ui/Background'
 import { Button, Icon } from '../../../shared/ui/UI'
 import { usePrefs } from '../../../shared/prefs'
+import { AdultToggle } from '../../../shared/ui/AdultToggle'
+import { categories as allCategories } from '../../../content/words'
+import { defaults } from '../logic/reducer'
 
 interface Props {
   settings: Settings
@@ -33,7 +36,13 @@ export function Setup({ settings: s, update, start }: Props) {
   // Bumped after clearing the word history so the count below re-reads it.
   const [, setCleared] = useState(0)
   const words = wordsLeft(s)
-  const { muted } = usePrefs()
+  const { muted, adultContent } = usePrefs()
+  // Turning 18+ off (here or in another game) drops any After Dark categories from the selection.
+  useEffect(() => {
+    if (adultContent) return
+    const allowed = s.categories.filter(id => allCategories.find(c => c.id === id)?.audience === 'all')
+    if (allowed.length !== s.categories.length) update({ ...s, categories: allowed.length ? allowed : defaults.categories })
+  }, [adultContent, s, update])
   function change(patch: Partial<Settings>) {
     const typingName = patch.names?.length === s.names.length
     if (!typingName && !(custom && patch.minutes !== undefined)) playSound('tap', muted)
@@ -164,6 +173,7 @@ export function Setup({ settings: s, update, start }: Props) {
           <p className="note">{s.hints === 'none' ? 'Imposters get only the category.' :
             (s.hints === 'vague' ? 'Imposters get a vague hint.' : 'Imposters get a clearer hint.') +
             (s.taglish ? ' Taglish hints are used where a word has one.' : '')}</p>
+          <AdultToggle label="18+ categories"/>
           <div className="row history">
             <p className="note" aria-live="polite">{words.left.toLocaleString('en')} of {words.total.toLocaleString('en')} words not played yet</p>
             <Button className="reset" onClick={() => {

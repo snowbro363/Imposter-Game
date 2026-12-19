@@ -19,11 +19,11 @@ describe('shell', () => {
     for (const game of games) expect(screen.getByRole('button', { name: 'Play ' + game.name })).toBeTruthy()
   })
 
-  test('the URL keeps the open game across a reload', () => {
+  test('the URL keeps the open game across a reload', async () => {
     history.replaceState(null, '', '/#/imposter')
     renderApp()
     expect(screen.getByRole('button', { name: 'Choose a game' })).toBeTruthy()
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Imposter')
+    expect((await screen.findByRole('heading', { level: 1, name: /Imposter/ })).textContent).toContain('Imposter')
   })
 
   test('sound preference is shared and persisted', () => {
@@ -38,6 +38,15 @@ describe('secrets', () => {
   test('a closed pass card holds no secret text', () => {
     render(<PassScreen player="Ana" ghost={0} done={() => {}} secret={() => <b>Mango</b>}/>)
     expect(document.body.textContent).not.toContain('Mango')
+  })
+
+  test('turning 18+ off drops After Dark picks from Imposter', async () => {
+    const adult = categories.find(c => c.audience === 'adult')!
+    localStorage.setItem('imposter.settings.v1', JSON.stringify({ categories: ['animals', adult.id] }))
+    history.replaceState(null, '', '/#/imposter')
+    renderApp()
+    await screen.findByRole('heading', { level: 1, name: /Imposter/ })
+    expect(JSON.parse(localStorage.getItem('imposter.settings.v1')!).categories).toEqual(['animals'])
   })
 
   test('18+ categories stay hidden until the gate is on', () => {

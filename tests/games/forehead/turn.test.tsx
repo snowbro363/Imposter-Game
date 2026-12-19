@@ -2,6 +2,8 @@ import { afterEach, expect, test, vi } from 'vitest'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { MotionGlobalConfig } from 'motion/react'
 import { App } from '../../../src/app/App'
+import { loadGame } from '../../../src/app/useGameModule'
+import { games } from '../../../src/app/registry'
 import { PrefsProvider } from '../../../src/shared/prefs'
 
 // Advance in small steps so React renders between timers.
@@ -15,6 +17,8 @@ afterEach(() => {
 })
 
 test('a turn plays with the tap zones and ends in a recap', async () => {
+  // Games load on demand; fetch this one before fake timers take over.
+  await loadGame(games.find(g => g.id === 'noo-know')!)
   MotionGlobalConfig.skipAnimations = true
   vi.useFakeTimers()
   localStorage.setItem('party.prefs.v1', JSON.stringify({ muted: true, adultContent: false }))

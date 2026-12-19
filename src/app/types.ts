@@ -34,10 +34,20 @@ export interface GameDefinition {
   theme: string
   /** Class on the chooser card. */
   card: string
+  /** Chooser art. Loaded with the chooser, so keep it light: no game logic or content imports. */
   Art: ComponentType
-  Rules: ComponentType
   /** Shown when leaving a match in progress. */
   quitMessage: string
+  /**
+   * The game's code and content, loaded the first time the game opens so the chooser stays small.
+   * Use a dynamic import, e.g. `load: async () => { const m = await import('./module'); … }`.
+   */
+  load: () => Promise<GameModule>
+}
+
+/** The lazily loaded part of a game. */
+export interface GameModule {
+  Rules: ComponentType
   /** A React hook: called once per render while this game is open. */
   useGame: (context: GameContext) => GameController
 }

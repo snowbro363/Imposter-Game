@@ -1,10 +1,17 @@
-import type { GameContext, GameDefinition } from '../../app/types'
+import type { GameContext, GameDefinition, GameModule } from '../../app/types'
+import type { CharadesVariant } from '../../content/prompts/charades'
 import { MimeArt, PerformersArt } from './Art'
-import { CharadesRules } from './Charades'
-import { useCharades } from './useCharades'
 import './charades.css'
 
 const quitMessage = 'This match will end. Your team names and settings will stay.'
+
+async function load(variant: CharadesVariant): Promise<GameModule> {
+  const [{ useCharades }, { CharadesRules }] = await Promise.all([import('./useCharades'), import('./Charades')])
+  return {
+    useGame: (context: GameContext) => useCharades(variant, context),
+    Rules: () => <CharadesRules variant={variant}/>,
+  }
+}
 
 export const charades: GameDefinition = {
   id: 'charades',
@@ -14,9 +21,8 @@ export const charades: GameDefinition = {
   theme: 'charades classic',
   card: 'classic',
   Art: MimeArt,
-  Rules: () => <CharadesRules variant="classic"/>,
   quitMessage,
-  useGame: (context: GameContext) => useCharades('classic', context),
+  load: () => load('classic'),
 }
 
 export const reverseCharades: GameDefinition = {
@@ -27,7 +33,6 @@ export const reverseCharades: GameDefinition = {
   theme: 'charades reverse',
   card: 'act',
   Art: PerformersArt,
-  Rules: () => <CharadesRules variant="reverse"/>,
   quitMessage,
-  useGame: (context: GameContext) => useCharades('reverse', context),
+  load: () => load('reverse'),
 }

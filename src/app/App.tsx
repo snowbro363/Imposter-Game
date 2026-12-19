@@ -7,7 +7,8 @@ import { GameChooser } from './GameChooser'
 import { MusicPlayer } from './MusicPlayer'
 import { games, gameIds } from './registry'
 import { Stage } from './Stage'
-import type { GameDefinition } from './types'
+import type { GameModule } from './types'
+import { loadGame, useGameModule } from './useGameModule'
 import { useRoute } from './useRoute'
 
 interface Status { atSetup: boolean; finished: boolean }
@@ -16,11 +17,11 @@ interface Status { atSetup: boolean; finished: boolean }
  * Mounts the open game. Keyed by game id in App, so each game's hooks run in a stable order and a
  * game's in-memory match ends when you leave it. Settings and session scores persist in storage.
  */
-function GameHost({ game, paused, home, onStatus, registerSetup }: {
-  game: GameDefinition; paused: boolean; home: () => void
+function GameHost({ module, paused, home, onStatus, registerSetup }: {
+  module: GameModule; paused: boolean; home: () => void
   onStatus: (status: Status) => void; registerSetup: (toSetup: () => void) => void
 }) {
-  const controller = game.useGame({ paused, home })
+  const controller = module.useGame({ paused, home })
   const { atSetup, finished } = controller
   useLayoutEffect(() => registerSetup(controller.toSetup))
   useLayoutEffect(() => onStatus({ atSetup, finished }), [atSetup, finished, onStatus])
@@ -34,6 +35,7 @@ export function App() {
   const { muted, update } = usePrefs()
   const [route, navigate] = useRoute(gameIds)
   const game = games.find(g => g.id === route)
+  const loading = useGameModule(game)
   const [status, setStatus] = useState<Status>({ atSetup: true, finished: false })
   const [modal, setModal] = useState<'rules' | 'quit' | 'games' | null>(null)
   const [music, setMusic] = useState(false)
@@ -76,17 +78,25 @@ export function App() {
     </header>
     {music && <MusicPlayer home={atSetup}/>}
     <main id="main" tabIndex={-1} className={game ? game.theme : 'lobby'}>
-      {game ? <GameHost key={game.id} game={game} paused={modal !== null} home={showGames}
-        onStatus={setStatus} registerSetup={registerSetup}/>
+      {game ? loading && 'module' in loading
+        ? <GameHost key={game.id} module={loading.module} paused={modal !== null} home={showGames}
+          onStatus={setStatus} registerSetup={registerSetup}/>
+        : <div className="panel stage" role="status">
+          {loading ? <>
+            <h1>Couldn’t load {game.name}</h1>
+            <p>Check your connection and try again.</p>
+            <Button className="primary" onClick={() => location.reload()}>Try again</Button>
+          </> : <p>Loading {game.name}…</p>}
+        </div>
         : <Stage screenKey="menu" instantExit={false} className="game-menu">
-          <GameChooser games={games} choose={id => {
+          <GameChooser games={games} preload={loadGame} choose={id => {
             playSound('tap', muted)
             navigate(id)
           }}/>
         </Stage>}
     </main>
-    {modal === 'rules' && game && <Modal title="How to play" close={() => setModal(null)}>
-      <game.Rules/>
+    {modal === 'rules' && game && loading && 'module' in loading && <Modal title="How to play" close={() => setModal(null)}>
+      <loading.module.Rules/>
       <Button className="primary" onClick={() => setModal(null)}>Got it</Button>
     </Modal>}
     {(modal === 'quit' || modal === 'games') && game &&

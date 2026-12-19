@@ -1,6 +1,6 @@
 # Party Games
 
-Choose **Imposter** (3–12 people), **Charades** (4–12 people) or **Reverse Charades** (6–12 people) on the opening screen. All three work on one shared phone. Use **Games** to switch and **How to play** for game-specific instructions. Each game has its own address (for example `#/imposter`), so refreshing keeps you in the same game. The site uses React 19, strict TypeScript, Vite, Motion and plain CSS. All game logic runs in the browser, and the site installs as an app and works offline.
+Choose **Imposter** (3–12 people), **Charades** (4–12 people), **Reverse Charades** (6–12 people), **Noo Know!** (3–12 people) or **Pasabog** (3–12 people) on the opening screen. All five work on one shared phone. Use **Games** to switch and **How to play** for game-specific instructions. Each game has its own address (for example `#/imposter`), so refreshing keeps you in the same game. The site uses React 19, strict TypeScript, Vite, Motion and plain CSS. All game logic runs in the browser, and the site installs as an app and works offline.
 
 ## Run locally
 
@@ -58,16 +58,29 @@ The six packs in [src/content/prompts/charades.ts](src/content/prompts/charades.
 
 ## Imposter
 
-- Edit the names, choose one or more categories, then set the discussion time, loops and imposter count. **Random** selects one category. The pencil sets a custom time of 1–60 whole minutes. Names must be distinct ignoring case and surrounding spaces.
-- Auto assigns one imposter for 3–5 people and two for 6–12. Manual selection allows up to `floor((players - 1) / 2)`. Removing players resets an impossible override to Auto.
-- Each player taps to flip their own card, then taps **Got it, hide** before passing the phone. Tapping the card again or leaving the tab hides its contents. Only crew members see the word. Imposters see the category and a short hint.
-- A random player starts. Follow the roster in order, wrapping around. Everyone gives one spoken clue per loop. Discuss after all loops.
-- Choose **On phone** for private voting or **In person** to skip the handoffs. With in-person voting, choose the player voted out or **It’s a tie**, then tap **Confirm result**. Only the group decision is recorded. Phone voting excludes the voter and eliminated players and stores aggregate counts.
-- You can switch methods on the first handoff or the in-person result screen before voting starts. This changes only that ballot. The setup preference applies again to follow-up discussions and replays.
-- A tie immediately awards the game to the imposters. Otherwise the highest vote count eliminates one player. An eliminated imposter can steal the game with one word guess. The check trims whitespace, ignores case and allows one inserted, deleted or replaced character. Skipping forfeits the guess.
-- In a single-imposter game a wrong elimination ends the round. In a game that started with multiple imposters, a wrong elimination allows play to continue if at least two crew remain per active imposter. The eliminated player sits out. This same rule covers manual counts above two.
-- After an unsuccessful guess, the crew wins if all imposters are out. If play continues, the remaining players get one minute to discuss and vote again on the same word.
-- Each winning team member earns one point, including eliminated teammates. Session totals use trimmed, case-insensitive names. **Play again** keeps the settings and draws a different word and imposter lineup. **Back to setup** keeps the scores for the tab session.
+- Edit the names, choose one or more categories, then set the discussion time, loops, imposter count, voting method, tie rule, difficulty and hint level. **Random** selects one category. The pencil sets a custom time of 1–60 whole minutes. Names must be distinct ignoring case and surrounding spaces.
+- Auto assigns one imposter for 3–6 people and two for 7–12. Manual selection allows up to `floor((players - 1) / 2)`. Players who were imposter in recent rounds are less likely to be picked again, and the same lineup is never dealt twice in a row.
+- **No repeat words:** each category remembers which words were played, across visits. A word comes back only after every word in the selected categories (and difficulty) has been played. **Reset word history** starts over sooner.
+- **Difficulty** filters by word level: Easy (well known), Mixed (all) or Hard (less common). **Imposter hint** gives imposters no hint, a vague hint or a clearer one; **Taglish hints** use a Tagalog/Taglish hint where the word has one.
+- Each player taps to flip their own card, then taps **Got it, hide** before passing the phone. Tapping the card again or leaving the tab hides its contents. Hidden cards contain no secret text in the page.
+- A random crew member gives the first clue, never an imposter. Follow the roster in order, wrapping around. Everyone gives one spoken clue per loop. Discuss after all loops.
+- Choose **On phone** for private voting or **In person** to enter the group's decision once. You can switch methods before a ballot starts.
+- **Ties:** with **Revote** (default) the tied players face one revote, and a second tie gives imposters the win. With **Imposters win**, any tie does.
+- An eliminated imposter can steal the game with one word guess. The check ignores case, accents, punctuation and a leading "the/a/an", accepts listed alternative spellings, and forgives one typo for 5–8 letters and two for 9+. Short words must be exact.
+- In a single-imposter game a wrong elimination ends the round. With multiple imposters, play continues if at least two crew remain per active imposter, and the remaining players get one minute to discuss and vote again.
+- Each winning team member earns one point. Session scores survive a refresh but reset when the tab closes.
+
+## Noo Know!
+
+A forehead guessing game. The guesser holds the phone on their forehead in landscape while the group shouts clues. Tilt the phone down for **Correct** and up to **Pass**. The large tap zones on screen do the same on phones without motion sensors, or when motion access is declined. iPhones ask for motion permission when a turn starts.
+
+Play as two teams or free-for-all. Turns last 60 or 90 seconds after a 3-2-1 lead-in, and the recap lists every correct and passed card. Decks mix easy Imposter categories with packs made for acting out and Pinoy icons. Cards don't repeat across games until a pack runs out.
+
+## Pasabog
+
+A hot-potato word game. A prompt appears ("Something sold in a sari-sari store"). Say a valid answer out loud, tap **Pass** and hand the phone on before the hidden fuse runs out. The fuse lasts 15–45 seconds, ticking faster as it burns. Whoever holds the phone at the boom gets a strike; **Wrong holder?** moves it. Players with all their strikes are out, and the last one standing wins.
+
+**Quick Three** mode: each player gets a prompt like "Name 3 Jollibee menu items" and five seconds. The group taps **Got it** or **Missed**. First to the target score wins, or play a set number of rounds.
 
 ## Music
 
@@ -96,7 +109,7 @@ tests/                mirrors src/
 
 ### Add a game
 
-Create `src/games/<id>/index.ts(x)` exporting a `GameDefinition` (see [src/app/types.ts](src/app/types.ts)): its name, player range, chooser art, rules, and a `useGame` hook that returns the current screen plus a few flags the shell needs. Add it to [src/app/registry.ts](src/app/registry.ts). Keep randomness outside reducers (draw decks before dispatching), use `PassScreen` for anything secret, and filter content through the shared 18+ preference.
+Create `src/games/<id>/index.ts(x)` exporting a `GameDefinition` (see [src/app/types.ts](src/app/types.ts)): its name, player range, chooser art, and a `load` function that dynamically imports the rest. The loaded module provides the rules and a `useGame` hook that returns the current screen plus a few flags the shell needs. Loading on demand keeps the first download small; the service worker still precaches every game for offline play. Add it to [src/app/registry.ts](src/app/registry.ts). Keep randomness outside reducers (draw decks before dispatching), use `PassScreen` for anything secret, and filter content through the shared 18+ preference.
 
 ## Architecture and privacy
 
@@ -108,14 +121,16 @@ The timer uses a deadline to avoid accumulating drift. Screen wake locks, vibrat
 
 ## Imposter word bank
 
-Open **Browse all** to choose individual categories or select a whole group. The count shows the size of the selected pool without revealing answers. Each category has 50 entries.
+Open **Browse all** to choose individual categories or select a whole group. The count shows the size of the selected pool without revealing answers. The bank has 39 categories and 2,167 answers; every category has at least 50. The After Dark group appears only after someone turns on **18+ categories** and confirms everyone playing is an adult. Turning it off removes those categories from the selection.
 
 | Group | Categories |
 | --- | --- |
-| Everyday life | Everyday Objects, Food & Drinks, Occupations, Pinoy Life, School Life |
-| Around the world | Animals, Famous Places & Landmarks, Nature & Plants, Sports, Travel & Transport |
-| Entertainment | Anime & Manga, Movies, Music & Artists, TV Shows & Cartoons, Video Games |
+| Everyday life | Brands & Logos, Everyday Objects, Fashion & Beauty, Fast Food & Snacks, Food & Drinks, Holidays & Celebrations, Occupations, School Life |
+| Pinoy favorites | Kakanin & Pinoy Desserts, OPM & Pinoy Artists, Paskong Pinoy, PH Places & Provinces, Pinoy Gen-Z Slang, Pinoy Life, Teleserye & PH TV |
+| Around the world | Animals, Countries, Famous Places & Landmarks, Nature & Plants, Science & Space, Sports, Travel & Transport |
+| Entertainment | Anime & Manga, Board & Card Games, Fantasy & Mythology, K-pop & K-drama, Movies, Music & Artists, Superheroes & Villains, TV Shows & Cartoons, Video Games |
 | Internet & nostalgia | Internet Culture & Slang, Internet Memes, Social Media & Apps, Trends & Viral Moments, Y2K & 2000s Nostalgia |
+| After Dark (18+) | Awkward Adult Moments, Dating & Romance, Nightlife & Inuman |
 
 ### Add a category
 
@@ -127,11 +142,11 @@ import type { Category } from '../schema'
 export const instruments: Category = {
   id: 'instruments', name: 'Musical Instruments', emoji: '🎷', color: '#79d9fa', audience: 'all',
   words: [
-    { word: 'Accordion', hint: 'Expanding folds', level: 2 },
-    { word: 'Banjo', hint: 'Bright plucked sound', level: 2 },
+    { word: 'Accordion', hint: 'Expanding folds', clue: 'Squeezebox keys', level: 2 },
+    { word: 'Banjo', hint: 'Bright plucked sound', clue: 'Bluegrass strings', level: 2 },
     // Add at least 48 more entries.
   ],
 },
 ```
 
-Keep each hint to 1–4 words and avoid including the answer. Each answer must be unique across all groups. Run `npm test` to check the data. The picker and the game use the same category lists. The five initial shortcuts are defined in [CategoryPicker.tsx](src/games/imposter/components/CategoryPicker.tsx).
+Keep each `hint` (vague), `clue` (clearer) and `tl` (Taglish) to 1–4 words, never containing any word of the answer. Add `aliases` for other accepted spellings. Each answer must be unique across all groups. Run `npm test` to check the data. The picker and the game use the same category lists. The five initial shortcuts are defined in [CategoryPicker.tsx](src/games/imposter/components/CategoryPicker.tsx).

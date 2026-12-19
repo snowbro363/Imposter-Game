@@ -27,3 +27,11 @@ dialog.library { width:min(94%,680px); max-height:90vh; max-height:90dvh; overfl
   .chip { position:relative; flex-direction:column; gap:4px }
   .chip svg { position:absolute; right:6px; top:6px }
 }
+.words .history { gap:8px; flex-wrap:wrap; margin-top:2px }
+.words .history .note { margin:0 }
+.words .reset { color:var(--purple); font-size:14px; font-weight:800; min-height:40px; padding:0 4px }
+.segments[aria-labelledby=tie] button { min-width:80px }
+.segments button:disabled { opacity:.45 }
+.tied { border:0; padding:0; margin:14px 0 4px; min-width:0 }
+.tied legend { padding:0; margin-bottom:8px; font-weight:800 }
+.tied .chips { margin-top:0 }

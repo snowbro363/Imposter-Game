@@ -1,8 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { CategoryPicker } from './CategoryPicker'
 import { playSound } from '../../../shared/audio/sounds'
-import { maxSpies, spyCount, validate } from '../logic/reducer'
-import type { Settings } from '../logic/types'
+import { historyKey, maxSpies, spyCount, validate, wordId, wordPool } from '../logic/reducer'
+import type { Difficulty, HintLevel, Settings, TieRule } from '../logic/types'
+import { clearHistory, readHistory } from '../../../shared/lib/bag'
 import { Ghost, Mascots, Spark } from '../../../shared/ui/Background'
 import { Button, Icon } from '../../../shared/ui/UI'
 import { usePrefs } from '../../../shared/prefs'
@@ -14,10 +15,24 @@ interface Props {
 }
 
 const presets = ['1', '2', '3', '5', '7', '10']
+const difficultyLabels: Record<Difficulty, string> = { easy: 'Easy', mixed: 'Mixed', hard: 'Hard' }
+const hintLabels: Record<HintLevel, string> = { none: 'None', vague: 'Vague', clear: 'Clear' }
+const tieLabels: Record<TieRule, string> = { revote: 'Revote', imposters: 'Imposters win' }
+
+/** How many words the next rounds can still deal before the history starts over. */
+function wordsLeft(s: Settings) {
+  const { items, fallback } = wordPool(s)
+  const used = new Set(s.categories.flatMap(id => readHistory(historyKey(id))))
+  const left = items.filter(i => !used.has(wordId(i.category, i.secret.word))).length
+  return { left, total: items.length, fallback }
+}
 
 export function Setup({ settings: s, update, start }: Props) {
   const [custom, setCustom] = useState(!presets.includes(s.minutes))
   const [tip, setTip] = useState(false)
+  // Bumped after clearing the word history so the count below re-reads it.
+  const [, setCleared] = useState(0)
+  const words = wordsLeft(s)
   const { muted } = usePrefs()
   function change(patch: Partial<Settings>) {
     const typingName = patch.names?.length === s.names.length
@@ -112,6 +127,51 @@ export function Setup({ settings: s, update, start }: Props) {
             </div>
           </div>
           {s.inPerson && <p className="note">Skip private ballots. Enter the group’s decision once after discussion.</p>}
+          <div className="setting">
+            <div className="label" id="tie"><Icon name="users"/>Tie vote</div>
+            <div className="segments" role="group" aria-labelledby="tie">
+              {(Object.keys(tieLabels) as TieRule[]).map(rule => <Button key={rule} aria-pressed={s.tieRule === rule}
+                onClick={() => change({ tieRule: rule })}>{tieLabels[rule]}</Button>)}
+            </div>
+          </div>
+          <p className="note">{s.tieRule === 'revote' ? 'A tie means one revote between the tied players. A second tie gives the imposters the win.'
+            : 'Any tie gives the imposters the win.'}</p>
+        </section>
+        <section className="panel rules words">
+          <h2><Icon name="spy" size={24}/>Words and hints</h2>
+          <div className="setting">
+            <div className="label" id="difficulty"><Icon name="sliders"/>Difficulty</div>
+            <div className="segments" role="group" aria-labelledby="difficulty">
+              {(Object.keys(difficultyLabels) as Difficulty[]).map(d => <Button key={d} aria-pressed={s.difficulty === d}
+                onClick={() => change({ difficulty: d })}>{difficultyLabels[d]}</Button>)}
+            </div>
+          </div>
+          {words.fallback && <p className="note">No {difficultyLabels[s.difficulty]} words in these categories yet, so rounds use Mixed.</p>}
+          <div className="setting">
+            <div className="label" id="hints"><Icon name="help"/>Imposter hint</div>
+            <div className="segments" role="group" aria-labelledby="hints">
+              {(Object.keys(hintLabels) as HintLevel[]).map(h => <Button key={h} aria-pressed={s.hints === h}
+                onClick={() => change({ hints: h })}>{hintLabels[h]}</Button>)}
+            </div>
+          </div>
+          <div className="setting">
+            <div className="label" id="taglish"><Icon name="edit"/>Taglish hints</div>
+            <div className="segments" role="group" aria-labelledby="taglish">
+              <Button aria-pressed={!s.taglish} disabled={s.hints === 'none'} onClick={() => change({ taglish: false })}>Off</Button>
+              <Button aria-pressed={s.taglish} disabled={s.hints === 'none'} onClick={() => change({ taglish: true })}>On</Button>
+            </div>
+          </div>
+          <p className="note">{s.hints === 'none' ? 'Imposters get only the category.' :
+            (s.hints === 'vague' ? 'Imposters get a vague hint.' : 'Imposters get a clearer hint.') +
+            (s.taglish ? ' Taglish hints are used where a word has one.' : '')}</p>
+          <div className="row history">
+            <p className="note" aria-live="polite">{words.left.toLocaleString('en')} of {words.total.toLocaleString('en')} words not played yet</p>
+            <Button className="reset" onClick={() => {
+              clearHistory('imposter.')
+              setCleared(c => c + 1)
+              playSound('tap', muted)
+            }}>Reset word history</Button>
+          </div>
         </section>
       </div>
     </div>

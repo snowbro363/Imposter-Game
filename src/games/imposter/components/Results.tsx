@@ -10,7 +10,7 @@ export function Elimination({ game, next, guess }: { game: Game; next: () => voi
   const caught = game.outcome === 'caught'
   const ballot = game.ballots.at(-1)!
   return <>
-    <p className="eyebrow">Voted out · {'counts' in ballot ? ballot.counts[id] + ' votes' : 'In person'}</p>
+    <p className="eyebrow">{ballot.revote ? 'Revote' : 'Voted out'} · {'counts' in ballot ? ballot.counts[id] + ' votes' : 'In person'}</p>
     <Ghost id={id} angry={caught}/>
     <h1>{name} {caught ? 'was an imposter!' : 'was on the crew!'}</h1>
     {game.phase === Phase.Guess ?
@@ -32,19 +32,21 @@ export function Results({ game, start, setup }: { game: Game; start: () => void;
   const title = crew ? 'Crew wins!' : deal.spies.length === 1 ? 'Imposter wins!' : 'Imposters win!'
   const out = names[game.eliminated ?? -1]
   const hasCounts = ballots.some(b => 'counts' in b)
+  const revoted = ballots.at(-1)?.revote
   return <>
     <div className="confetti" aria-hidden="true">{Array.from({ length: 32 }, (_,i) =>
       <i key={i} style={{ left: (i*37%100)+'%', animationDelay: (i%9)*.08+'s' }}/>)}</div>
     <p className="eyebrow">Round {game.round} results</p>
     <h1>{title}</h1>
-    <p>{outcome === 'tie' ? 'The vote ended in a tie.' : outcome === 'stolen' ? out + ' guessed the word and stole the win!' :
+    <p>{outcome === 'tie' ? (revoted ? 'The revote ended in a tie too.' : 'The vote ended in a tie.') : outcome === 'stolen' ? out + ' guessed the word and stole the win!' :
       crew ? 'The crew caught every imposter.' : out + ' was a crew member.'}</p>
     <div className="answer">Secret word <b>{deal.secret.word}</b>
       <span>{deal.spies.length === 1 ? 'Imposter' : 'Imposters'} · {deal.spies.map(id => names[id]).join(', ')}</span>
     </div>
     <div className="score"><strong>Crew {score.crew}</strong> Session <strong>Imposters {score.imposters}</strong></div>
     {ballots.map((b, i) => 'inPerson' in b && <p className="note" key={i}>
-      In-person vote {i+1} · {b.inPerson === null ? 'Tie' : names[b.inPerson] + ' voted out'}
+      In-person {b.revote ? 'revote' : 'vote'} {i+1} · {b.inPerson !== null ? names[b.inPerson] + ' voted out'
+        : b.tied ? 'Tie between ' + b.tied.map(id => names[id]).join(', ') : 'Tie'}
     </p>)}
     <table>
       <thead><tr><th>Player</th>{hasCounts && <th>Votes{ballots.length > 1 && ' by ballot'}</th>}<th>Points</th></tr></thead>

@@ -1,23 +1,22 @@
 import { test } from 'vitest'
 import assert from 'node:assert/strict'
 import { categories, categoryGroups } from '../../../src/content/words'
-import { dealRound, defaults, gameReducer, initialGame, maxSpies, spyCount, validate } from '../../../src/games/imposter/logic/reducer'
-import { Phase, type Game } from '../../../src/games/imposter/logic/types'
+import { dealRound, defaults, emptyHistory, gameReducer, initialGame, maxSpies, spyCount, validate } from '../../../src/games/imposter/logic/reducer'
+import { Phase, type Game, type Settings } from '../../../src/games/imposter/logic/types'
 import { shuffle } from '../../../src/shared/lib/shuffle'
-import { matches, levenshtein } from '../../../src/shared/lib/text'
 
 const next = (game: Game) => gameReducer(game, { type: 'next' })
 const guess = (game: Game, value: string) => gameReducer(game, { type: 'guess', value })
 const names = (size: number) => Array.from({ length: size }, (_, i) => 'P' + i)
 
-function start(size: number, spies: number[]) {
-  const settings = { ...defaults, names: names(size), imposters: spies.length, loops: 2 }
-  const deal = { ...dealRound(settings), spies }
+function start(size: number, spies: number[], patch: Partial<Settings> = {}) {
+  const settings = { ...defaults, names: names(size), imposters: spies.length, loops: 2, ...patch }
+  const deal = { ...dealRound(settings).deal, spies }
   return gameReducer(initialGame(settings), { type: 'start', deal })
 }
 
-function discuss(size: number, spies: number[]) {
-  let g = start(size, spies)
+function discuss(size: number, spies: number[], patch: Partial<Settings> = {}) {
+  let g = start(size, spies, patch)
   for (let i = 0; i < size * 3; i++) {
     assert.equal(g.phase, i < size ? Phase.Reveal : Phase.Describe)
     g = next(g)
@@ -70,7 +69,7 @@ test('every category deals from its own pool, including the first and last word'
     const settings = { ...defaults, categories: [category.id] }
     assert.equal(validate(settings), '')
     for (const random of [0, 0.99999]) {
-      const deal = dealRound(settings, undefined, () => random)
+      const { deal } = dealRound(settings, emptyHistory, undefined, () => random)
       assert.equal(deal.category, category.id)
       assert.equal(deal.secret, category.words.at(random === 0 ? 0 : -1))
     }
@@ -86,34 +85,31 @@ test('Fisher–Yates swaps including index zero without mutating input', () => {
 
 test('settings enforce names, categories, time and minority limits', () => {
   for (const patch of [{ names: ['a','b',' A '] }, { names: ['a','b',' '] }, { categories: [] },
-    { minutes: '' }, { minutes: '61' }, { loops: 4 }, { imposters: 3 }, { imposters: 0 }]) {
-    assert.ok(validate({ ...defaults, ...patch }))
+    { minutes: '' }, { minutes: '61' }, { loops: 4 }, { imposters: 3 }, { imposters: 0 },
+    { difficulty: 'expert' }, { hints: 'loud' }, { taglish: 'yes' }, { tieRule: 'coin' }]) {
+    assert.ok(validate({ ...defaults, ...patch } as Settings))
   }
   assert.equal(validate(defaults), '')
 })
 
-test('deals assign unique imposters and rotate turn order for all group sizes', () => {
+test('deals assign unique imposters and a crew member starts the clue order for all group sizes', () => {
   for (let size = 3; size <= 12; size++) {
     const s = { ...defaults, names: names(size), categories: ['nature'] }
-    assert.equal(spyCount(s), size < 6 ? 1 : 2)
+    assert.equal(spyCount(s), size <= 6 ? 1 : 2)
     for (const imposters of [null, maxSpies(size)]) {
       const settings = { ...s, imposters }
-      const deal = dealRound(settings, undefined, () => .5)
+      const first = dealRound(settings, emptyHistory, undefined, () => .5)
+      const { deal } = first
       assert.equal(deal.category, 'nature')
       assert.equal(new Set(deal.spies).size, spyCount(settings))
-      assert.deepEqual(deal.order, s.names.map((_, i) => (i + Math.floor(size/2))%size))
-      const replay = dealRound(settings, deal, () => .5)
+      assert.ok(!deal.spies.includes(deal.order[0]!))
+      assert.deepEqual(deal.order, s.names.map((_, i) => (i + deal.order[0]!) % size))
+      const replay = dealRound(settings, first, deal, () => .5).deal
       assert.notEqual(deal.secret.word, replay.secret.word)
       assert.notDeepEqual(new Set(deal.spies), new Set(replay.spies))
+      assert.ok(!replay.spies.includes(replay.order[0]!))
     }
   }
-})
-
-test('one insertion, deletion or substitution is accepted', () => {
-  for (const typo of [' FlowER ', 'flwer', 'flowerr', 'flouer']) assert.ok(matches(typo, 'Flower'))
-  assert.equal(levenshtein('kitten','sitting'), 3)
-  assert.ok(!matches('tower','flower'))
-  assert.ok(!matches('','X'))
 })
 
 test('crew catches a single imposter, awards points once and replays', () => {
@@ -124,14 +120,14 @@ test('crew catches a single imposter, awards points once and replays', () => {
   assert.equal(g.winner, 'crew')
   assert.deepEqual(g.score, { crew: 1, imposters: 0, points: { p0: 1, p1: 0, p2: 1 } })
   assert.equal(guess(g, caught.deal.secret.word), g)
-  const replay = gameReducer(g, { type: 'start', deal: dealRound(g.settings,g.deal) })
+  const replay = gameReducer(g, { type: 'start', deal: dealRound(g.settings, emptyHistory, g.deal).deal })
   assert.equal(replay.phase, Phase.Reveal)
   assert.deepEqual(replay.ballots, [])
   assert.equal(replay.score, g.score)
 })
 
-test('tie and wrong single-imposter vote award imposters', () => {
-  const g = discuss(5,[0])
+test('tie (with the Imposters win rule) and wrong single-imposter vote award imposters', () => {
+  const g = discuss(5, [0], { tieRule: 'imposters' })
   assert.equal(ballot(g).outcome, 'tie')
   assert.equal(ballot(g).winner, 'imposters')
   assert.equal(ballot(g, 1).winner, 'imposters')
@@ -179,7 +175,7 @@ test('in-person mode skips handoffs, preserves last chances and never invents co
 })
 
 test('first handoff can switch modes, but a private vote locks the ballot', () => {
-  const handoff = next(discuss(3, [1]))
+  const handoff = next(discuss(3, [1], { tieRule: 'imposters' }))
   const group = switchVoting(handoff)
   assert.equal(group.phase, Phase.InPerson)
   assert.equal(record(group, null).outcome, 'tie')

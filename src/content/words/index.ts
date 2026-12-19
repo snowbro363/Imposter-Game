@@ -1,32 +1,54 @@
 import type { Category, CategoryGroup } from '../schema'
-import { objects } from './objects'
-import { food } from './food'
-import { jobs } from './jobs'
-import { pinoy } from './pinoy'
-import { school } from './school'
 import { animals } from './animals'
-import { places } from './places'
-import { nature } from './nature'
-import { sports } from './sports'
-import { travel } from './travel'
 import { anime } from './anime'
+import { awkward } from './awkward'
+import { boardgames } from './boardgames'
+import { brands } from './brands'
+import { countries } from './countries'
+import { dating } from './dating'
+import { fantasy } from './fantasy'
+import { fashion } from './fashion'
+import { fastfood } from './fastfood'
+import { food } from './food'
+import { games } from './games'
+import { heroes } from './heroes'
+import { holidays } from './holidays'
+import { inuman } from './inuman'
+import { jobs } from './jobs'
+import { kakanin } from './kakanin'
+import { kpop } from './kpop'
+import { memes } from './memes'
 import { movies } from './movies'
 import { music } from './music'
-import { tv } from './tv'
-import { games } from './games'
+import { nature } from './nature'
+import { objects } from './objects'
+import { opm } from './opm'
+import { pasko } from './pasko'
+import { phplaces } from './phplaces'
+import { pinoy } from './pinoy'
+import { pinoyslang } from './pinoyslang'
+import { places } from './places'
+import { school } from './school'
+import { science } from './science'
 import { slang } from './slang'
-import { memes } from './memes'
 import { social } from './social'
+import { sports } from './sports'
+import { teleserye } from './teleserye'
+import { travel } from './travel'
+import { tv } from './tv'
 import { viral } from './viral'
 import { y2k } from './y2k'
 
 // Each group is a section in the picker. Keep categories and their answers alphabetical.
 // To add a category: create <id>.ts next to this file, import it here and add it to a group.
+// Categories with audience 'adult' belong in the "After Dark" group only.
 export const categoryGroups: CategoryGroup[] = [
-  { name: "Everyday life", categories: [objects, food, jobs, pinoy, school] },
-  { name: "Around the world", categories: [animals, places, nature, sports, travel] },
-  { name: "Entertainment", categories: [anime, movies, music, tv, games] },
+  { name: "Everyday life", categories: [brands, objects, fashion, fastfood, food, holidays, jobs, school] },
+  { name: "Pinoy favorites", categories: [kakanin, opm, pasko, phplaces, pinoyslang, pinoy, teleserye] },
+  { name: "Around the world", categories: [animals, countries, places, nature, science, sports, travel] },
+  { name: "Entertainment", categories: [anime, boardgames, fantasy, kpop, movies, music, heroes, tv, games] },
   { name: "Internet & nostalgia", categories: [slang, memes, social, viral, y2k] },
+  { name: "After Dark", categories: [awkward, dating, inuman] },
 ]
 
 export const categories: Category[] = categoryGroups.flatMap(group => group.categories)

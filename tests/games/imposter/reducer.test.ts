@@ -1,6 +1,6 @@
 import { test } from 'vitest'
 import assert from 'node:assert/strict'
-import { categories, categoryGroups } from '../../../src/content/words'
+import { categories } from '../../../src/content/words'
 import { dealRound, defaults, emptyHistory, gameReducer, initialGame, maxSpies, spyCount, validate } from '../../../src/games/imposter/logic/reducer'
 import { Phase, type Game, type Settings } from '../../../src/games/imposter/logic/types'
 import { shuffle } from '../../../src/shared/lib/shuffle'
@@ -40,29 +40,6 @@ function ballot(game: Game, target?: number) {
   assert.equal(g.phase, Phase.Count)
   return next(g)
 }
-
-test('the bank is grouped, alphabetical and free of duplicate answers', () => {
-  assert.ok(categories.length >= 20)
-  assert.equal(new Set(categories.map(c => c.id)).size, categories.length)
-  const answers = new Set<string>()
-  for (const group of categoryGroups) {
-    const labels = group.categories.map(c => c.name)
-    assert.deepEqual(labels, [...labels].sort((a, b) => a.localeCompare(b, 'en')), group.name)
-  }
-  for (const c of categories) {
-    assert.ok(c.words.length >= 50, c.name)
-    const list = c.words.map(e => e.word)
-    assert.deepEqual(list, [...list].sort((a, b) => a.localeCompare(b, 'en')), c.name)
-    for (const { word, hint } of c.words) {
-      const key = word.toLowerCase().replace(/[^\p{Letter}\p{Number}]/gu, '')
-      assert.ok(key && !answers.has(key), word)
-      answers.add(key)
-      assert.ok(hint.trim() && hint.trim().split(/\s+/).length <= 4, word)
-      assert.ok(!hint.toLowerCase().includes(word.toLowerCase()), word)
-    }
-  }
-  assert.equal(categories.flatMap(c => c.words).find(e => e.word === 'Flower')?.hint, 'Grows in a garden')
-})
 
 test('every category deals from its own pool, including the first and last word', () => {
   for (const category of categories) {

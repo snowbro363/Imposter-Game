@@ -14,10 +14,11 @@ export interface Settings {
   loops: number
   imposters: number | null
   muted: boolean
+  inPerson: boolean
 }
 
 export enum Phase {
-  Setup, Reveal, Describe, Discuss, Handoff, Vote, Count, Guess, Elimination, Results,
+  Setup, Reveal, Describe, Discuss, Handoff, Vote, InPerson, Count, Guess, Elimination, Results,
 }
 
 export interface Deal {
@@ -27,6 +28,7 @@ export interface Deal {
   order: number[]
 }
 export type Team = 'crew' | 'imposters'
+export type Ballot = { counts: number[] } | { inPerson: number | null }
 export interface Game {
   settings: Settings
   phase: Phase
@@ -35,7 +37,8 @@ export interface Game {
   deal: Deal
   turn: number
   active: number[]
-  ballots: number[][]
+  tally: number[]
+  ballots: Ballot[]
   eliminated: number | null
   outcome: 'tie' | 'innocent' | 'caught' | 'stolen' | null
   winner: Team | null
@@ -45,5 +48,7 @@ export type Action =
   | { type: 'configure'; settings: Settings }
   | { type: 'start'; deal: Deal }
   | { type: 'vote'; target: number }
+  | { type: 'inPersonResult'; target: number | null }
+  | { type: 'switchVoting' }
   | { type: 'guess'; value: string }
   | { type: 'next' | 'setup' | 'sound' }

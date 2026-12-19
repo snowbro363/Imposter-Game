@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import type { MotionStyle } from 'framer-motion'
-import { categories } from '../data/words'
+import { CategoryPicker } from './CategoryPicker'
 import { playSound } from '../utils/sounds'
 import { maxSpies, spyCount, validate } from '../state/gameReducer'
 import type { Settings } from '../state/types'
@@ -16,7 +15,6 @@ interface Props {
 const presets = ['1', '2', '3', '5', '7', '10']
 
 export function Setup({ settings: s, update, start }: Props) {
-  const [expanded, setExpanded] = useState(() => !categories.slice(0, 5).some(c => s.categories.includes(c.id)))
   const [custom, setCustom] = useState(!presets.includes(s.minutes))
   const [tip, setTip] = useState(false)
   function change(patch: Partial<Settings>) {
@@ -33,7 +31,6 @@ export function Setup({ settings: s, update, start }: Props) {
     previousSize.current = size
   }, [size])
   const error = validate(s)
-  const all = categories.length === s.categories.length
   function add() {
     let number = size + 1
     while (s.names.some(n => n.trim().toLowerCase() === 'player ' + number)) number++
@@ -43,13 +40,9 @@ export function Setup({ settings: s, update, start }: Props) {
     change({ names: s.names.filter((_, index) => index !== i),
       imposters: s.imposters && s.imposters > maxSpies(size - 1) ? null : s.imposters })
   }
-  function toggle(id: string) {
-    change({ categories: s.categories.includes(id) ? s.categories.filter(c => c !== id) : [...s.categories, id] })
-  }
-  const hidden = categories.slice(5).filter(c => s.categories.includes(c.id)).length
   return <>
     <div className="hero">
-      <div><h1>Game setup <Spark /></h1><p>Gather your crew and set the rules.</p></div>
+      <div><h1>Imposter <Spark /></h1><p>Gather your crew and set the rules.</p></div>
       <Mascots />
     </div>
     <div className="board">
@@ -72,35 +65,7 @@ export function Setup({ settings: s, update, start }: Props) {
         </Button>
       </section>
       <div className="options">
-        <section className="panel categories">
-          <div className="row">
-            <h2><Icon name="grids" size={22}/>Categories</h2>
-            <div className="links">
-              <Button onClick={() => change({ categories: all ? [] : categories.map(c => c.id) })}>{all ? 'Clear all' : 'Select all'}</Button>
-              <Button onClick={() => {
-                const pool = categories.filter(c => s.categories.length !== 1 || !s.categories.includes(c.id))
-                const picked = pool[Math.floor(Math.random()*pool.length)]!
-                change({ categories: [picked.id] })
-                if (categories.indexOf(picked) >= 5) setExpanded(true)
-              }}><Icon name="shuffle" size={16}/>Random</Button>
-            </div>
-          </div>
-          <div className="chips">
-            {categories.slice(0, expanded ? undefined : 5).map(c => {
-              const selected = s.categories.includes(c.id)
-              return <Button key={c.id} aria-pressed={selected} className="chip"
-                style={{ '--accent': c.color } as MotionStyle}
-                onClick={() => toggle(c.id)}>
-                <span aria-hidden="true">{c.emoji}</span>{c.name}
-                {selected && <Icon name="check" size={16}/>}
-              </Button>
-            })}
-            <Button className="more" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-              {expanded ? 'Show less' : '+' + (categories.length - 5) + ' more'}<Icon name="down" size={16}/>
-            </Button>
-          </div>
-          {!expanded && hidden > 0 && <p className="note">{hidden} more selected · {s.categories.length} total</p>}
-        </section>
+        <CategoryPicker selected={s.categories} onChange={categories => change({ categories })}/>
         <section className="panel rules">
           <h2><Icon name="sliders" size={24}/>Round settings</h2>
           <div className="setting">
@@ -137,6 +102,14 @@ export function Setup({ settings: s, update, start }: Props) {
               <Icon name="down" size={18}/>
             </div>
           </div>
+          <div className="setting">
+            <div className="label" id="voting"><Icon name="check"/>Voting</div>
+            <div className="segments" role="group" aria-labelledby="voting">
+              <Button aria-pressed={!s.inPerson} onClick={() => change({ inPerson: false })}>On phone</Button>
+              <Button aria-pressed={s.inPerson} onClick={() => change({ inPerson: true })}>In person</Button>
+            </div>
+          </div>
+          {s.inPerson && <p className="note">Skip private ballots. Enter the group’s decision once after discussion.</p>}
         </section>
       </div>
     </div>

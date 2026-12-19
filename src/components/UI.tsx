@@ -28,14 +28,14 @@ export function Button(props: HTMLMotionProps<'button'>) {
   return <motion.button type="button" whileTap={{ scale: .96 }} transition={{ type: 'spring', stiffness: 480, damping: 24 }} {...props} />
 }
 
-export function Modal({ title, close, children }: { title: string; close: () => void; children: ReactNode }) {
+export function Modal({ title, close, children, className }: { title: string; close: () => void; children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const dialog = ref.current!
     dialog.showModal()
     return () => dialog.close()
   }, [])
-  return <dialog ref={ref} aria-labelledby="modal-title" onCancel={close} onClick={e => {
+  return <dialog ref={ref} className={className} aria-labelledby="modal-title" onCancel={close} onClick={e => {
     if (e.target === e.currentTarget) close()
   }}>
     <div className="modal-body">

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { categories } from '../src/data/words'
+import { categories, categoryGroups } from '../src/data/words'
 import { dealRound, defaults, gameReducer, initialGame, maxSpies, spyCount, validate } from '../src/state/gameReducer'
 import { Phase, type Game } from '../src/state/types'
 import { shuffle } from '../src/utils/shuffle'
@@ -42,18 +42,39 @@ function ballot(game: Game, target?: number) {
   return next(g)
 }
 
-test('bank has distinct categories and useful hints', () => {
-  assert.ok(categories.length >= 17)
+test('the bank is grouped, alphabetical and free of duplicate answers', () => {
+  assert.ok(categories.length >= 20)
   assert.equal(new Set(categories.map(c => c.id)).size, categories.length)
+  const answers = new Set<string>()
+  for (const group of categoryGroups) {
+    const labels = group.categories.map(c => c.name)
+    assert.deepEqual(labels, [...labels].sort((a, b) => a.localeCompare(b, 'en')), group.name)
+  }
   for (const c of categories) {
-    assert.ok(c.words.length >= 30)
-    assert.equal(new Set(c.words.map(e => e.word.toLowerCase())).size, c.words.length)
+    assert.ok(c.words.length >= 50, c.name)
+    const list = c.words.map(e => e.word)
+    assert.deepEqual(list, [...list].sort((a, b) => a.localeCompare(b, 'en')), c.name)
     for (const { word, hint } of c.words) {
-      assert.ok(word && hint && hint.split(/\s+/).length <= 4)
-      assert.ok(!hint.toLowerCase().includes(word.toLowerCase()))
+      const key = word.toLowerCase().replace(/[^\p{Letter}\p{Number}]/gu, '')
+      assert.ok(key && !answers.has(key), word)
+      answers.add(key)
+      assert.ok(hint.trim() && hint.trim().split(/\s+/).length <= 4, word)
+      assert.ok(!hint.toLowerCase().includes(word.toLowerCase()), word)
     }
   }
   assert.equal(categories.flatMap(c => c.words).find(e => e.word === 'Flower')?.hint, 'Grows in a garden')
+})
+
+test('every category deals from its own pool, including the first and last word', () => {
+  for (const category of categories) {
+    const settings = { ...defaults, categories: [category.id] }
+    assert.equal(validate(settings), '')
+    for (const random of [0, 0.99999]) {
+      const deal = dealRound(settings, undefined, () => random)
+      assert.equal(deal.category, category.id)
+      assert.equal(deal.secret, category.words.at(random === 0 ? 0 : -1))
+    }
+  }
 })
 
 test('Fisher–Yates swaps including index zero without mutating input', () => {
@@ -133,4 +154,49 @@ test('multi-imposter wrong votes continue at the ratio boundary', () => {
   assert.equal(g.phase,Phase.Elimination)
   assert.equal(ballot(next(g),3).winner, 'imposters')
   assert.equal(ballot(discuss(10,[0,1,2]),3).phase,Phase.Elimination)
+})
+
+const switchVoting = (g: Game) => gameReducer(g, { type: 'switchVoting' })
+const record = (g: Game, target: number | null) => gameReducer(g, { type: 'inPersonResult', target })
+
+test('in-person mode skips handoffs, preserves last chances and never invents counts', () => {
+  const discussion = discuss(6, [0, 2])
+  const first = next({ ...discussion, settings: { ...discussion.settings, inPerson: true } })
+  assert.equal(first.phase, Phase.InPerson)
+  assert.equal(record(first, 9), first)
+  const caught = record(first, 0)
+  assert.equal(caught.phase, Phase.Guess)
+  assert.equal(record(caught, 0), caught)
+  assert.equal(guess(caught, caught.deal.secret.word).outcome, 'stolen')
+  const second = next(next(guess(caught, '')))
+  assert.equal(second.phase, Phase.InPerson)
+  assert.equal(record(second, 0), second)
+  const results = guess(record(second, 2), '')
+  assert.equal(results.winner, 'crew')
+  assert.equal(results.score.crew, 1)
+  assert.deepEqual(results.ballots, [{ inPerson: 0 }, { inPerson: 2 }])
+  assert.equal(record(results, null), results)
+})
+
+test('first handoff can switch modes, but a private vote locks the ballot', () => {
+  const handoff = next(discuss(3, [1]))
+  const group = switchVoting(handoff)
+  assert.equal(group.phase, Phase.InPerson)
+  assert.equal(record(group, null).outcome, 'tie')
+  assert.equal(record(group, null).winner, 'imposters')
+  assert.equal(record(group, 0).winner, 'imposters')
+  const phone = switchVoting(group)
+  assert.deepEqual(phone, handoff)
+  const voted = gameReducer(next(phone), { type: 'vote', target: 1 })
+  assert.equal(switchVoting(voted), voted)
+  assert.equal(record(voted, 0), voted)
+})
+
+test('a one-time in-person decision can be followed by a phone tally', () => {
+  const first = switchVoting(next(discuss(7, [0, 1])))
+  const remaining = record(first, 2)
+  assert.equal(remaining.phase, Phase.Elimination)
+  const result = ballot(next(remaining), 3)
+  assert.equal(result.winner, 'imposters')
+  assert.deepEqual(result.ballots, [{ inPerson: 2 }, { counts: [0,0,0,5,1,0,0] }])
 })

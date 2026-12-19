@@ -3,9 +3,17 @@ import { Phase, type Game } from '../state/types'
 import { Ghost } from './Background'
 import { Button, Icon } from './UI'
 
-export function Voting({ game, next, vote }: { game: Game; next: () => void; vote: (id: number) => void }) {
+interface Props {
+  game: Game
+  next: () => void
+  vote: (id: number) => void
+  record: (id: number | null) => void
+  switchVoting: () => void
+}
+
+export function Voting({ game, next, vote, record, switchVoting }: Props) {
   const { phase, active, turn, settings: { names } } = game
-  const [choice, setChoice] = useState<number | null>(null)
+  const [choice, setChoice] = useState<number | 'tie' | null>(null)
   useEffect(() => {
     const clear = () => setChoice(null)
     document.addEventListener('visibilitychange', clear)
@@ -23,21 +31,27 @@ export function Voting({ game, next, vote }: { game: Game; next: () => void; vot
     <h1>Pass the phone to<br/><strong>{names[voter]}</strong></h1>
     <p>{turn > 0 ? 'Previous vote hidden. ' : ''}Keep your vote private.</p>
     <Button className="primary" onClick={next}><Icon name="lock"/>Ready to vote</Button>
+    {turn === 0 && <Button className="text" onClick={switchVoting}><Icon name="users"/>Vote in person instead</Button>}
   </>
+  const inPerson = phase === Phase.InPerson
+  const candidates = inPerson ? active : active.filter(id => id !== voter)
   return <>
-    <p className="eyebrow">{names[voter]}’s vote</p>
-    <h1>Who do you suspect?</h1>
+    <p className="eyebrow">{inPerson ? 'In-person vote' : names[voter] + '’s vote'}</p>
+    <h1>{inPerson ? 'Who was voted out?' : 'Who do you suspect?'}</h1>
+    {inPerson && <p>Choose the player with the most votes. A tie gives the imposters the win.</p>}
     <div className="choices">
-      {active.filter(id => id !== voter).map(id =>
+      {candidates.map(id =>
         <Button key={id} className="secondary" aria-pressed={choice === id} onClick={() => setChoice(id)}>
           <Ghost id={id}/>{names[id]}
         </Button>)}
+      {inPerson && <Button className="secondary" aria-pressed={choice === 'tie'} onClick={() => setChoice('tie')}>It’s a tie</Button>}
     </div>
     <Button className="primary" disabled={choice === null} onClick={() => {
-      if (choice !== null) {
-        setChoice(null)
-        vote(choice)
-      }
-    }}>Vote and hide</Button>
+      if (choice === null) return
+      setChoice(null)
+      if (inPerson) record(choice === 'tie' ? null : choice)
+      else if (choice !== 'tie') vote(choice)
+    }}>{inPerson ? 'Confirm result' : 'Vote and hide'}</Button>
+    {inPerson && <Button className="text" onClick={switchVoting}><Icon name="lock"/>Vote on phone instead</Button>}
   </>
 }

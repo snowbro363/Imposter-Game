@@ -6,7 +6,7 @@ import { Phase, type Action, type Deal, type Game, type Settings, type Team } fr
 export const defaults: Settings = {
   names: Array.from({ length: 5 }, (_, i) => 'Player ' + (i + 1)),
   categories: ['animals', 'food', 'movies'],
-  minutes: '3', loops: 1, imposters: null, muted: false,
+  minutes: '3', loops: 1, imposters: null, muted: false, inPerson: false,
 }
 
 export const maxSpies = (size: number) => Math.floor((size - 1) / 2)
@@ -24,12 +24,13 @@ export function validate(s: Settings): string {
   if (!Number.isInteger(spyCount(s)) || spyCount(s) < 1 || spyCount(s) > maxSpies(s.names.length))
     return 'Choose Auto or a valid imposter count.'
   if (typeof s.muted !== 'boolean') return 'Invalid sound setting.'
+  if (typeof s.inPerson !== 'boolean') return 'Choose a voting method.'
   return ''
 }
 
 export function initialGame(settings: Settings): Game {
   return {
-    settings, phase: Phase.Setup, round: 0, turn: 0, active: [], ballots: [],
+    settings, phase: Phase.Setup, round: 0, turn: 0, active: [], tally: [], ballots: [],
     eliminated: null, outcome: null, winner: null,
     deal: { secret: { word: '', hint: '' }, category: '', spies: [], order: [] },
     score: { crew: 0, imposters: 0, points: {} },
@@ -80,16 +81,17 @@ function afterElimination(g: Game): Game {
   return { ...g, phase: Phase.Elimination }
 }
 
-function countVotes(g: Game): Game {
-  const counts = g.ballots.at(-1)!
-  const top = Math.max(...counts)
-  const leaders = g.active.filter(id => counts[id] === top)
-  if (leaders.length !== 1) return finish({ ...g, outcome: 'tie' }, 'imposters')
-  const eliminated = leaders[0]!
+function resolveVote(g: Game, eliminated: number | null): Game {
+  if (eliminated === null) return finish({ ...g, outcome: 'tie' }, 'imposters')
   const next = { ...g, eliminated, active: g.active.filter(id => id !== eliminated) }
   return g.deal.spies.includes(eliminated)
     ? { ...next, phase: Phase.Guess, outcome: 'caught' }
     : afterElimination({ ...next, outcome: 'innocent' })
+}
+
+function beginVoting(g: Game, inPerson: boolean): Game {
+  return { ...g, phase: inPerson ? Phase.InPerson : Phase.Handoff, turn: 0,
+    tally: inPerson ? [] : g.settings.names.map(() => 0) }
 }
 
 function advance(g: Game): Game {
@@ -101,11 +103,15 @@ function advance(g: Game): Game {
       return turn + 1 < settings.names.length * settings.loops
         ? { ...g, turn: turn + 1 } : { ...g, phase: Phase.Discuss, turn: 0 }
     case Phase.Discuss:
-      return { ...g, phase: Phase.Handoff, turn: 0, ballots: [...g.ballots, settings.names.map(() => 0)] }
+      return beginVoting(g, settings.inPerson)
     case Phase.Handoff:
       return { ...g, phase: Phase.Vote }
-    case Phase.Count:
-      return countVotes(g)
+    case Phase.Count: {
+      const top = Math.max(...g.tally)
+      const leaders = g.active.filter(id => g.tally[id] === top)
+      return resolveVote({ ...g, tally: [], ballots: [...g.ballots, { counts: g.tally }] },
+        leaders.length === 1 ? leaders[0]! : null)
+    }
     case Phase.Elimination:
       return { ...g, phase: Phase.Discuss, eliminated: null, outcome: null, turn: 0 }
     default: return g
@@ -127,10 +133,17 @@ export function gameReducer(g: Game, action: Action): Game {
         deal: action.deal, active: names.map((_, i) => i), round: g.round + 1, score: g.score }
     }
     case 'next': return advance(g)
+    case 'switchVoting':
+      if (g.phase === Phase.InPerson) return beginVoting(g, false)
+      if (g.phase === Phase.Handoff && g.turn === 0) return beginVoting(g, true)
+      return g
+    case 'inPersonResult':
+      if (g.phase !== Phase.InPerson || (action.target !== null && !g.active.includes(action.target))) return g
+      return resolveVote({ ...g, ballots: [...g.ballots, { inPerson: action.target }] }, action.target)
     case 'vote': {
       if (g.phase !== Phase.Vote || !g.active.includes(action.target) || g.active[g.turn] === action.target) return g
-      const counts = g.ballots.at(-1)!.map((v, i) => v + Number(i === action.target))
-      return { ...g, turn: g.turn + 1, ballots: [...g.ballots.slice(0, -1), counts],
+      const tally = g.tally.map((v, i) => v + Number(i === action.target))
+      return { ...g, turn: g.turn + 1, tally,
         phase: g.turn + 1 === g.active.length ? Phase.Count : Phase.Handoff }
     }
     case 'guess':

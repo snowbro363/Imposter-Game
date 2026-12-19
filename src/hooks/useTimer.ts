@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { playSound } from '../utils/sounds'
 
@@ -20,11 +20,18 @@ export function useTimer(seconds: number, muted: boolean, end: () => void) {
     if (left <= 3) playSound(left === 0 ? 'timeUp' : 'tick', muted)
     if (!left) end()
   }, [left, end, muted])
+  const pause = useCallback(() => {
+    if (!paused) {
+      setRemaining(Math.max(0, deadline.current - Date.now()))
+      setPaused(true)
+    }
+  }, [paused])
   function toggle() {
     playSound('tap', muted)
-    if (paused) deadline.current = Date.now() + remaining
-    else setRemaining(Math.max(0, deadline.current - Date.now()))
-    setPaused(!paused)
+    if (paused) {
+      deadline.current = Date.now() + remaining
+      setPaused(false)
+    } else pause()
   }
   function extend() {
     playSound('turn', muted)
@@ -32,5 +39,6 @@ export function useTimer(seconds: number, muted: boolean, end: () => void) {
     setRemaining(value => value + 30000)
     setTotal(value => value + 30)
   }
-  return { left, fraction: remaining / (total * 1000), toggle, paused, extend }
+  const expired = () => paused ? remaining <= 0 : Date.now() >= deadline.current
+  return { left, fraction: remaining / (total * 1000), toggle, paused, pause, expired, extend }
 }

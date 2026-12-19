@@ -44,12 +44,8 @@ export function drawDeck(packs: DeckPack[], count: number, history: (packId: str
   const cards: string[] = []
   const perPack = Math.ceil(count / Math.max(1, packs.length))
   for (const pack of packs) {
-    const valid = new Set(pack.cards)
-    const before = history(pack.id).filter(card => valid.has(card))
-    const draw = drawManyFromBag(pack.cards, card => card, before, perPack, random)
-    // drawManyFromBag's own `used` can drop cards drawn earlier in the same call, so rebuild it:
-    // after a reset the new cycle starts with this deal, otherwise this deal joins the old history.
-    used[pack.id] = [...new Set(draw.reset ? draw.items : [...before, ...draw.items])]
+    const draw = drawManyFromBag(pack.cards, card => card, history(pack.id), perPack, random)
+    used[pack.id] = draw.used
     cards.push(...draw.items)
   }
   // The same answer can sit in two packs; deal it once.

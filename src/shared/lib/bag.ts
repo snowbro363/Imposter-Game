@@ -32,20 +32,32 @@ export function drawFromBag<T>(items: readonly T[], idOf: (item: T) => string, u
   return { item, used: [...kept, id], reset }
 }
 
-/** Draw `count` distinct items in one go, e.g. for a whole match deck. */
+/**
+ * Draw `count` distinct items in one go, e.g. for a whole match deck. The returned history keeps
+ * every earlier id plus this whole deal. If the bag runs out mid-deal, the new cycle starts with
+ * everything dealt in this call.
+ */
 export function drawManyFromBag<T>(items: readonly T[], idOf: (item: T) => string, used: readonly string[],
   count: number, random: Random = Math.random): { items: T[]; used: string[]; reset: boolean } {
-  const out: T[] = []
-  let history = [...used]
+  const valid = new Set(items.map(idOf))
+  // Only keep ids that still exist so removed content does not block the bag forever.
+  let history = used.filter(u => valid.has(u))
   let reset = false
-  const ids = new Set<string>()
+  const out: T[] = []
+  const dealt = new Set<string>()
   while (out.length < Math.min(count, items.length)) {
-    const draw = drawFromBag(items.filter(i => !ids.has(idOf(i))), idOf, history, random)
-    if (!draw) break
-    out.push(draw.item)
-    ids.add(idOf(draw.item))
-    reset ||= draw.reset
-    history = draw.reset ? [...out.map(idOf)] : draw.used
+    const pool = items.filter(item => !dealt.has(idOf(item)))
+    const seen = new Set(history)
+    let fresh = pool.filter(item => !seen.has(idOf(item)))
+    if (!fresh.length) {
+      reset = true
+      history = [...dealt]
+      fresh = pool
+    }
+    const item = fresh[randomInt(fresh.length, random)]!
+    out.push(item)
+    dealt.add(idOf(item))
+    history.push(idOf(item))
   }
   return { items: out, used: history, reset }
 }

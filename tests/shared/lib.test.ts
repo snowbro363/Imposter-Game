@@ -59,6 +59,18 @@ describe('bag', () => {
     expect(drawFromBag([], id, [])).toBeUndefined()
   })
 
+  test('a whole-deck draw keeps every dealt id in the history', () => {
+    const deck = drawManyFromBag(items, id, ['a', 'gone'], 2, seeded(4))
+    expect(deck.reset).toBe(false)
+    expect([...deck.used].sort()).toEqual(['a', ...deck.items].sort())
+    // The next deal must use the one item left before anything repeats.
+    const next = drawManyFromBag(items, id, deck.used, 3, seeded(5))
+    expect(next.reset).toBe(true)
+    expect(next.items[0]).toBe(items.find(i => !deck.used.includes(i)))
+    expect([...next.used].sort()).toEqual([...next.items].sort())
+    expect(new Set(next.items).size).toBe(3)
+  })
+
   test('history persists per key and clears by prefix', () => {
     writeHistory('imposter.food', ['x'])
     writeHistory('forehead.food', ['y'])

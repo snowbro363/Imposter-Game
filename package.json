@@ -1,0 +1,39 @@
+{
+  "name": "imposter-party",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "parcel src/index.html --no-cache --dist-dir .parcel-cache/preview",
+    "build": "parcel build src/index.html --public-url ./ --dist-dir dist --no-cache",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "lint": "eslint src tests"
+  },
+  "dependencies": {
+    "framer-motion": "^11.18.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^22.15.0",
+    "@types/react": "^18.3.20",
+    "@types/react-dom": "^18.3.6",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "parcel": "^2.15.4",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.40.0"
+  },
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Firefox versions",
+    "Safari >= 15.4",
+    "iOS >= 15.4",
+    "last 2 Edge versions"
+  ],
+  "overrides": {
+    "@lezer/lr": "1.4.2"
+  }
+}

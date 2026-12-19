@@ -1,0 +1,138 @@
+/* Noo Know! (forehead guessing). Shared layout lives in src/styles/base.css. */
+/* The turn renders in a portal on <body>, so it needs the palette too. */
+.forehead, .nk-turn { --accent:#d4f75e; --correct:#3fdc8a; --pass:#ffa34d }
+
+/* Chooser card */
+.game-card.noo { --tint:#dcf86f; border-color:#c8f05f5c; background:linear-gradient(145deg,#3a4519,#1d2a24 90%) }
+.noo .game-art { background:radial-gradient(ellipse at 50% 115%,#f2ff8f,#79c242 46%,#1e5a3f 92%) }
+.noo .game-copy p { color:#dde6c9 }
+.noo .primary, .forehead .primary, .nk-turn .primary {
+  color:#23300a; text-shadow:none; background:linear-gradient(110deg,#e4fb6d,#9ff07a);
+  box-shadow:0 7px 25px #c6f25a21,inset 0 -3px 0 #5f8d1f55; border-color:#f1ffb099;
+}
+.noo-lead { width:37%; left:31.5%; bottom:-4%; rotate:-3deg }
+.noo-art .cast-left { rotate:-12deg }
+.noo-art .cast-right { rotate:12deg }
+
+/* Setup */
+.forehead .hero { height:150px }
+.forehead .hero h1 { font-size:clamp(28px,4.3vw,48px) }
+.nk-hero-art { position:absolute; right:0; bottom:-1px; width:min(44%,360px); height:100%; pointer-events:none }
+.forehead .segments button[aria-pressed=true] { color:#23300a; background:var(--accent); box-shadow:inset 0 1px 2px #ffffff60 }
+.forehead .eyebrow, .forehead h2 svg { color:#d9f77a }
+.forehead .label > svg { color:#b6ef6c }
+.nk-mode { margin-bottom:16px; padding-block:12px }
+.nk-mode .segments button { padding:0 14px }
+.nk-team { display:grid; gap:8px; align-content:start; padding:16px }
+.nk-team .player { min-height:44px }
+.nk-team .team-name { background:#d4f75e0c; border-color:#d4f75e47; color:#e3fb8a; padding:5px 14px; font-size:19px }
+.nk-team + .nk-team .team-name { background:#c39bff0c; border-color:#c39bff47; color:#d7c0ff }
+.nk-team .add { min-height:42px; height:42px; font-size:15px }
+.nk-roster { position:static; max-height:none; gap:12px }
+.nk-roster .roster { max-height:none; overflow:visible; grid-template-columns:repeat(3,minmax(0,1fr)) }
+.nk-options { margin-top:16px; padding:18px 22px }
+.nk-options > .row { margin-top:14px }
+.nk-options h3 { margin:14px 0 0; font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:#c8c4de }
+.nk-options .chips { margin-top:8px }
+.nk-options .chip { min-height:42px }
+.nk-settings { display:flex; justify-content:space-between; gap:8px 18px; flex-wrap:wrap }
+.nk-settings .setting { gap:14px }
+.forehead .note { margin-top:12px }
+
+/* Between turns */
+.nk-howto { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px }
+.nk-howto div { display:grid; gap:2px; padding:12px 8px; border-radius:16px; background:var(--inset); font-size:15px; color:#d4d0e7 }
+.nk-howto b { font-size:19px }
+.nk-howto .correct b { color:var(--correct) }
+.nk-howto .pass b { color:var(--pass) }
+.nk-scores { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:22px }
+.nk-scores > div { display:flex; flex-direction:column; align-items:center; gap:6px; padding:14px 8px; border-radius:16px; background:var(--inset); color:#e3fb8a }
+.nk-scores > div + div { color:#d7c0ff }
+.nk-scores .ghost { width:40px }
+.nk-scores b { font-size:32px; color:white }
+.nk-board { list-style:none; padding:0; margin:20px 0 0; display:grid; gap:6px; text-align:left }
+.nk-board li { display:flex; align-items:center; gap:10px; padding:6px 14px 6px 8px; border-radius:14px; background:var(--inset) }
+.nk-board li span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.nk-board .ghost { width:30px }
+.nk-board b { font-size:20px; font-variant-numeric:tabular-nums }
+.nk-board .top { background:#d4f75e1f; box-shadow:inset 0 0 0 2px #d4f75e88 }
+.nk-recap { display:grid; grid-template-columns:1fr 1fr; gap:10px; text-align:left }
+.nk-recap section { padding:12px 14px; border-radius:16px; background:var(--inset); min-width:0 }
+.nk-recap h2 { font-size:16px; gap:6px }
+.nk-recap .correct h2, .nk-recap .correct h2 svg { color:var(--correct) }
+.nk-recap .pass h2, .nk-recap .pass h2 svg { color:var(--pass) }
+.nk-recap .pass h2 svg { rotate:-90deg }
+.nk-recap ul { margin:8px 0 0; padding-left:18px; display:grid; gap:3px; font-size:15px }
+.nk-recap p { font-size:14px; margin-top:6px }
+.forehead .answer { margin-bottom:14px }
+
+/* The turn: a full-screen landscape surface above the app */
+body.nk-playing { overflow:hidden }
+.nk-turn {
+  position:fixed; inset:0; z-index:40; display:grid; grid-template-rows:auto minmax(0,1fr); gap:10px;
+  padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+  background:radial-gradient(ellipse at 50% 30%,#2b3c22,#111a1b 62%,#0a0d17); color:#fbfff0;
+  user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; touch-action:manipulation;
+}
+.nk-bar { display:flex; align-items:center; gap:14px; position:relative; z-index:3 }
+.nk-bar .sound { background:#ffffff14 }
+.nk-clock { flex:1; display:flex; gap:12px; align-items:center; color:#d4f75e; font-variant-numeric:tabular-nums }
+.nk-clock span { font-size:24px; font-weight:1000; min-width:48px }
+.nk-clock div { flex:1; height:9px; overflow:hidden; background:#ffffff18; border-radius:12px }
+.nk-clock i { display:block; height:100%; background:currentColor; transform-origin:left; transition:transform .1s linear }
+.nk-clock.danger { color:#ff8ea1 }
+.nk-points { font-size:22px; color:var(--correct); white-space:nowrap }
+.nk-card, .nk-zones, .nk-paused { grid-area:2 / 1 }
+.nk-card { display:grid; place-content:center; text-align:center; padding:0 clamp(70px,17vw,190px); pointer-events:none; z-index:2 }
+.nk-card h1 { font-size:clamp(34px,min(11vw,17vh),112px); line-height:1.05; text-wrap:balance; overflow-wrap:anywhere; text-shadow:0 4px 30px #000a }
+.nk-card p { margin-top:10px; font-size:14px; color:#d8dcc9 }
+.nk-zones { display:grid; grid-template-columns:1fr 1fr; gap:12px; z-index:1 }
+.nk-zone {
+  flex-direction:column; gap:2px; padding:18px; border-radius:26px; font-size:22px; border:2px dashed;
+  justify-content:flex-end;
+}
+.nk-zone small { font-size:13px; font-weight:800; opacity:.75 }
+.nk-zone.pass { align-items:flex-start; color:var(--pass); border-color:#ffa34d55; background:linear-gradient(90deg,#ffa34d24,#ffa34d05) }
+.nk-zone.pass svg { rotate:-90deg }
+.nk-zone.correct { align-items:flex-end; color:var(--correct); border-color:#3fdc8a55; background:linear-gradient(270deg,#3fdc8a24,#3fdc8a05) }
+.nk-zone:disabled { opacity:.3 }
+.nk-paused { z-index:3; display:grid; gap:8px; align-content:center; text-align:center; width:min(100%,380px); margin:0 auto }
+.nk-paused h1 { font-size:clamp(28px,8vmin,44px) }
+.nk-paused p { margin-bottom:6px }
+.nk-paused .secondary { width:100% }
+.nk-flash { position:fixed; inset:0; z-index:5; pointer-events:none }
+.nk-flash.correct { background:var(--correct) }
+.nk-flash.pass { background:var(--pass) }
+.nk-lead { grid-row:1 / -1; display:grid; place-content:center; justify-items:center; text-align:center; gap:4px }
+.nk-lead b { font-size:clamp(110px,42vmin,260px); line-height:1; color:#e4fb6d; text-shadow:0 0 50px #c6f25a66 }
+.nk-lead p { color:#e8ecd7; font-size:clamp(18px,3vw,26px) }
+.nk-rotate { display:none }
+@media (orientation:portrait) {
+  .nk-rotate { display:block; color:#ffcf8a !important; font-size:16px !important }
+  .nk-card { padding:0 10px; align-content:start; padding-top:16vh }
+  .nk-card h1 { font-size:clamp(30px,10vw,54px) }
+  .nk-zone { font-size:19px; padding:14px }
+}
+@media (max-height:420px) {
+  .nk-turn { gap:6px }
+  .nk-zone { padding:10px 14px; font-size:18px }
+  .nk-zone svg { display:none }
+}
+
+@media (max-width:855px) {
+  .nk-settings .setting { width:100%; flex-wrap:wrap; gap:6px }
+  .nk-options { padding:16px }
+  .nk-team { padding:12px }
+  .nk-roster .roster { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .forehead .hero p { max-width:52% }
+}
+@media (max-width:560px) {
+  .forehead .hero { height:122px }
+  .nk-hero-art { width:50% }
+  .nk-mode .setting { flex-wrap:wrap; gap:6px }
+  .nk-mode .segments, .nk-settings .segments { width:100% }
+  .nk-mode .segments button, .nk-settings .segments button { flex:1; min-width:0 }
+  .nk-roster .roster { grid-template-columns:100% }
+  .nk-recap { grid-template-columns:100% }
+  .forehead .stage { margin-top:18px }
+}

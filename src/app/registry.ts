@@ -1,4 +1,5 @@
 import { charades, reverseCharades } from '../games/charades'
+import { nooKnow } from '../games/forehead'
 import { imposter } from '../games/imposter'
 import type { GameDefinition } from './types'
 
@@ -10,6 +11,7 @@ export const games: GameDefinition[] = [
   imposter,
   charades,
   reverseCharades,
+  nooKnow,
 ]
 
 export const gameIds = games.map(game => game.id)

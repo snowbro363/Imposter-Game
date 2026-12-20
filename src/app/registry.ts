@@ -1,3 +1,4 @@
+import { saktoBeat } from '../games/beat-say'
 import { charades, reverseCharades } from '../games/charades'
 import { nooKnow } from '../games/forehead'
 import { imposter } from '../games/imposter'
@@ -14,6 +15,7 @@ export const games: GameDefinition[] = [
   reverseCharades,
   nooKnow,
   wordBomb,
+  saktoBeat,
 ]
 
 export const gameIds = games.map(game => game.id)

@@ -3,7 +3,7 @@ import { drawFromBag, readHistory, writeHistory } from '../../shared/lib/bag'
 import type { Random } from '../../shared/lib/rng'
 import { drawTarget } from './logic'
 
-export const historyKey = (packId: string) => 'sakto.' + packId
+export const historyKey = (packId: string) => 'on-the-scale.' + packId
 
 /**
  * Draw one spectrum from the chosen packs. Each pack keeps its own no-repeat history, so a card only

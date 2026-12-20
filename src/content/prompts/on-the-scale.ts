@@ -1,6 +1,6 @@
 import type { Audience } from '../schema'
 
-// Sakto! spectra. Each one is a scale with two ends. The clue-giver names something that sits at a
+// On the Scale spectra. Each one is a scale with two ends. The clue-giver names something that sits at a
 // hidden spot between them, so both ends need lots of things in between: avoid yes/no pairs.
 
 /** Left end, right end. The pair is also the card's id, so keep pairs unique across every pack. */

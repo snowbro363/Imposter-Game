@@ -7,7 +7,7 @@ const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 // Words that would make a prompt about looks, weight, health, sexuality or other personal traits.
 const offLimits = /\b(fat|thin|skinny|ugly|pretty|weight|diet|bald|short|tall|pimples?|acne|sick|illness|disease|pregnant|gay|lesbian|bakla|tomboy|bading|religion|poor|stupid|dumb|nude|naked|sex|sexy)\b/i
 
-describe('Turo-Turo prompts', () => {
+describe('Most Likely To prompts', () => {
   test('about 300 prompts across five packs, one of them 18+', () => {
     expect(all.length).toBeGreaterThanOrEqual(290)
     expect(mostLikelyPacks.map(p => p.id)).toEqual(['barkada', 'family', 'work', 'pinoy', 'after-dark'])

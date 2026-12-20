@@ -12,11 +12,11 @@ async function wait(ms: number) {
 
 async function open(adultContent = false) {
   // Games load on demand; fetch this one before fake timers take over.
-  await loadGame(games.find(g => g.id === 'sakto')!)
+  await loadGame(games.find(g => g.id === 'on-the-scale')!)
   MotionGlobalConfig.skipAnimations = true
   vi.useFakeTimers()
   localStorage.setItem('party.prefs.v1', JSON.stringify({ muted: true, adultContent }))
-  history.replaceState(null, '', '/#/sakto')
+  history.replaceState(null, '', '/#/on-the-scale')
   render(<PrefsProvider><App/></PrefsProvider>)
   await wait(200)
 }

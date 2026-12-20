@@ -1,6 +1,6 @@
 import type { PromptPack } from '../schema'
 
-// Sabay! starter words. On a pair's first try the phone can show one of these, and both players
+// Mind Meld starter words. On a pair's first try the phone can show one of these, and both players
 // say the first word it brings to mind. Keep them short, concrete and rich in associations, so
 // two people have a fair chance of landing on the same word.
 

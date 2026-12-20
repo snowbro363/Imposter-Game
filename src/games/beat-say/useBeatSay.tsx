@@ -3,9 +3,9 @@ import type { GameContext, GameController } from '../../app/types'
 import { beatSets } from '../../content/prompts/beat-say'
 import { loadPersisted, useSaveEffect } from '../../shared/hooks/usePersisted'
 import { initialSettings, newMatch, reducer, settingsError, type Settings } from './logic'
-import { SaktoBeat } from './SaktoBeat'
+import { BeatSay } from './BeatSay'
 
-export const storageKey = 'sakto-beat.settings.v1'
+export const storageKey = 'beat-say.settings.v1'
 
 /** Read the last setup, dropping picture sets that no longer exist. */
 export function loadSettings(): Settings {
@@ -18,14 +18,14 @@ export function loadSettings(): Settings {
   })
 }
 
-export function useSaktoBeat({ paused, home }: GameContext): GameController {
+export function useBeatSay({ paused, home }: GameContext): GameController {
   const [match, send] = useReducer(reducer, undefined, () => newMatch(loadSettings()))
   useSaveEffect(storageKey, match.settings, !settingsError(match.settings))
   const { phase } = match
   return {
-    screen: <SaktoBeat match={match} send={send} paused={paused} home={home}/>,
+    screen: <BeatSay match={match} send={send} paused={paused} home={home}/>,
     // Judging and replaying keep one key per run, so only a new turn animates the screen.
-    screenKey: 'sakto-beat-' + (phase === 'play' || phase === 'judge' ? 'run' : phase) + '-' + match.runs,
+    screenKey: 'beat-say-' + (phase === 'play' || phase === 'judge' ? 'run' : phase) + '-' + match.runs,
     atSetup: phase === 'setup',
     finished: phase === 'results',
     privateView: false,

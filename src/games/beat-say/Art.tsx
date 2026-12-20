@@ -4,7 +4,7 @@ const tiles = [0, 1, 2, 3, 4, 5, 6, 7]
 
 /** A 2×4 board of glowing tiles with a highlight that steps across in reading order. */
 export function BeatBoard({ className }: { className?: string }) {
-  return <svg className={'sb-board-art ' + (className ?? '')} viewBox="0 0 184 84" aria-hidden="true">
+  return <svg className={'bs-board-art ' + (className ?? '')} viewBox="0 0 184 84" aria-hidden="true">
     {tiles.map(i => <rect key={i} x={2 + (i % 4) * 46} y={2 + Math.floor(i / 4) * 42} width="40" height="36" rx="9"
       fill="#2a1847" stroke="#ff8ee0" strokeOpacity=".45" strokeWidth="2"/>)}
     <g fill="#ffd6f3" opacity=".75">
@@ -12,20 +12,20 @@ export function BeatBoard({ className }: { className?: string }) {
       <circle cx="160" cy="20" r="7"/><path d="M14 62H30M22 54V70" stroke="#ffd6f3" strokeWidth="5" strokeLinecap="round"/>
       <circle cx="68" cy="62" r="7"/><path d="M106 70 114 53 122 70Z"/><circle cx="160" cy="62" r="7"/>
     </g>
-    <rect className="sb-cursor" x="2" y="2" width="40" height="36" rx="9" fill="#ff8ee033" stroke="#fff1a8" strokeWidth="3.5"/>
+    <rect className="bs-cursor" x="2" y="2" width="40" height="36" rx="9" fill="#ff8ee033" stroke="#fff1a8" strokeWidth="3.5"/>
   </svg>
 }
 
 /** Chooser card art: a ghost in headphones calls out the board while two friends bop along. */
 export function BeatArt() {
-  return <div className="performers sb-art" aria-hidden="true">
+  return <div className="performers bs-art" aria-hidden="true">
     <svg className="stage-lights" viewBox="0 0 420 184">
       <defs>
-        <radialGradient id="sb-glow" cx=".5" cy="1" r=".75">
+        <radialGradient id="bs-glow" cx=".5" cy="1" r=".75">
           <stop stopColor="#ff9be6" stopOpacity=".4"/><stop offset="1" stopColor="#7d5cff" stopOpacity="0"/>
         </radialGradient>
       </defs>
-      <ellipse cx="210" cy="184" rx="200" ry="120" fill="url(#sb-glow)"/>
+      <ellipse cx="210" cy="184" rx="200" ry="120" fill="url(#bs-glow)"/>
       <g transform="translate(118 6)"><BeatBoardTiles/></g>
       <g fill="#9ff3ff">
         <path d="M52 40v26a7 6 0 1 1-4-5V34l18-4v6Z"/>
@@ -56,6 +56,6 @@ function BeatBoardTiles() {
   return <>
     {tiles.map(i => <rect key={i} x={(i % 4) * 46} y={Math.floor(i / 4) * 38} width="40" height="32" rx="8"
       fill="#2a1847" fillOpacity=".75" stroke="#ff8ee0" strokeOpacity=".5" strokeWidth="2"/>)}
-    <rect className="sb-cursor" width="40" height="32" rx="8" fill="#ff8ee040" stroke="#fff1a8" strokeWidth="3"/>
+    <rect className="bs-cursor" width="40" height="32" rx="8" fill="#ff8ee040" stroke="#fff1a8" strokeWidth="3"/>
   </>
 }

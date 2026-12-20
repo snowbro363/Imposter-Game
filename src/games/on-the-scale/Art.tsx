@@ -26,7 +26,7 @@ function ArtDial({ id }: { id: string }) {
 }
 
 /** Chooser card art: a ghost peeks over the top of a scale while a friend points at the needle. */
-export function SaktoArt() {
+export function OnTheScaleArt() {
   return <div className="performers sk-art" aria-hidden="true">
     <svg className="stage-lights" viewBox="0 0 420 190">
       <path d="M210 190L130 0H180L210 110 240 0H290Z" fill="#c9b6ff" opacity=".13"/>

@@ -1,6 +1,6 @@
 import type { PromptPack } from '../schema'
 
-// Turo-Turo (Most Likely To) prompts. Each one finishes the sentence "Who's most likely to…", so it
+// Most Likely To prompts. Each one finishes the sentence "Who's most likely to…", so it
 // starts with a lowercase verb and has no closing punctuation: "cry at a teleserye finale" reads as
 // "Who's most likely to… cry at a teleserye finale?" and, on the awards screen, as
 // "Most likely to: cry at a teleserye finale".
@@ -139,5 +139,5 @@ const afterDark: PromptPack = {
   ],
 }
 
-/** Every Turo-Turo pack, in setup order. The 18+ pack is last. */
+/** Every Most Likely To pack, in setup order. The 18+ pack is last. */
 export const mostLikelyPacks: PromptPack[] = [barkada, family, work, pinoy, afterDark]

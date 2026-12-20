@@ -4,7 +4,7 @@ import { deal, drawSpectrum, historyKey } from '../../../src/games/on-the-scale/
 import { activePacks, angleToValue, bands, bonusFor, coopCards, dial, drawTarget, initialSettings, isOver,
   maxCoopScore, newMatch, pointToValue, rating, reducer, score, scoreForDistance, settingsError, turnInfo,
   valueToAngle, valueToPoint, visiblePacks, winner, type Action, type Match, type Settings } from '../../../src/games/on-the-scale/logic'
-import { loadSettings, storageKey } from '../../../src/games/on-the-scale/useSakto'
+import { loadSettings, storageKey } from '../../../src/games/on-the-scale/useOnTheScale'
 import { readHistory } from '../../../src/shared/lib/bag'
 import { seeded } from '../../../src/shared/lib/rng'
 
@@ -155,8 +155,8 @@ describe('co-op', () => {
 
   test('the total maps to a rating', () => {
     expect(maxCoopScore).toBe(28)
-    expect(rating(28).title).toBe('Sakto na sakto!')
-    expect(rating(25).title).toBe('Sakto na sakto!')
+    expect(rating(28).title).toBe('Spot on!')
+    expect(rating(25).title).toBe('Spot on!')
     expect(rating(24).title).toBe('Ang galing!')
     expect(rating(13).title).toBe('Pwede na!')
     expect(rating(7).title).toBe('Medyo malayo')

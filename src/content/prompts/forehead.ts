@@ -1,10 +1,10 @@
 import type { PromptPack } from '../schema'
 
-// Noo Know! packs. Every card must be something a Filipino barkada can shout clues about without
+// Forehead Guess packs. Every card must be something a Filipino barkada can shout clues about without
 // looking anything up. Keep each pack at 60+ unique entries.
 
 const icons: PromptPack = {
-  id: 'noo-icons', name: 'Pinoy Celebrities & Icons', emoji: '🌟', prompts: [
+  id: 'forehead-icons', name: 'Pinoy Celebrities & Icons', emoji: '🌟', prompts: [
     'Alden Richards', 'Alyssa Valdez', 'Andres Bonifacio', 'Angel Locsin', 'Anne Curtis', 'apl.de.ap',
     'Apolinario Mabini', 'Arnel Pineda', 'Bea Alonzo', 'Ben&Ben', 'BINI', 'Boy Abunda',
     'Carlos Yulo', 'Catriona Gray', 'Coco Martin', 'Cong TV', 'Cory Aquino', 'Daniel Padilla',
@@ -22,7 +22,7 @@ const icons: PromptPack = {
 }
 
 const actions: PromptPack = {
-  id: 'noo-actions', name: 'Actions to Act Out', emoji: '🕺', prompts: [
+  id: 'forehead-actions', name: 'Actions to Act Out', emoji: '🕺', prompts: [
     'Answering a phone call', 'Bathing with a tabo', 'Blowing bubbles', 'Blowing out birthday candles', 'Bowling', 'Boxing',
     'Brushing your teeth', 'Building a sandcastle', 'Carrying a sack of rice', 'Changing a diaper', 'Changing a flat tire', 'Climbing a coconut tree',
     'Combing your hair', 'Conducting an orchestra', 'Crying', 'Dancing the tinikling', 'Doing jumping jacks', 'Doing push-ups',
@@ -40,7 +40,7 @@ const actions: PromptPack = {
 }
 
 const characters: PromptPack = {
-  id: 'noo-characters', name: 'Famous Characters', emoji: '🦸', prompts: [
+  id: 'forehead-characters', name: 'Famous Characters', emoji: '🦸', prompts: [
     'Aladdin', 'Ang Panday', 'Ariel', 'Barbie', 'Batman', 'Black Panther',
     'Buzz Lightyear', 'Captain America', 'Captain Barbell', 'Cinderella', 'Darna', 'Darth Vader',
     'Donald Duck', 'Doraemon', 'Dora the Explorer', 'Dracula', 'Elsa', 'Garfield',

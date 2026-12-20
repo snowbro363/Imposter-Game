@@ -207,7 +207,7 @@ function Results({ match, send, home }: Props) {
   </>
 }
 
-export function Sakto(props: Props) {
+export function OnTheScale(props: Props) {
   const { match, send } = props
   const { muted, adultContent } = usePrefs()
   switch (match.phase) {

@@ -3,8 +3,8 @@ import { BombArt } from './Art'
 import './word-bomb.css'
 
 export const wordBomb: GameDefinition = {
-  id: 'pasabog',
-  name: 'Pasabog',
+  id: 'word-bomb',
+  name: 'Word Bomb',
   tagline: 'Say an answer and pass the phone before it blows.',
   players: [3, 12],
   theme: 'word-bomb',

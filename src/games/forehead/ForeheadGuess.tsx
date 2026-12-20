@@ -9,7 +9,7 @@ import { usePrefs } from '../../shared/prefs'
 import { AdultToggle } from '../../shared/ui/AdultToggle'
 import { Ghost, Spark } from '../../shared/ui/Background'
 import { Button, Icon } from '../../shared/ui/UI'
-import { NooArt } from './Art'
+import { ForeheadArt } from './Art'
 import { buildDeck, deckPacks, type DeckPack } from './deck'
 import { durations, ranking, roundOptions, settingsError, soloLimits, teamLimits,
   type Action, type ForeheadSettings, type Mark, type Match, type Team, type View, view } from './logic'
@@ -55,7 +55,7 @@ function TeamEditor({ index, team, nextName, change }: {
 }) {
   const label = 'Team ' + (index + 1)
   const { players } = team
-  return <section className="panel nk-team" aria-label={label}>
+  return <section className="panel fg-team" aria-label={label}>
     <div className="player team-name">
       <Ghost id={index + 1}/>
       <input aria-label={label + ' name'} value={team.name} maxLength={24} placeholder={label}
@@ -91,15 +91,15 @@ function Setup({ settings, packs, update, start }: {
       })}
     </div>
   }
-  return <div className="nk-setup">
+  return <div className="fg-setup">
     <div className="hero">
-      <div><h1>Noo Know! <Spark/></h1><p>Phone on your forehead. Your barkada shouts clues.</p></div>
-      <div className="nk-hero-art"><NooArt/></div>
+      <div><h1>Forehead Guess <Spark/></h1><p>Phone on your forehead. Your barkada shouts clues.</p></div>
+      <div className="fg-hero-art"><ForeheadArt/></div>
     </div>
-    <section className="panel nk-mode">
+    <section className="panel fg-mode">
       <div className="setting">
-        <span className="label" id="nk-mode"><Icon name="users"/>Play as</span>
-        <div className="segments" role="group" aria-labelledby="nk-mode">
+        <span className="label" id="fg-mode"><Icon name="users"/>Play as</span>
+        <div className="segments" role="group" aria-labelledby="fg-mode">
           <Button aria-pressed={teams} onClick={() => update({ ...settings, mode: 'teams' })}>Two teams</Button>
           <Button aria-pressed={!teams} onClick={() => update({ ...settings, mode: 'solo' })}>Free-for-all</Button>
         </div>
@@ -112,7 +112,7 @@ function Setup({ settings, packs, update, start }: {
           next[i] = value
           update({ ...settings, teams: next })
         }}/>)}
-    </div> : <section className="panel players nk-roster">
+    </div> : <section className="panel players fg-roster">
       <div className="row">
         <h2><Icon name="users" size={24}/>Players</h2>
         <span className="counter">{players.length} / {soloLimits[1]}</span>
@@ -126,18 +126,18 @@ function Setup({ settings, packs, update, start }: {
       <Button className="add" disabled={players.length >= soloLimits[1]}
         onClick={() => update({ ...settings, players: [...players, nextPlayerName(players)] })}><Icon name="plus"/>Add player</Button>
     </section>}
-    <section className="panel nk-options">
-      <div className="nk-settings">
+    <section className="panel fg-options">
+      <div className="fg-settings">
         <div className="setting">
-          <span className="label" id="nk-seconds"><Icon name="clock"/>Turn length</span>
-          <div className="segments" role="group" aria-labelledby="nk-seconds">
+          <span className="label" id="fg-seconds"><Icon name="clock"/>Turn length</span>
+          <div className="segments" role="group" aria-labelledby="fg-seconds">
             {durations.map(seconds => <Button key={seconds} aria-pressed={settings.seconds === seconds}
               onClick={() => update({ ...settings, seconds })}>{seconds}s</Button>)}
           </div>
         </div>
         <div className="setting">
-          <span className="label" id="nk-rounds"><Icon name="loop"/>Rounds</span>
-          <div className="segments" role="group" aria-labelledby="nk-rounds">
+          <span className="label" id="fg-rounds"><Icon name="loop"/>Rounds</span>
+          <div className="segments" role="group" aria-labelledby="fg-rounds">
             {roundOptions.map(rounds => <Button key={rounds} aria-pressed={settings.rounds === rounds}
               onClick={() => update({ ...settings, rounds })}>{rounds}</Button>)}
           </div>
@@ -146,8 +146,8 @@ function Setup({ settings, packs, update, start }: {
       </div>
       <p className="note">{teams ? 'Teams take turns. Guessers rotate in the order above.' : 'Everyone guesses once per round and scores alone.'}</p>
       <div className="row"><h2><Icon name="grids"/>Decks</h2><p className="note">{count} cards</p></div>
-      <h3>Noo Know! packs</h3>
-      {chips('noo')}
+      <h3>Forehead Guess packs</h3>
+      {chips('forehead')}
       <h3>Word bank</h3>
       {chips('bank')}
     </section>
@@ -159,12 +159,12 @@ function Setup({ settings, packs, update, start }: {
 }
 
 function Scores({ v, final = false }: { v: View; final?: boolean }) {
-  if (v.mode === 'teams') return <div className="nk-scores">
+  if (v.mode === 'teams') return <div className="fg-scores">
     {v.standings.map(s => <div key={s.name}><Ghost id={s.ghost}/>{s.name}<b>{s.score}</b></div>)}
   </div>
   const { sorted } = ranking(v.standings)
   const top = sorted[0]?.score
-  return <ol className="nk-board" aria-label="Scoreboard">
+  return <ol className="fg-board" aria-label="Scoreboard">
     {(final ? sorted : v.standings).map(s => <li key={s.name} className={final && s.score === top ? 'top' : undefined}>
       <Ghost id={s.ghost % 12}/><span>{s.name}</span><b>{s.score}</b>
     </li>)}
@@ -191,7 +191,7 @@ function Ready({ v, send, muted }: { v: View; send: Dispatch<Action>; muted: boo
     <Ghost id={v.sideGhost % 12}/>
     <h1>{v.guesser} guesses</h1>
     <p>{v.clueGivers.join(', ')} {v.clueGivers.length === 1 ? 'gives' : 'give'} the clues. {v.guesser}: hold the phone sideways on your forehead, screen facing out.</p>
-    <div className="nk-howto" aria-label="Controls">
+    <div className="fg-howto" aria-label="Controls">
       <div className="correct"><b>Tilt down</b>Correct</div>
       <div className="pass"><b>Tilt up</b>Pass</div>
     </div>
@@ -217,10 +217,10 @@ function LeadIn({ done, muted, holding }: { done: () => void; muted: boolean; ho
     }, 1000)
     return () => clearTimeout(timer)
   }, [count, holding, muted, done])
-  return <div className="nk-lead">
+  return <div className="fg-lead">
     <p>Phone up on your forehead!</p>
     <motion.b key={count} initial={{ scale: 1.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} aria-live="assertive">{count}</motion.b>
-    <p className="nk-rotate">Turn the phone sideways</p>
+    <p className="fg-rotate">Turn the phone sideways</p>
   </div>
 }
 
@@ -253,36 +253,36 @@ function Live({ v, send, muted, exiting }: { v: View; send: Dispatch<Action>; mu
   const tilt = useTilt({ enabled: !paused && !exiting, onTilt: direction => mark(direction === 'down' ? 'correct' : 'pass') })
   const hidden = paused || exiting || !left
   return <>
-    <div className="nk-bar">
+    <div className="fg-bar">
       <Button className="sound" aria-label={paused ? 'Resume turn' : 'Pause turn'} disabled={!left} onClick={toggle}>
         <Icon name={paused ? 'play' : 'pause'}/>
       </Button>
-      <div className={left <= 10 ? 'nk-clock danger' : 'nk-clock'}>
+      <div className={left <= 10 ? 'fg-clock danger' : 'fg-clock'}>
         <span role="timer">{left}s</span><div><i style={{ transform: 'scaleX(' + fraction + ')' }}/></div>
       </div>
-      <b className="nk-points">{v.correct} ✓</b>
+      <b className="fg-points">{v.correct} ✓</b>
     </div>
-    {!paused && <div className="nk-card" aria-live="polite">
+    {!paused && <div className="fg-card" aria-live="polite">
       {hidden ? <h1>{left ? 'Paused' : 'Time’s up!'}</h1>
         : <motion.h1 key={v.card + '-' + v.cards.length} initial={{ scale: .9, opacity: .4 }} animate={{ scale: 1, opacity: 1 }}>{v.card}</motion.h1>}
       {!hidden && !tilt.live && <p>{tilt.permission === 'denied' ? 'Motion access is off: tap the sides'
         : tilt.permission === 'unsupported' ? 'No tilt sensor: tap the sides' : 'Tilt not detected yet: tap the sides'}</p>}
     </div>}
-    {paused ? <div className="nk-paused">
+    {paused ? <div className="fg-paused">
       <h1>Paused</h1>
       <p>Card hidden. {plural(v.cards.length, 'card')} played so far.</p>
       <Button className="primary" onClick={toggle}><Icon name="play"/>Resume</Button>
       <Button className="secondary" disabled={!v.cards.length} onClick={() => { if (!expired()) send({ type: 'undo' }) }}>Undo last card</Button>
       <Button className="text" onClick={() => send({ type: 'end' })}>End turn early</Button>
-    </div> : <div className="nk-zones">
-      <Button className="nk-zone pass" disabled={hidden} onClick={() => mark('pass')}>
+    </div> : <div className="fg-zones">
+      <Button className="fg-zone pass" disabled={hidden} onClick={() => mark('pass')}>
         <Icon name="arrow" size={28}/><span>Pass</span><small>tilt up</small>
       </Button>
-      <Button className="nk-zone correct" disabled={hidden} onClick={() => mark('correct')}>
+      <Button className="fg-zone correct" disabled={hidden} onClick={() => mark('correct')}>
         <Icon name="check" size={30}/><span>Correct</span><small>tilt down</small>
       </Button>
     </div>}
-    {flash && <motion.div key={flash.id} className={'nk-flash ' + flash.mark} aria-hidden="true"
+    {flash && <motion.div key={flash.id} className={'fg-flash ' + flash.mark} aria-hidden="true"
       initial={{ opacity: .85 }} animate={{ opacity: 0 }} transition={{ duration: .45 }}/>}
   </>
 }
@@ -294,13 +294,13 @@ function Turn({ v, send, muted, exiting }: { v: View; send: Dispatch<Action>; mu
   useWakeLock()
   useEffect(() => {
     lockLandscape()
-    document.body.classList.add('nk-playing')
+    document.body.classList.add('fg-playing')
     return () => {
-      document.body.classList.remove('nk-playing')
+      document.body.classList.remove('fg-playing')
       unlockOrientation()
     }
   }, [])
-  return createPortal(<div className="nk-turn" role="region" aria-label={v.guesser + '’s turn'}>
+  return createPortal(<div className="fg-turn" role="region" aria-label={v.guesser + '’s turn'}>
     {counting ? <LeadIn done={go} muted={muted} holding={exiting}/> : <Live v={v} send={send} muted={muted} exiting={exiting}/>}
   </div>, document.body)
 }
@@ -312,7 +312,7 @@ function Recap({ v, send, muted }: { v: View; send: Dispatch<Action>; muted: boo
     <p className="eyebrow">Round {v.round} · Time’s up</p>
     <h1>{v.mode === 'teams' ? v.side : v.guesser}</h1>
     <div className="answer"><b>+{plural(v.correct, 'point')}</b>{v.guesser} got {v.correct} of {v.cards.length}</div>
-    <div className="nk-recap">
+    <div className="fg-recap">
       <section className="correct">
         <h2><Icon name="check"/>Correct · {correct.length}</h2>
         {correct.length ? <ul>{correct.map((c, i) => <li key={i}>{c.card}</li>)}</ul> : <p>None this time</p>}
@@ -343,7 +343,7 @@ function Results({ v, again, send, home }: { v: View; again: () => void; send: D
   </>
 }
 
-export function NooKnow({ match, send, muted, exiting, home }: Props) {
+export function ForeheadGuess({ match, send, muted, exiting, home }: Props) {
   const { adultContent } = usePrefs()
   const v = view(match)
   const packs = deckPacks(adultContent)
@@ -370,7 +370,7 @@ export function NooKnow({ match, send, muted, exiting, home }: Props) {
   }
 }
 
-export function NooKnowRules() {
+export function ForeheadGuessRules() {
   return <ol className="guide">
     <li><b>Pick a guesser.</b> Play as two teams of 2–6, or free-for-all with 3–12 players. Guessers rotate every turn.</li>
     <li><b>Phone on your noo.</b> Tap Start turn, then hold the phone sideways on your forehead with the screen facing everyone else. A 3-2-1 countdown gives you time to get it up there.</li>

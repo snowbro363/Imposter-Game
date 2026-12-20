@@ -3,7 +3,7 @@ import type { PromptPack } from '../../content/schema'
 import { between, randomInt, type Random } from '../../shared/lib/rng'
 
 /**
- * Pasabog rules. The reducer is pure: anything random (fuse length, first player, prompts) is drawn
+ * Word Bomb rules. The reducer is pure: anything random (fuse length, first player, prompts) is drawn
  * by the caller and sent in the action, so tests can replay a match exactly.
  */
 

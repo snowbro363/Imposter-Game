@@ -3,7 +3,7 @@ import { beatGrids, beatSets, type BeatGrid } from '../../../src/content/prompts
 import { drawGrid, gridsFor, historyKey, poolLevel } from '../../../src/games/beat-say/grids'
 import { bpmFor, cellCount, countIn, cueAt, finalBeat, initialSettings, levels, litCell, maxLevel, newMatch, reducer,
   roster, settingsError, winners, type Action, type Match, type Settings } from '../../../src/games/beat-say/logic'
-import { loadSettings, storageKey } from '../../../src/games/beat-say/useSaktoBeat'
+import { loadSettings, storageKey } from '../../../src/games/beat-say/useBeatSay'
 import { beatTimes } from '../../../src/shared/audio/scheduler'
 import { readHistory } from '../../../src/shared/lib/bag'
 import { seeded } from '../../../src/shared/lib/rng'

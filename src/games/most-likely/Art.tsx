@@ -20,7 +20,7 @@ export function PointingHand({ className }: { className?: string }) {
 }
 
 /** Chooser card art: four ghosts point their floating hands at one startled ghost in the spotlight. */
-export function TuroArt() {
+export function MostLikelyArt() {
   return <div className="performers ml-art" aria-hidden="true">
     <svg className="stage-lights" viewBox="0 0 420 184">
       <path d="M210 184L150 0H270Z" fill="#fff2b0" opacity=".2"/>

@@ -3,9 +3,9 @@ import type { GameContext, GameController } from '../../app/types'
 import { spectrumPacks } from '../../content/prompts/on-the-scale'
 import { loadPersisted, useSaveEffect } from '../../shared/hooks/usePersisted'
 import { initialSettings, newMatch, reducer, settingsError, type Settings, type Team } from './logic'
-import { Sakto } from './Sakto'
+import { OnTheScale } from './OnTheScale'
 
-export const storageKey = 'sakto.settings.v1'
+export const storageKey = 'on-the-scale.settings.v1'
 
 const isTeam = (team: unknown): team is Team => typeof team === 'object' && team !== null &&
   typeof (team as Team).name === 'string' && Array.isArray((team as Team).players)
@@ -22,13 +22,13 @@ export function loadSettings(): Settings {
   })
 }
 
-export function useSakto({ paused, home }: GameContext): GameController {
+export function useOnTheScale({ paused, home }: GameContext): GameController {
   const [match, send] = useReducer(reducer, undefined, () => newMatch(loadSettings()))
   useSaveEffect(storageKey, match.settings, !settingsError(match.settings))
   const { phase } = match
   return {
-    screen: <Sakto match={match} send={send} paused={paused} home={home}/>,
-    screenKey: 'sakto-' + phase + '-' + match.turn,
+    screen: <OnTheScale match={match} send={send} paused={paused} home={home}/>,
+    screenKey: 'on-the-scale-' + phase + '-' + match.turn,
     atSetup: phase === 'setup',
     finished: phase === 'results',
     privateView: phase === 'clue',

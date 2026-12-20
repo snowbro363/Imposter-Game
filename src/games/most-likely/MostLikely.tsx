@@ -89,7 +89,7 @@ function Point({ match, send, paused }: Props) {
     {count > 0 ? <motion.div key={count} className="ml-count" role="timer" initial={{ scale: 1.6, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 420, damping: 22 }}>{count}</motion.div> : <>
       <motion.div className="ml-go" initial={{ scale: .3, rotate: -12 }} animate={{ scale: 1, rotate: -4 }}
-        transition={{ type: 'spring', stiffness: 380, damping: 14 }}>Turo!</motion.div>
+        transition={{ type: 'spring', stiffness: 380, damping: 14 }}>Point!</motion.div>
       <h2 className="ml-ask">Who got the most fingers?</h2>
       <div className="choices">
         {players.map((name, i) => <Button key={i} className="secondary" aria-pressed={choice === i} onClick={() => {

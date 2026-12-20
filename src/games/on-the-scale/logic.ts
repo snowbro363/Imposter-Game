@@ -3,7 +3,7 @@ import type { Team } from '../../shared/engines/teamTurns'
 import { randomInt, type Random } from '../../shared/lib/rng'
 
 /**
- * Sakto! rules. The reducer is pure: every card and hidden target is drawn by the caller and sent in
+ * On the Scale rules. The reducer is pure: every card and hidden target is drawn by the caller and sent in
  * the action, so tests can replay a match exactly.
  */
 
@@ -81,7 +81,7 @@ export const targets: Record<Goal, number[]> = { points: [6, 10, 15], rounds: [2
  * target is a bullseye, within 7 is near, within 12 is outer, and anything further misses.
  */
 export const bands = [
-  { reach: 3, points: 4, name: 'Sakto!' },
+  { reach: 3, points: 4, name: 'Bullseye' },
   { reach: 7, points: 3, name: 'Near' },
   { reach: 12, points: 2, name: 'Close' },
 ] as const
@@ -215,7 +215,7 @@ export function winner(match: Match): number | undefined {
 
 /** Co-op rating for a total out of 28. */
 export function rating(total: number): { title: string; line: string } {
-  if (total >= 25) return { title: 'Sakto na sakto!', line: 'Mind readers. Are you sharing one brain?' }
+  if (total >= 25) return { title: 'Spot on!', line: 'Mind readers. Are you sharing one brain?' }
   if (total >= 19) return { title: 'Ang galing!', line: 'Totally in sync. Your barkada gets each other.' }
   if (total >= 13) return { title: 'Pwede na!', line: 'Close enough most of the time. Not bad at all.' }
   if (total >= 7) return { title: 'Medyo malayo', line: 'You live on the same planet, just different provinces.' }

@@ -7,7 +7,7 @@ import { readHistory } from '../../../src/shared/lib/bag'
 import { seeded } from '../../../src/shared/lib/rng'
 
 describe('content', () => {
-  test('each Noo Know! pack has 60+ unique cards', () => {
+  test('each Forehead Guess pack has 60+ unique cards', () => {
     expect(foreheadPacks.map(p => p.name)).toEqual(['Pinoy Celebrities & Icons', 'Actions to Act Out', 'Famous Characters'])
     for (const pack of foreheadPacks) {
       expect(pack.prompts.length).toBeGreaterThanOrEqual(60)
@@ -28,7 +28,7 @@ describe('content', () => {
 
 describe('no repeats', () => {
   const settings: ForeheadSettings = { ...initialSettings, mode: 'solo', players: ['A', 'B', 'C'], rounds: 1, seconds: 60,
-    packs: ['noo-icons'] }
+    packs: ['forehead-icons'] }
 
   test('back-to-back games deal fresh cards until a pack runs out', () => {
     const size = foreheadPacks[0]!.prompts.length
@@ -37,7 +37,7 @@ describe('no repeats', () => {
     const random = seeded(7)
     const first = buildDeck(settings, false, random)
     expect(first).toHaveLength(needed)
-    expect(readHistory(historyKey('noo-icons'))).toHaveLength(needed)
+    expect(readHistory(historyKey('forehead-icons'))).toHaveLength(needed)
     const second = buildDeck(settings, false, random)
     const fresh = size - needed
     // The second deck uses up the rest of the pack before any card from the first game returns.
@@ -47,7 +47,7 @@ describe('no repeats', () => {
 
   test('drawDeck spreads the draw across packs and reports each history', () => {
     const packs = [
-      { id: 'a', name: 'A', emoji: '', source: 'noo' as const, cards: ['a1', 'a2', 'a3', 'a4'] },
+      { id: 'a', name: 'A', emoji: '', source: 'forehead' as const, cards: ['a1', 'a2', 'a3', 'a4'] },
       { id: 'b', name: 'B', emoji: '', source: 'bank' as const, cards: ['b1', 'b2', 'b3', 'shared'] },
     ]
     const history: Record<string, string[]> = { a: ['a1', 'a2'], b: [] }

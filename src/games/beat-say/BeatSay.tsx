@@ -61,14 +61,14 @@ function speakerDelay(): number {
 
 function MutedNote() {
   const { muted } = usePrefs()
-  return muted ? <p className="sb-muted"><Icon name="mute" size={18}/>Sound is off. Follow the lights, or turn sound on for the beat.</p> : null
+  return muted ? <p className="bs-muted"><Icon name="mute" size={18}/>Sound is off. Follow the lights, or turn sound on for the beat.</p> : null
 }
 
 function Scoreboard({ match, highlight, sort = false }: { match: Match; highlight?: number; sort?: boolean }) {
   const players = roster(match.settings)
   const rows = players.map((name, i) => ({ name, i, best: match.best[i] ?? 0, done: match.done[i] ?? false }))
   if (sort) rows.sort((a, b) => b.best - a.best || a.i - b.i)
-  return <ul className="sb-scores">
+  return <ul className="bs-scores">
     {rows.map(({ name, i, best, done }) => {
       const cleared = best >= maxLevel
       return <li key={i} className={done && !cleared ? 'out' : ''} aria-current={i === highlight || undefined}>
@@ -81,7 +81,7 @@ function Scoreboard({ match, highlight, sort = false }: { match: Match; highligh
 }
 
 function Ladder({ level }: { level: number }) {
-  return <ol className="sb-ladder" aria-label={'Level ' + level + ' of ' + maxLevel}>
+  return <ol className="bs-ladder" aria-label={'Level ' + level + ' of ' + maxLevel}>
     {levels.map(l => <li key={l.level} className={l.level < level ? 'past' : l.level === level ? 'now' : ''}>
       <b>{l.level}</b><span>{l.bpm}</span>
     </li>)}
@@ -92,13 +92,13 @@ function Board({ grid, cue, labels, answers }: { grid: BeatGrid; cue: Cue; label
   const lit = cue.kind === 'cell' ? cue.cell : -1
   const over = cue.kind === 'done' && !answers
   const words = answers || (labels && grid.set === 'pinoy')
-  return <ol className={'sb-grid' + (cue.kind === 'count' ? ' counting' : '') + (answers ? ' answers' : '')}
+  return <ol className={'bs-grid' + (cue.kind === 'count' ? ' counting' : '') + (answers ? ' answers' : '')}
     aria-label="Pictures, in reading order">
     {grid.cells.map((picture, i) => <li key={i} className={i === lit ? 'lit' : over || i < lit ? 'past' : ''}
       aria-current={i === lit || undefined}>
-      <span className="sb-emoji" role="img" aria-label={picture.word}>{picture.emoji}</span>
-      {words && <span className="sb-word">{picture.word}</span>}
-      {answers && picture.en && <span className="sb-en">{picture.en}</span>}
+      <span className="bs-emoji" role="img" aria-label={picture.word}>{picture.emoji}</span>
+      {words && <span className="bs-word">{picture.word}</span>}
+      {answers && picture.en && <span className="bs-en">{picture.en}</span>}
     </li>)}
   </ol>
 }
@@ -119,14 +119,14 @@ function Ready({ match, send }: Props) {
   return <>
     <KeepAwake/>
     <p className="eyebrow">Level {level} · {levelName(level)} · {bpmFor(level)} BPM</p>
-    {last && <p className={'sb-last ' + (last.nailed ? 'nailed' : 'slipped')}>
+    {last && <p className={'bs-last ' + (last.nailed ? 'nailed' : 'slipped')}>
       {solo ? 'You' : players[last.player]} {last.nailed ? 'nailed level ' + last.level + '!' : 'slipped on level ' + last.level + '.'}
     </p>}
     <Ghost id={match.turn % 12}/>
     <h1>{solo ? <>Level <strong>{level}</strong></> : <><strong>{name}</strong>’s turn</>}</h1>
     <p>Set the phone where everyone can see. Say each picture the moment it lights up.</p>
     <MutedNote/>
-    <Button className="primary sb-go" onClick={go}><Icon name="play" size={22}/>Drop the beat</Button>
+    <Button className="primary bs-go" onClick={go}><Icon name="play" size={22}/>Drop the beat</Button>
     <Ladder level={level}/>
     {!solo && <Scoreboard match={match} highlight={match.turn}/>}
   </>
@@ -202,21 +202,21 @@ function Run({ match, send, paused }: Props) {
   }
   const name = players[match.turn]
   const counting = cue.kind === 'count' ? cue.beat : cue.kind === 'wait' ? -1 : countIn
-  return <div className={'sb-run' + (stopped && playing ? ' held' : '')}>
+  return <div className={'bs-run' + (stopped && playing ? ' held' : '')}>
     <KeepAwake/>
     <p className="eyebrow">{solo ? '' : name + ' · '}Level {match.level} · {bpm} BPM</p>
-    {playing ? <div className="sb-count" aria-hidden="true">
+    {playing ? <div className="bs-count" aria-hidden="true">
       {Array.from({ length: countIn }, (_, i) => <motion.i key={i + '-' + (i <= counting)} className={i <= counting ? 'on' : ''}
         initial={i === counting ? { scale: 1.6 } : false} animate={{ scale: 1 }}>{i + 1}</motion.i>)}
       <span>{cue.kind === 'cell' ? 'Say it!' : 'Get ready'}</span>
-    </div> : <h1 className="sb-ask">{solo ? 'Did you nail it?' : <>Did <strong>{name}</strong> nail it?</>}</h1>}
+    </div> : <h1 className="bs-ask">{solo ? 'Did you nail it?' : <>Did <strong>{name}</strong> nail it?</>}</h1>}
     <Board grid={grid} cue={playing ? cue : { kind: 'done' }} labels={match.settings.labels} answers={!playing}/>
     {playing ? <>
       <MutedNote/>
       {stopped ? <>
         <p className="note">Paused. The run starts over from the count-in.</p>
         <Button className="primary" disabled={paused} onClick={restart}><Icon name="loop"/>Restart the beat</Button>
-      </> : <div className="sb-under">
+      </> : <div className="bs-under">
         <Button className="text" onClick={restart}><Icon name="loop" size={18}/>Start over</Button>
         <Button className="sound" aria-label="Pause" onClick={() => {
           playSound('tap', muted)
@@ -224,9 +224,9 @@ function Run({ match, send, paused }: Props) {
         }}><Icon name="pause"/></Button>
       </div>}
     </> : <>
-      <div className="controls sb-judge">
-        <Button className="secondary sb-slipped" onClick={() => judge(false)}><Icon name="close"/>Slipped</Button>
-        <Button className="primary sb-nailed" onClick={() => judge(true)}><Icon name="check"/>Nailed it</Button>
+      <div className="controls bs-judge">
+        <Button className="secondary bs-slipped" onClick={() => judge(false)}><Icon name="close"/>Slipped</Button>
+        <Button className="primary bs-nailed" onClick={() => judge(true)}><Icon name="check"/>Nailed it</Button>
       </div>
       <Button className="text" onClick={restart}><Icon name="loop" size={18}/>Run it back (no score)</Button>
     </>}
@@ -240,16 +240,16 @@ function Results({ match, send, home }: Props) {
   const best = Math.max(0, ...match.best)
   const solo = players.length === 1
   const title = solo
-    ? best >= maxLevel ? 'Sakto Master!' : best ? 'You reached level ' + best : 'Sablay! Try again?'
+    ? best >= maxLevel ? 'Beat Master!' : best ? 'You reached level ' + best : 'Slipped! Try again?'
     : !top.length ? 'Nobody nailed it!' : top.length === 1 ? players[top[0]!] + ' wins!' : 'It’s a tie!'
   const detail = solo
-    ? best >= maxLevel ? 'You cleared all ' + maxLevel + ' levels at ' + bpmFor(maxLevel) + ' BPM.' : 'Level ' + (best + 1) + ' got you. Practice makes sakto.'
+    ? best >= maxLevel ? 'You cleared all ' + maxLevel + ' levels at ' + bpmFor(maxLevel) + ' BPM.' : 'Level ' + (best + 1) + ' got you. Practice makes perfect.'
     : !top.length ? 'Everyone slipped on level 1. Rematch?'
     : top.length > 1 ? top.map(i => players[i]).join(' and ') + ' share the top level.'
-    : best >= maxLevel ? 'Cleared every level. Sakto!' : 'Highest level: ' + best + '.'
+    : best >= maxLevel ? 'Cleared every level!' : 'Highest level: ' + best + '.'
   return <>
     <p className="eyebrow">{solo ? 'Practice run' : 'Final levels'}</p>
-    <div className="sb-winners">{(top.length ? top : solo ? [0] : []).map(i => <Ghost key={i} id={i % 12}/>)}</div>
+    <div className="bs-winners">{(top.length ? top : solo ? [0] : []).map(i => <Ghost key={i} id={i % 12}/>)}</div>
     <h1>{title}</h1>
     <p>{detail}</p>
     {!solo && <Scoreboard match={match} sort/>}
@@ -262,7 +262,7 @@ function Results({ match, send, home }: Props) {
   </>
 }
 
-export function SaktoBeat(props: Props) {
+export function BeatSay(props: Props) {
   const { match, send } = props
   const { muted } = usePrefs()
   switch (match.phase) {

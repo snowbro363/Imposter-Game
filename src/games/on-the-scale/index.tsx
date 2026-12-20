@@ -1,18 +1,18 @@
 import type { GameDefinition } from '../../app/types'
-import { SaktoArt } from './Art'
+import { OnTheScaleArt } from './Art'
 import './on-the-scale.css'
 
-export const sakto: GameDefinition = {
-  id: 'sakto',
-  name: 'Sakto!',
+export const onTheScale: GameDefinition = {
+  id: 'on-the-scale',
+  name: 'On the Scale',
   tagline: 'One clue, one needle. Find the hidden spot on the scale.',
   players: [2, 16],
-  theme: 'sakto',
+  theme: 'on-the-scale',
   card: 'needle',
-  Art: SaktoArt,
+  Art: OnTheScaleArt,
   quitMessage: 'This match will end. Your players and settings will stay.',
   load: async () => {
-    const [{ useSakto }, { SaktoRules }] = await Promise.all([import('./useSakto'), import('./Rules')])
-    return { useGame: useSakto, Rules: SaktoRules }
+    const [{ useOnTheScale }, { OnTheScaleRules }] = await Promise.all([import('./useOnTheScale'), import('./Rules')])
+    return { useGame: useOnTheScale, Rules: OnTheScaleRules }
   },
 }

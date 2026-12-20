@@ -18,12 +18,12 @@ afterEach(() => {
 })
 
 test('a pair counts down, links words, matches and sees the chain', async () => {
-  await loadGame(games.find(g => g.id === 'sabay')!)
+  await loadGame(games.find(g => g.id === 'mind-meld')!)
   MotionGlobalConfig.skipAnimations = true
   vi.useFakeTimers()
   localStorage.setItem('party.prefs.v1', JSON.stringify({ muted: true, adultContent: false }))
   localStorage.setItem(storageKey, JSON.stringify({ players: ['Ana', 'Ben'], pairing: 'everyone', rounds: 2, starter: false, packs: [] }))
-  history.replaceState(null, '', '/#/sabay')
+  history.replaceState(null, '', '/#/mind-meld')
   render(<PrefsProvider><App/></PrefsProvider>)
   fireEvent.click(screen.getByRole('button', { name: 'Start Game' }))
   await wait(600)

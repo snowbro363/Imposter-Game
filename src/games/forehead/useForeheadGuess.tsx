@@ -3,7 +3,7 @@ import type { GameContext, GameController } from '../../app/types'
 import { loadPersisted, useSaveEffect } from '../../shared/hooks/usePersisted'
 import { usePrefs } from '../../shared/prefs'
 import { foreheadReducer, initialSettings, newMatch, settingsError, type ForeheadSettings } from './logic'
-import { NooKnow } from './NooKnow'
+import { ForeheadGuess } from './ForeheadGuess'
 
 const storageKey = 'forehead.settings.v1'
 
@@ -15,14 +15,14 @@ function load(): ForeheadSettings {
   })
 }
 
-export function useNooKnow({ paused, home }: GameContext): GameController {
+export function useForeheadGuess({ paused, home }: GameContext): GameController {
   const { muted } = usePrefs()
   const [match, send] = useReducer(foreheadReducer, undefined, () => newMatch(load()))
   const { phase, settings } = match.game
   useSaveEffect(storageKey, settings, !settingsError(settings))
   return {
-    screen: <NooKnow match={match} send={send} muted={muted} exiting={paused} home={home}/>,
-    screenKey: 'noo-' + phase,
+    screen: <ForeheadGuess match={match} send={send} muted={muted} exiting={paused} home={home}/>,
+    screenKey: 'forehead-' + phase,
     atSetup: phase === 'setup',
     finished: phase === 'results',
     privateView: phase === 'playing',

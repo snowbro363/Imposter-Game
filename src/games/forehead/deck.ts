@@ -10,7 +10,7 @@ export interface DeckPack {
   name: string
   emoji: string
   /** `noo`: made for this game. `bank`: an Imposter word category. */
-  source: 'noo' | 'bank'
+  source: 'forehead' | 'bank'
   cards: string[]
 }
 
@@ -18,7 +18,7 @@ export interface DeckPack {
 export function deckPacks(adultContent: boolean): DeckPack[] {
   const own = foreheadPacks
     .filter(pack => adultContent || pack.audience !== 'adult')
-    .map(pack => ({ id: pack.id, name: pack.name, emoji: pack.emoji, source: 'noo' as const, cards: pack.prompts }))
+    .map(pack => ({ id: pack.id, name: pack.name, emoji: pack.emoji, source: 'forehead' as const, cards: pack.prompts }))
   const bank = visibleCategories(adultContent).map(category => ({
     id: category.id, name: category.name, emoji: category.emoji, source: 'bank' as const,
     cards: category.words.filter(word => word.level <= 2).map(word => word.word),

@@ -187,7 +187,7 @@ function Scored({ match, send }: Props) {
   return <>
     {turn.matched ? <motion.div className="mm-burst" initial={{ scale: .3, rotate: -12 }} animate={{ scale: 1, rotate: 0 }}
       transition={{ type: 'spring', stiffness: 300, damping: 13 }}>
-      <MeldMark/><span>Sabay!</span>
+      <MeldMark/><span>Same word!</span>
     </motion.div> : <Pair turn={turn}/>}
     <h1>{turn.matched ? <><strong>{pairName(match, turn)}</strong> matched!</> : <>No match for <strong>{pairName(match, turn)}</strong></>}</h1>
     <p>{turn.matched ? 'In ' + tries + (tries === 1 ? ' try. Same brain!' : ' tries.') : tries ? 'Gave up after ' + tries + (tries === 1 ? ' try.' : ' tries.') : 'Skipped.'}</p>

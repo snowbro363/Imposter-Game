@@ -4,7 +4,7 @@ import type { Random } from '../../shared/lib/rng'
 import { maxLevel } from './logic'
 
 /** One no-repeat history per set and level, so each pool cycles through all its grids. */
-export const historyKey = (set: BeatSet, level: number) => 'sakto-beat.' + set + '.' + level
+export const historyKey = (set: BeatSet, level: number) => 'beat-say.' + set + '.' + level
 
 export const gridsFor = (set: BeatSet, level: number) => beatGrids.filter(g => g.set === set && g.level === level)
 

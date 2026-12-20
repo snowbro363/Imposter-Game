@@ -1,5 +1,5 @@
 /**
- * Sakto Beat grids: eight pictures said one per beat. Each grid is tagged with the level it is
+ * Beat Say grids: eight pictures said one per beat. Each grid is tagged with the level it is
  * built for (1 = two easy pictures, 6 = sound-alike ladders at 140 BPM).
  *
  * Emoji are limited to Unicode 12 or older so they draw on current Android, iOS and Windows, and

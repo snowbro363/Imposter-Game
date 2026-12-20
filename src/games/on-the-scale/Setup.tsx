@@ -65,7 +65,7 @@ export function Setup({ settings: s, update, start }: {
   }
   return <>
     <div className="hero sk-hero">
-      <div><h1>Sakto! <Spark/></h1><p>One clue. One needle. Find the hidden spot on the scale.</p></div>
+      <div><h1>On the Scale <Spark/></h1><p>One clue. One needle. Find the hidden spot on the scale.</p></div>
       <HeroDial/>
     </div>
     <section className="panel sk-mode">

@@ -1,6 +1,6 @@
 import type { PromptPack } from '../schema'
 
-// Pasabog (Word Bomb) prompts. Bomb prompts are categories with many answers, so a circle can keep
+// Word Bomb prompts. Bomb prompts are categories with many answers, so a circle can keep
 // going for 45 seconds without repeats. Quick Three prompts must be answerable in 5 seconds.
 
 export type WordBombMode = 'bomb' | 'quick'

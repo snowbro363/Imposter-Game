@@ -1,7 +1,7 @@
 import { beatSets, type BeatGrid, type BeatLevel, type BeatSet } from '../../content/prompts/beat-say'
 
 /**
- * Sakto Beat rules. Players take turns in roster order. Everyone still in plays the current level
+ * Beat Say rules. Players take turns in roster order. Everyone still in plays the current level
  * once per round; Nailed it moves them up, Slipped ends their run. The reducer is pure: the grid
  * is drawn by the caller and sent in the action.
  */
@@ -61,7 +61,7 @@ export const levels: { level: BeatLevel; bpm: number; name: string }[] = [
   { level: 3, bpm: 110, name: 'Groove' },
   { level: 4, bpm: 120, name: 'Bilis' },
   { level: 5, bpm: 130, name: 'Turbo' },
-  { level: 6, bpm: 140, name: 'Sakto Master' },
+  { level: 6, bpm: 140, name: 'Beat Master' },
 ]
 export const maxLevel = levels.length as BeatLevel
 

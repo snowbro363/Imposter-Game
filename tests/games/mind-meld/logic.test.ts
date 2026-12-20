@@ -171,9 +171,9 @@ describe('leaderboard and awards', () => {
     expect(byId.oneShot).toBeUndefined()
   })
 
-  test('a first-try match from another pair earns Sabay Agad', () => {
+  test('a first-try match from another pair earns First Try', () => {
     let m = start(settings(4))
-    // Both pairs match first try; the tie goes to 0-3, so 1-2 takes Sabay Agad.
+    // Both pairs match first try; the tie goes to 0-3, so 1-2 takes First Try.
     m = play(runTurn(m, 1), { type: 'next' })
     m = runTurn(m, 1)
     const list = awards(m)

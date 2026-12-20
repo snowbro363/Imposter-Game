@@ -1,6 +1,6 @@
 # Party Games
 
-Choose **Imposter** (3–12 people), **Charades** (4–12 people), **Reverse Charades** (6–12 people), **Noo Know!** (3–12 people) or **Pasabog** (3–12 people) on the opening screen. All five work on one shared phone. Use **Games** to switch and **How to play** for game-specific instructions. Each game has its own address (for example `#/imposter`), so refreshing keeps you in the same game. The site uses React 19, strict TypeScript, Vite, Motion and plain CSS. All game logic runs in the browser, and the site installs as an app and works offline.
+Choose **Imposter** (3–12 people), **Charades** (4–12 people), **Reverse Charades** (6–12 people), **Forehead Guess**, **Word Bomb**, **Beat Say**, **Mind Meld**, **On the Scale** or **Most Likely To** on the opening screen. All nine work on one shared phone. Use **Games** to switch and **How to play** for game-specific instructions. Each game has its own address (for example `#/imposter`), so refreshing keeps you in the same game. The site uses React 19, strict TypeScript, Vite, Motion and plain CSS. All game logic runs in the browser, and the site installs as an app and works offline.
 
 ## Run locally
 
@@ -70,17 +70,33 @@ The six packs in [src/content/prompts/charades.ts](src/content/prompts/charades.
 - In a single-imposter game a wrong elimination ends the round. With multiple imposters, play continues if at least two crew remain per active imposter, and the remaining players get one minute to discuss and vote again.
 - Each winning team member earns one point. Session scores survive a refresh but reset when the tab closes.
 
-## Noo Know!
+## Forehead Guess
 
 A forehead guessing game. The guesser holds the phone on their forehead in landscape while the group shouts clues. Tilt the phone down for **Correct** and up to **Pass**. The large tap zones on screen do the same on phones without motion sensors, or when motion access is declined. iPhones ask for motion permission when a turn starts.
 
 Play as two teams or free-for-all. Turns last 60 or 90 seconds after a 3-2-1 lead-in, and the recap lists every correct and passed card. Decks mix easy Imposter categories with packs made for acting out and Pinoy icons. Cards don't repeat across games until a pack runs out.
 
-## Pasabog
+## Word Bomb
 
 A hot-potato word game. A prompt appears ("Something sold in a sari-sari store"). Say a valid answer out loud, tap **Pass** and hand the phone on before the hidden fuse runs out. The fuse lasts 15–45 seconds, ticking faster as it burns. Whoever holds the phone at the boom gets a strike; **Wrong holder?** moves it. Players with all their strikes are out, and the last one standing wins.
 
 **Quick Three** mode: each player gets a prompt like "Name 3 Jollibee menu items" and five seconds. The group taps **Got it** or **Missed**. First to the target score wins, or play a set number of rounds.
+
+## Beat Say
+
+Say each picture on the beat. Eight emoji pictures appear, an original synthesized drum loop counts in four beats, then a highlight steps across the pictures one beat at a time. Say each picture's name exactly when it lights up, watching for sound-alikes like Cat, Hat and Bat. The group judges **Nailed it** (move up a level) or **Slipped** (your run ends). Six levels run from 90 to 140 BPM, and the highest level wins. A Pinoy set is said in Tagalog. Play with 1–12 people, or solo to practice.
+
+## Mind Meld
+
+Two players count down and say a word at the same moment. If the words differ, both think of one word that links them and go again, until they say the same word. Fewer tries score more (1 try is 5 points, down to 1 point for 6–10 tries), and a pair gives up after 10. Pairs rotate so everyone partners up. Typing the words is optional and shows the whole chain in the recap. Play with 2–12 people.
+
+## On the Scale
+
+Each card is a scale with two ends, like Cold ↔ Hot. The clue-giver privately sees where a hidden target sits on the dial and says one clue. Their team drags the needle to the spot, and the other team can call left or right for a bonus point. A bullseye scores 4, then 3, then 2. Play as two teams racing to a score or a set number of rounds, or co-op over 7 cards.
+
+## Most Likely To
+
+A card reads "Who's most likely to… cry at a teleserye finale?". In **Point** mode everyone points at once after a countdown and you tap who got the most fingers. In **Phone vote** mode everyone votes in private and the results appear as a bar chart. After 10, 15 or 20 prompts (or whenever an endless game ends), each player gets a title from the prompt they won most. Play with 3–12 people.
 
 ## Music
 

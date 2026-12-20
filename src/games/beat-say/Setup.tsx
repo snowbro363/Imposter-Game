@@ -25,9 +25,9 @@ export function Setup({ settings: s, update, start }: {
     change({ players: [...s.players, 'Player ' + number] })
   }
   return <>
-    <div className="hero sb-hero">
-      <div><h1>Sakto Beat <Spark/></h1><p>Say each picture right on the beat. One slip and you’re out.</p></div>
-      <BeatBoard className="sb-hero-board"/>
+    <div className="hero bs-hero">
+      <div><h1>Beat Say <Spark/></h1><p>Say each picture right on the beat. One slip and you’re out.</p></div>
+      <BeatBoard className="bs-hero-board"/>
     </div>
     <div className="board">
       <section className="panel players">
@@ -51,18 +51,18 @@ export function Setup({ settings: s, update, start }: {
         <p className="note">{s.solo ? 'Practice on your own. Your barkada list is kept for later.' : 'Turns go in this order.'}</p>
       </section>
       <div className="options">
-        <section className="panel rules sb-options">
+        <section className="panel rules bs-options">
           <h2><Icon name="sliders" size={24}/>Game settings</h2>
           <div className="setting">
-            <div className="label" id="sb-mode"><Icon name="users"/>Play</div>
-            <div className="segments" role="group" aria-labelledby="sb-mode">
+            <div className="label" id="bs-mode"><Icon name="users"/>Play</div>
+            <div className="segments" role="group" aria-labelledby="bs-mode">
               <Button aria-pressed={!s.solo} onClick={() => change({ solo: false })}>Barkada</Button>
               <Button aria-pressed={s.solo} onClick={() => change({ solo: true })}>Solo practice</Button>
             </div>
           </div>
           <div className="setting">
-            <div className="label" id="sb-labels"><Icon name="edit"/>Tagalog labels</div>
-            <div className="segments" role="group" aria-labelledby="sb-labels">
+            <div className="label" id="bs-labels"><Icon name="edit"/>Tagalog labels</div>
+            <div className="segments" role="group" aria-labelledby="bs-labels">
               <Button aria-pressed={!s.labels} onClick={() => change({ labels: false })}>Off</Button>
               <Button aria-pressed={s.labels} onClick={() => change({ labels: true })}>On</Button>
             </div>
@@ -70,10 +70,10 @@ export function Setup({ settings: s, update, start }: {
           <p className="note">Labels show the Tagalog word under each Pinoy picture.</p>
           <div className="setting">
             <div className="label"><Icon name="music"/>Tempo</div>
-            <span className="sb-tempo">{maxLevel} levels · {bpmFor(1)} → {bpmFor(maxLevel)} BPM</span>
+            <span className="bs-tempo">{maxLevel} levels · {bpmFor(1)} → {bpmFor(maxLevel)} BPM</span>
           </div>
         </section>
-        <section className="panel sb-sets">
+        <section className="panel bs-sets">
           <div className="row"><h2><Icon name="grids" size={24}/>Picture sets</h2><p className="note">{count} grids</p></div>
           <div className="chips">
             {beatSets.map(set => {

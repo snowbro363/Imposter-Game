@@ -42,7 +42,7 @@ export function Setup({ settings: s, update, start }: {
   }
   return <>
     <div className="hero mm-hero">
-      <div><h1>Sabay! <Spark/></h1><p>Count down, say a word at the same time, and keep linking until your brains match.</p></div>
+      <div><h1>Mind Meld <Spark/></h1><p>Count down, say a word at the same time, and keep linking until your brains match.</p></div>
       <MeldMark className="mm-hero-mark"/>
     </div>
     <div className="board">

@@ -1,15 +1,15 @@
 import { Ghost } from '../../shared/ui/Background'
 
 /** A ghost with a phone on its forehead while two friends shout clues. */
-export function NooArt() {
-  return <div className="performers noo-art" aria-hidden="true">
+export function ForeheadArt() {
+  return <div className="performers fg-art" aria-hidden="true">
     <svg className="stage-lights" viewBox="0 0 420 184">
       <defs>
-        <radialGradient id="noo-glow" cx=".5" cy="1" r=".75">
+        <radialGradient id="fg-glow" cx=".5" cy="1" r=".75">
           <stop stopColor="#f4ff9a" stopOpacity=".42"/><stop offset="1" stopColor="#c6ff6a" stopOpacity="0"/>
         </radialGradient>
       </defs>
-      <ellipse cx="210" cy="184" rx="190" ry="120" fill="url(#noo-glow)"/>
+      <ellipse cx="210" cy="184" rx="190" ry="120" fill="url(#fg-glow)"/>
       <g fill="#fff6b0">
         <path d="M176 10Q178 26 189 27Q178 28 176 44Q174 28 163 27Q174 26 176 10M392 112Q393 124 402 125Q393 126 392 138Q391 126 382 125Q391 124 392 112"/>
         <circle cx="28" cy="134" r="3"/><circle cx="246" cy="14" r="2.5"/>
@@ -25,7 +25,7 @@ export function NooArt() {
     </svg>
     <div className="cast cast-left"><Ghost id={3}/></div>
     <div className="cast cast-right"><Ghost id={1}/></div>
-    <div className="cast lead noo-lead">
+    <div className="cast lead fg-lead">
       <Ghost id={5}/>
       <svg viewBox="0 0 160 193" className="costume">
         <g fill="none" stroke="#f7ffb0" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">

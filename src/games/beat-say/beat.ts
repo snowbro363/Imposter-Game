@@ -2,7 +2,7 @@ import { drums, secondsPerBeat } from '../../shared/audio/scheduler'
 import { countIn, finalBeat } from './logic'
 
 /**
- * Sakto Beat's own groove, all synthesized: a woodblock count-in, then two bars of kick, snare,
+ * Beat Say's own groove, all synthesized: a woodblock count-in, then two bars of kick, snare,
  * off-beat hats and a plucky bass line, and a closing hit.
  */
 

@@ -35,7 +35,7 @@ export function Setup({ settings: s, update, start }: {
   }
   return <>
     <div className="hero wb-hero">
-      <div><h1>Pasabog <Spark/></h1><p>{bomb ? 'Say an answer, pass the phone. Don’t be holding it when it blows.' : 'Name three in five seconds.'}</p></div>
+      <div><h1>Word Bomb <Spark/></h1><p>{bomb ? 'Say an answer, pass the phone. Don’t be holding it when it blows.' : 'Name three in five seconds.'}</p></div>
       <Bomb className="wb-hero-bomb"/>
     </div>
     <div className="board">

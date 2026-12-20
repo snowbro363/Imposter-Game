@@ -1,10 +1,10 @@
-import { saktoBeat } from '../games/beat-say'
+import { beatSay } from '../games/beat-say'
 import { charades, reverseCharades } from '../games/charades'
-import { nooKnow } from '../games/forehead'
+import { foreheadGuess } from '../games/forehead'
 import { imposter } from '../games/imposter'
 import { mindMeld } from '../games/mind-meld'
-import { sakto } from '../games/on-the-scale'
-import { turoTuro } from '../games/most-likely'
+import { onTheScale } from '../games/on-the-scale'
+import { mostLikely } from '../games/most-likely'
 import { wordBomb } from '../games/word-bomb'
 import type { GameDefinition } from './types'
 
@@ -16,12 +16,12 @@ export const games: GameDefinition[] = [
   imposter,
   charades,
   reverseCharades,
-  nooKnow,
+  foreheadGuess,
   wordBomb,
-  saktoBeat,
+  beatSay,
   mindMeld,
-  sakto,
-  turoTuro,
+  onTheScale,
+  mostLikely,
 ]
 
 export const gameIds = games.map(game => game.id)

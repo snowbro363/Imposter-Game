@@ -4,7 +4,7 @@ import { shuffle } from '../../shared/lib/shuffle'
 import type { Random } from '../../shared/lib/rng'
 
 /**
- * Sabay! rules. Two players count down together and say a word at the same moment. If the words
+ * Mind Meld rules. Two players count down together and say a word at the same moment. If the words
  * differ, both look for a word that links the two and try again, until they say the same word or
  * run out of tries. The reducer is pure: random draws (seating order, starter words) arrive in actions.
  */
@@ -340,6 +340,6 @@ export function awards(match: Match): Award[] {
   // A first-try match, from a pair other than the Twin Brains, who already have their title.
   const twinKey = twins && pairKey(twins.a, twins.b)
   const shot = match.turns.find(t => t.done && t.matched && t.attempts.length === 1 && pairKey(t.a, t.b) !== twinKey)
-  if (shot) out.push({ id: 'oneShot', title: 'Sabay Agad', emoji: '⚡', players: [shot.a, shot.b], detail: 'Matched on the very first try' })
+  if (shot) out.push({ id: 'oneShot', title: 'First Try', emoji: '⚡', players: [shot.a, shot.b], detail: 'Matched on the very first try' })
   return out
 }

@@ -3,8 +3,8 @@ import { MeldArt } from './Art'
 import './mind-meld.css'
 
 export const mindMeld: GameDefinition = {
-  id: 'sabay',
-  name: 'Sabay!',
+  id: 'mind-meld',
+  name: 'Mind Meld',
   tagline: 'Say a word at the same time, then keep linking until your brains match.',
   players: [2, 12],
   theme: 'mind-meld',

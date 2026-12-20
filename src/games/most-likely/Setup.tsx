@@ -31,7 +31,7 @@ export function Setup({ settings: s, update, start }: {
   }
   return <>
     <div className="hero ml-hero">
-      <div><h1>Turo-Turo <Spark/></h1><p>Most Likely To. Read the card, then point at the friend who fits it best.</p></div>
+      <div><h1>Most Likely To <Spark/></h1><p>Read the card, then point at the friend who fits it best.</p></div>
       <PointingHand className="ml-hero-hand"/>
     </div>
     <div className="board">

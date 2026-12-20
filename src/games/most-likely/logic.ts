@@ -2,7 +2,7 @@ import { mostLikelyPacks } from '../../content/prompts/most-likely'
 import type { PromptPack } from '../../content/schema'
 
 /**
- * Turo-Turo (Most Likely To) rules. The reducer is pure: prompts are drawn by the caller and sent in
+ * Most Likely To rules. The reducer is pure: prompts are drawn by the caller and sent in
  * the action, so tests can replay a match exactly.
  */
 

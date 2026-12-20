@@ -1,10 +1,10 @@
-/* Sakto! (spectrum guessing) */
+/* On the Scale (spectrum guessing) */
 
 /* Chooser card */
 .game-card.needle { --tint:#9fe8ff; border-color:#8fd4ff5c; background:linear-gradient(145deg,#1f2b5c,#1b1838 90%) }
 .needle .game-art { background:radial-gradient(ellipse at 50% 112%,#9ee9ff,#5a63e8 46%,#24196a 92%) }
 .needle .game-copy p { color:#d3dcf4 }
-.needle .primary, .sakto .primary {
+.needle .primary, .on-the-scale .primary {
   color:#15123a; text-shadow:none; background:linear-gradient(110deg,#8ef1ff,#b9a0ff);
   box-shadow:0 7px 25px #8ec9ff21,inset 0 -3px 0 #5a4bc055; border-color:#d6ccff99;
 }
@@ -16,13 +16,13 @@
 .sk-art .cast-right { right:2% }
 
 /* Theme */
-.sakto { --accent:#9fe8ff }
-.sakto .eyebrow, .sakto .stage strong { color:#a9e9ff }
-.sakto .segments button[aria-pressed=true] { background:linear-gradient(#8f7bff,#6e5ce8); color:white }
-.sakto .label > svg { color:#8ee6ff }
-.sakto h2 svg { color:#b9a0ff }
-.sakto .add { border-color:#8fd4ff80; color:#b5e7ff; background:#7fd8ff09 }
-.sakto .counter { color:#bfeaff; background:#7fd8ff21; border-color:#8fd4ff2b }
+.on-the-scale { --accent:#9fe8ff }
+.on-the-scale .eyebrow, .on-the-scale .stage strong { color:#a9e9ff }
+.on-the-scale .segments button[aria-pressed=true] { background:linear-gradient(#8f7bff,#6e5ce8); color:white }
+.on-the-scale .label > svg { color:#8ee6ff }
+.on-the-scale h2 svg { color:#b9a0ff }
+.on-the-scale .add { border-color:#8fd4ff80; color:#b5e7ff; background:#7fd8ff09 }
+.on-the-scale .counter { color:#bfeaff; background:#7fd8ff21; border-color:#8fd4ff2b }
 
 /* Setup */
 .sk-hero { justify-content:space-between }
@@ -66,12 +66,12 @@
 .sk-ends span:last-child { text-align:right; color:#ffb3d4 }
 
 /* Clue card */
-.sakto .role .sk-dial { margin:0 auto }
-.sakto .role .sk-ends { font-size:17px }
+.on-the-scale .role .sk-dial { margin:0 auto }
+.on-the-scale .role .sk-ends { font-size:17px }
 .sk-hint { font-size:16px; color:#e8e2ff }
 .sk-hint em { font-style:normal; color:#ffe066 }
 .sk-under { margin-top:14px }
-.sakto .stage .text { margin-top:4px }
+.on-the-scale .stage .text { margin-top:4px }
 
 /* Guess, call, reveal */
 .sk-calls { gap:10px; margin-top:16px }
@@ -119,6 +119,6 @@
   .sk-hero-art { width:42%; margin-right:0 }
   .sk-mode .setting { flex-wrap:wrap }
   .sk-options .setting { flex-wrap:wrap; gap:6px }
-  .sakto .stage h1 { font-size:clamp(24px,7vw,32px) }
+  .on-the-scale .stage h1 { font-size:clamp(24px,7vw,32px) }
   .sk-dial { margin-top:10px }
 }

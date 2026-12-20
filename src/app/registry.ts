@@ -4,6 +4,7 @@ import { nooKnow } from '../games/forehead'
 import { imposter } from '../games/imposter'
 import { mindMeld } from '../games/mind-meld'
 import { sakto } from '../games/on-the-scale'
+import { turoTuro } from '../games/most-likely'
 import { wordBomb } from '../games/word-bomb'
 import type { GameDefinition } from './types'
 
@@ -20,6 +21,7 @@ export const games: GameDefinition[] = [
   saktoBeat,
   mindMeld,
   sakto,
+  turoTuro,
 ]
 
 export const gameIds = games.map(game => game.id)

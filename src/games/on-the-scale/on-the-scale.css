@@ -1,0 +1,124 @@
+/* Sakto! (spectrum guessing) */
+
+/* Chooser card */
+.game-card.needle { --tint:#9fe8ff; border-color:#8fd4ff5c; background:linear-gradient(145deg,#1f2b5c,#1b1838 90%) }
+.needle .game-art { background:radial-gradient(ellipse at 50% 112%,#9ee9ff,#5a63e8 46%,#24196a 92%) }
+.needle .game-copy p { color:#d3dcf4 }
+.needle .primary, .sakto .primary {
+  color:#15123a; text-shadow:none; background:linear-gradient(110deg,#8ef1ff,#b9a0ff);
+  box-shadow:0 7px 25px #8ec9ff21,inset 0 -3px 0 #5a4bc055; border-color:#d6ccff99;
+}
+.sk-art-dial { position:absolute; width:100%; bottom:0; overflow:visible }
+.sk-peek { position:absolute; width:26%; left:37%; bottom:34%; animation:sk-peek 2.8s ease-in-out infinite alternate }
+@keyframes sk-peek { from { transform:translateY(12%) rotate(-3deg) } to { transform:translateY(-4%) rotate(3deg) } }
+.sk-art .cast { width:20%; bottom:-5% }
+.sk-art .cast-left { left:2% }
+.sk-art .cast-right { right:2% }
+
+/* Theme */
+.sakto { --accent:#9fe8ff }
+.sakto .eyebrow, .sakto .stage strong { color:#a9e9ff }
+.sakto .segments button[aria-pressed=true] { background:linear-gradient(#8f7bff,#6e5ce8); color:white }
+.sakto .label > svg { color:#8ee6ff }
+.sakto h2 svg { color:#b9a0ff }
+.sakto .add { border-color:#8fd4ff80; color:#b5e7ff; background:#7fd8ff09 }
+.sakto .counter { color:#bfeaff; background:#7fd8ff21; border-color:#8fd4ff2b }
+
+/* Setup */
+.sk-hero { justify-content:space-between }
+.sk-hero-art { position:relative; flex:none; width:clamp(130px,24vw,210px); aspect-ratio:2.2; align-self:flex-end; margin-right:2% }
+.sk-hero-art .sk-peek { width:30%; left:35%; bottom:30% }
+.sk-mode { padding-block:14px }
+.sk-mode .note { margin-top:4px }
+.sk-teams, .sk-roster, .sk-split { margin-top:16px }
+.sk-team { display:grid; gap:8px; align-content:start; padding:16px }
+.sk-team .player { min-height:44px }
+.sk-team .player span { width:22px; color:var(--muted); text-align:center; font-size:14px }
+.sk-team-name { background:#ffbd4a0d; border-color:#ffc96b47; color:#ffd88a; padding:5px 14px; font-size:19px }
+.sk-team + .sk-team .sk-team-name { background:#da65f40b; border-color:#d98bff47; color:#e2b2ff }
+.sk-team .add { min-height:42px; height:42px; font-size:15px }
+.sk-split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start }
+.sk-options .note { margin-top:-4px }
+.sk-packs .chips { grid-template-columns:repeat(2,minmax(0,1fr)) }
+
+/* Dial */
+.sk-dial { display:block; width:min(100%,420px); margin:16px auto 6px; user-select:none; -webkit-user-select:none }
+.sk-dial svg { width:100%; height:auto; overflow:visible }
+.sk-dial.live svg { touch-action:none; cursor:grab; border-radius:12px }
+.sk-dial.live svg:active { cursor:grabbing }
+.sk-face { fill:url(#sk-face) }
+.sk-rim { fill:none; stroke:#cdb8ff; stroke-width:2.5; stroke-linecap:round }
+.sk-ticks path { stroke:#ffffff50; stroke-width:1.6; stroke-linecap:round }
+.sk-outer { fill:#7fd8ff; fill-opacity:.8 }
+.sk-near { fill:#ff8fc0 }
+.sk-bull { fill:#ffe066 }
+.sk-band-label { font-size:10px; font-weight:1000; text-anchor:middle; dominant-baseline:middle; fill:#1a1540 }
+.sk-target { stroke:#fff; stroke-width:1.4; stroke-dasharray:3 3; opacity:.85 }
+.sk-grow { transform-box:view-box; transform-origin:120px 120px; animation:sk-grow .75s .25s cubic-bezier(.3,1.5,.5,1) both }
+@keyframes sk-grow { from { transform:scale(0) rotate(-40deg); opacity:0 } to { transform:none; opacity:1 } }
+.sk-needle line { stroke:#fff; stroke-width:4; stroke-linecap:round; filter:drop-shadow(0 0 4px #b9a0ff) }
+.sk-grip { fill:#b69bff; stroke:#fff; stroke-width:3 }
+.sk-hub { fill:#fff; stroke:#b69bff; stroke-width:3 }
+.sk-dial.live svg:focus-visible { outline:3px solid #ffdc88; outline-offset:6px }
+.sk-ends { display:flex; justify-content:space-between; gap:12px; margin-top:6px; font-size:clamp(16px,4.4vw,20px); font-weight:1000; line-height:1.15 }
+.sk-ends span { max-width:48%; color:#a9e9ff }
+.sk-ends span:first-child { text-align:left }
+.sk-ends span:last-child { text-align:right; color:#ffb3d4 }
+
+/* Clue card */
+.sakto .role .sk-dial { margin:0 auto }
+.sakto .role .sk-ends { font-size:17px }
+.sk-hint { font-size:16px; color:#e8e2ff }
+.sk-hint em { font-style:normal; color:#ffe066 }
+.sk-under { margin-top:14px }
+.sakto .stage .text { margin-top:4px }
+
+/* Guess, call, reveal */
+.sk-calls { gap:10px; margin-top:16px }
+.sk-calls button { flex:1; height:auto; min-height:74px; flex-wrap:wrap; font-size:19px; border-radius:16px; padding:8px 10px }
+.sk-calls button:first-child > svg { transform:rotate(180deg) }
+.sk-calls small { width:100%; font-size:13px; color:var(--muted); font-weight:700 }
+.sk-points { display:inline-flex; align-items:baseline; gap:10px; margin:10px auto 0; padding:8px 22px; border-radius:20px; background:var(--inset); border:1px solid #ffffff20 }
+.sk-points b { font-size:clamp(38px,10vw,52px); line-height:1 }
+.sk-points span { font-size:20px; font-weight:1000 }
+.sk-points.p4 { border-color:#ffe066; box-shadow:0 0 28px #ffe06655; color:#ffe066 }
+.sk-points.p3 { border-color:#ff8fc0; color:#ffb3d4 }
+.sk-points.p2 { border-color:#7fd8ff; color:#a9e9ff }
+.sk-points.p0 { color:#cfc9e8 }
+.sk-bonus { margin-top:10px; font-weight:800 }
+.sk-scores { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:20px }
+.sk-scores > div { display:flex; flex-direction:column; align-items:center; gap:4px; padding:12px 8px; border-radius:16px; background:var(--inset); border:1px solid #ffffff10; color:#ffd88a }
+.sk-scores > div + div { color:#e2b2ff }
+.sk-scores > div[aria-current] { border-color:#a9e9ff80; background:#7fd8ff14 }
+.sk-scores .ghost { width:36px }
+.sk-scores span { font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100% }
+.sk-scores b { font-size:30px; color:white; line-height:1.1 }
+.sk-scores .note { grid-column:1/-1; margin:0 }
+.sk-coop-score { margin-top:18px; font-size:17px; display:flex; justify-content:center; align-items:baseline; gap:8px }
+.sk-coop-score b { color:white; font-size:22px }
+
+/* Results */
+.sk-winners { display:flex; justify-content:center; gap:8px }
+.sk-winners .ghost { width:86px; animation:bob 1.6s ease-in-out infinite alternate }
+.sk-total { display:flex; justify-content:center; align-items:baseline; gap:6px; color:#ffe066 }
+.sk-total b { font-size:clamp(64px,18vw,92px); line-height:1 }
+.sk-total span { font-size:24px; color:var(--muted) }
+.sk-history { list-style:none; padding:0; margin:20px 0 4px; display:grid; gap:6px; text-align:left }
+.sk-history li { display:flex; align-items:center; gap:10px; padding:7px 12px; border-radius:14px; background:var(--inset); border:1px solid #ffffff10 }
+.sk-history .ghost { width:26px }
+.sk-history span { flex:1; min-width:0; display:grid; font-size:15px }
+.sk-history span small { color:var(--muted); font-size:12px }
+.sk-history b { font-size:20px }
+
+@media (max-width:855px) {
+  .sk-split { grid-template-columns:100% }
+  .sk-team { padding:12px }
+}
+@media (max-width:560px) {
+  .team-grid.sk-teams { grid-template-columns:100% }
+  .sk-hero-art { width:42%; margin-right:0 }
+  .sk-mode .setting { flex-wrap:wrap }
+  .sk-options .setting { flex-wrap:wrap; gap:6px }
+  .sakto .stage h1 { font-size:clamp(24px,7vw,32px) }
+  .sk-dial { margin-top:10px }
+}

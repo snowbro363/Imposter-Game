@@ -1,0 +1,128 @@
+.game-card.werewolf {
+  --tint:#9bdcff; border-color:#70adff70; background:linear-gradient(145deg,#223e71,#181e42 90%);
+}
+.werewolf .game-art { background:radial-gradient(ellipse at 62% 80%,#70cdff,#4157c3 50%,#1b2060 96%) }
+.wolf-cub { position:absolute; width:43%; bottom:-4%; left:26%; rotate:-6deg; animation:bob 3.7s ease-in-out alternate infinite }
+.werewolf .primary {
+  background:linear-gradient(110deg,#8de7ff,#839aff); color:#101c49; border-color:#b4dbff;
+  text-shadow:none; box-shadow:0 6px 22px #4574ed30,inset 0 -3px 0 #294aa54a;
+}
+.werewolf { --purple:#9adfff }
+.werewolf .hero { height:110px }
+.werewolf .hero p { max-width:none }
+.wolf-board { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:18px; align-items:start }
+.wolf-board .segments button[aria-pressed=true] { background:#94d9ff; color:#162c4c }
+.wolf-mode { margin-top:14px; display:flex }
+.wolf-mode button { flex:1 }
+.wolf-private section { margin-top:16px; padding:16px 12px; background:var(--inset); border-radius:18px }
+.wolf-private h2 { justify-content:center; margin-bottom:8px }
+.wolf-private .choices { margin:12px 0 0 }
+.wolf-private .secondary[aria-pressed=true] { background:#314d9c; box-shadow:inset 0 0 0 2px #98dfff }
+.wolf-private section > .secondary, .wolf-private > .secondary { margin-top:10px; min-height:44px }
+.wolf-picker .setting { margin-top:15px }
+.wolf-picker .select svg { pointer-events:none }
+.wolf-browse, .night-extra { margin-top:14px; font-size:15px; color:var(--purple); border-color:#9adfff55; border-radius:14px }
+.wolf-more { border-style:dashed !important; color:var(--side) }
+.role-book { width:min(94%,610px); max-height:92vh; max-height:92dvh; overflow:hidden }
+.role-book .modal-body { display:flex; flex-direction:column; gap:12px; height:min(780px,90vh); height:min(780px,90dvh); padding:18px }
+.role-search { padding:11px 14px; background:var(--inset); border:1px solid var(--line); border-radius:12px; width:100% }
+.role-book .segments button { flex:1; min-width:0 }
+.role-list { overflow:auto; min-height:0; flex:1; padding:4px; overscroll-behavior:contain }
+.role-list:empty { display:none }
+.wolf-entry { width:100%; text-align:left; gap:12px; background:var(--inset); line-height:1.3; padding:13px;
+  border:1px solid var(--line); border-radius:14px; margin-bottom:8px; --side:#91e7cd }
+.wolf-entry[aria-pressed=true] { border-color:var(--side); background:#ffffff09 }
+.wolf-entry:disabled { opacity:.8 }
+.wolf-entry > span:first-child { font-size:24px }
+.wolf-entry > span:nth-child(2) { flex:1 }
+.wolf-entry em { color:var(--side); font-size:12px; font-style:normal; margin-left:5px }
+.wolf-entry small { display:block; color:#c8c7dd; font-weight:600; margin-top:4px }
+.wolf-entry svg { color:var(--side) }
+.book-footer { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.book-footer p { margin:0; font-size:14px }
+.book-footer .primary { width:30%; flex:none; min-height:46px }
+@media (max-width:450px) {
+  .role-book .modal-body { padding:12px; gap:8px }
+  .wolf-entry { gap:8px; padding:10px; font-size:15px }
+  .wolf-entry > span:first-child { font-size:19px }
+  .role-book .segments button { padding:0; font-size:13px }
+}
+.wolf-group { margin:10px 0; --side:#91e7cd }
+.wolf-group .row { color:var(--side); font-size:14px; margin-bottom:6px }
+.wolf-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+.wolf-options button {
+  padding:6px 9px; border-radius:12px; min-height:43px; font-size:14px; text-align:left;
+  background:var(--inset); border:1px solid var(--line); justify-content:flex-start; gap:6px;
+}
+.wolf-options button[aria-pressed=true] { border-color:var(--side); background:color-mix(in srgb,var(--side) 10%,transparent) }
+.wolf-options button svg { margin-left:auto; color:var(--side) }
+.wolf-options button span { font-size:18px }
+.mayor-hand { display:flex; align-items:center; gap:10px; justify-content:center; padding:8px; margin-bottom:16px; cursor:pointer }
+.mayor-hand input { width:22px; height:22px; accent-color:var(--purple); flex:none }
+.wolf-board .panel > p:not(.note) { margin-top:10px; font-size:15px }
+.wolf-board .roster { margin:18px 0 12px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.wolf-board .add { width:100%; color:var(--purple); border-color:#9adfff69 }
+.wolf-board .player { gap:6px; padding-left:9px; min-height:46px }
+.wolf-board .player .icon { width:34px }
+.wolf-board .counter { color:var(--purple); background:#86b7ff15; border-color:#86b7ff30; white-space:nowrap }
+.wolf-host { display:grid; gap:8px; margin-top:16px }
+.wolf-host .player { color:var(--purple); padding-left:16px; gap:14px }
+.wolf-board .note { margin-top:7px }
+.werewolf .role { border-color:#85b9ff90; background:radial-gradient(ellipse at 50% 5%,#344d9b,#1b214e 80%) }
+.werewolf .wolf-reader { margin:5px 0 0; font-size:24px }
+.wolf-reader + .perspective { margin-top:14px }
+.werewolf .role[aria-expanded=true] { padding:clamp(14px,4vw,22px) }
+.secret.wolf-guide {
+  --side:#91e7cd; text-align:left; justify-items:stretch; gap:14px;
+  font-size:16px; font-weight:600; line-height:1.4; color:#f3f6ff;
+}
+.wolf-entry[data-side=Pack], .wolf-guide[data-side=Pack], .wolf-group[data-side=Pack] { --side:#ff9fb6 }
+.wolf-entry[data-side=Solo], .wolf-guide[data-side=Solo], .wolf-group[data-side=Solo] { --side:#ffce8e }
+.wolf-identity { display:flex; gap:12px; align-items:center; padding-bottom:12px; border-bottom:1px solid #ffffff30 }
+.wolf-identity > span:first-child { font-size:36px; line-height:1 }
+.wolf-identity b { display:block; font-size:clamp(22px,5vw,28px) }
+.wolf-guide strong { display:block; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--side); margin-bottom:3px }
+.wolf-goal, .wolf-contact { background:#0b143966; border-radius:12px; padding:10px 12px }
+.wolf-contact { color:var(--side); font-weight:800 }
+.werewolf .eyebrow { display:flex; justify-content:center; align-items:center; gap:6px }
+.werewolf .secondary { overflow-wrap:anywhere }
+.werewolf .choices button { border-radius:15px }
+.werewolf .choices button[aria-pressed=true], .wolf-votes [aria-pressed=true] {
+  background:#314d9c; box-shadow:inset 0 0 0 2px #98dfff;
+}
+.wolf-symbol { font-size:52px; margin-top:10px }
+.wolf-cue { margin:16px 0; padding:16px; border-radius:16px; background:#8bcaff10; font-size:18px; color:#e3f4ff }
+.wolf-votes { display:grid; grid-template-columns:repeat(auto-fit,minmax(52px,1fr)); gap:8px; margin:22px 0 }
+.wolf-votes button { padding:0; border-radius:14px }
+.wolf-results { width:100%; table-layout:fixed; margin-top:20px }
+.wolf-results th:first-child { width:38% }
+.wolf-results th:last-child { width:21% }
+@media (min-width:856px) and (max-height:900px) {
+  .werewolf .hero { height:96px }
+  .werewolf .hero h1 { font-size:36px }
+  .werewolf .hero p { margin-top:2px }
+  .wolf-board .panel { padding:16px 20px }
+  .wolf-picker .setting { margin-top:8px }
+  .wolf-browse { min-height:44px; margin-top:10px }
+  .werewolf .launch { margin-top:14px }
+  .werewolf .launch .primary { min-height:54px }
+}
+@media (max-width:855px) {
+  .wolf-board { grid-template-columns:100%; gap:12px }
+  .werewolf .hero { height:105px }
+}
+@media (max-width:520px) {
+  .wolf-picker > .row { flex-wrap:wrap; gap:8px }
+  .wolf-picker .segments button { font-size:13px }
+  .wolf-options button { padding:6px; font-size:13px; gap:4px }
+  .wolf-options button span { font-size:15px }
+  .wolf-board .roster { gap:8px }
+  .wolf-board .roster .player { padding-left:6px; gap:3px }
+  .wolf-board .roster .ghost { width:25px }
+  .werewolf .stage { margin-top:20px }
+  .wolf-board h2 { font-size:17px; gap:6px }
+  .wolf-board .counter { padding:4px 8px; font-size:12px }
+}
+@media (max-width:375px) {
+  .wolf-options, .wolf-board .roster { grid-template-columns:100% }
+}

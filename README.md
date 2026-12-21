@@ -1,6 +1,6 @@
 # Party Games
 
-Choose **Imposter** (3–12 people), **Charades** (4–12 people), **Reverse Charades** (6–12 people), **Forehead Guess**, **Word Bomb**, **Beat Say**, **Mind Meld**, **On the Scale** or **Most Likely To** on the opening screen. All nine work on one shared phone. Use **Games** to switch and **How to play** for game-specific instructions. Each game has its own address (for example `#/imposter`), so refreshing keeps you in the same game. The site uses React 19, strict TypeScript, Vite, Motion and plain CSS. All game logic runs in the browser, and the site installs as an app and works offline.
+Choose **Imposter** (3–12 people), **Charades** (4–12 people), **Reverse Charades** (6–12 people), **Werewolf** (6–17 people), **Forehead Guess**, **Word Bomb**, **Beat Say**, **Mind Meld**, **On the Scale** or **Most Likely To** on the opening screen. All ten work on one shared phone. Use **Games** to switch and **How to play** for game-specific instructions. Each game has its own address (for example `#/imposter`), so refreshing keeps you in the same game. The site uses React 19, strict TypeScript, Vite, Motion and plain CSS. All game logic runs in the browser, and the site installs as an app and works offline.
 
 ## Run locally
 
@@ -32,6 +32,39 @@ Commit `package-lock.json`. To regenerate the PNG app icons after changing `publ
 2. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
 3. Push to `main`, or run **Deploy Party Games to Pages** manually from **Actions**. The workflow runs `npm ci`, checks the code, tests the game, builds the site and uploads only `dist/`. A separate job deploys the artifact.
 4. Open the URL in the deployment summary, typically `https://<owner>.github.io/<repo>/`. See [GitHub’s Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) for repository setup.
+
+## Werewolf
+
+The moderator-led game builds on [Stellar Factory’s Werewolf rules](https://playwerewolf.co/pages/rules). The 50-card catalog draws on a [historical Classic listing](https://www.gamersunite.com/werewolf), [Classic release notes](https://apps.apple.com/us/app/wolvesville-classic/id1322989325) and the [developer’s announcement of new roles](https://blog.wolvesville.com/2025/07/02/update-victorian/). This edition uses its own descriptions and house rules for a group sharing one phone.
+
+### Host plays
+
+Choose **Host plays** and enter the host’s name once. The host takes the first seat and gets the same chance at any role as the other players. Include the host in the total of 6–17 players. The phone handles night actions, updates and voting, even if the host is eliminated. The setup is saved locally. Private choices and roles stay in memory until the match ends or the page reloads.
+
+1. Everyone reads their card privately. At night, pass the phone in seating order. Everyone alive takes a turn, including players without powers. Keep the phone facing you and tap **Hide and pass** before handing it over. If the deck allows a role swap or theft that night, a separate pass handles role changes first.
+2. Wolves vote individually. The highest total wins. The Alpha counts twice and breaks ties in favor of their own pick when tied. Other ties cancel the attack. The Witch can commit to saving the pack’s victim without knowing their name. The Little Girl can check one player during a hunt. If she finds a wolf, the pack learns her name.
+3. The game resolves actions in the usual role order. After the public dawn report, pass to every survivor for private updates. Investigators receive their results here, and the Mayor may opt to reveal. Pack investigations guide the next hunt.
+4. Discuss aloud. Each eligible player privately votes for one person or abstains. The phone counts any Mayor or Shadow bonuses. A player must receive more than half of all eligible voting power to be eliminated. Otherwise the day ends without a vote elimination.
+
+### Dedicated moderator
+
+1. Choose one moderator and 6–16 players. The moderator gives cues, records choices and never votes. Auto assigns two wolves for 6–9 players, three for 10–13 and four for 14–17. Manual packs must have fewer than half the players. Reducing the roster caps the manual count at the new limit.
+2. Classic includes the Doctor and Seer. Advanced adds a Wolf Seer, Mayor and Fool, then the Wolf Shaman and Detective at eight players and Bodyguard at ten. Both presets reset the pack to Auto. Open **Browse all 50 roles** to search, filter by team and toggle cards. Wolf specialists occupy pack slots. Standard Werewolves and Villagers fill the remaining spaces. Masons require two seats and the Sect Hunter needs a Sect Leader. Searching for Doppelganger, Harlot or Amulet of Protection Holder also finds the corresponding cards.
+3. Pass the phone privately for each player to read and hide their role, then return it to the moderator. Names and setup choices are saved. Refreshing clears the deal and ends the match.
+4. Wake the pack together. The Wolf Seer learns a non-wolf’s exact role. The Wolf Shaman marks a non-wolf to appear as a wolf to village investigators for one night. The pack picks one living non-wolf to attack.
+5. The Doctor protects one person, including themselves. If the target was protected, the attack ends there. Otherwise, the Bodyguard absorbs an attack on themselves or their chosen player. The first hit wounds the guard and the second eliminates them.
+6. The Seer checks another player. Signal thumbs up for a wolf. The Detective compares two others. Signal thumbs up for the same team. Use thumbs down otherwise. The Fool is a separate team. Resolve attacks after all checks. Read every enabled cue even if the role is out.
+7. Announce a save or name the victim. Eliminated players stay silent. Living players debate, nominate a suspect and vote by show of hands. If the Mayor declares publicly, the moderator confirms before nomination. Enter the actual number of hands and indicate if the Mayor raised theirs. A revealed living Mayor has two votes. More than half of available votes are needed. Otherwise keep debating or end the day without an elimination.
+8. The Fool wins alone if voted out. A living Headhunter wins if the village votes out their assigned target. Otherwise, the village must eliminate the wolves, rival killers and Sect Leader while keeping the President alive. The pack normally wins at parity when no rival killer remains. Reveal all roles at game over.
+
+### Running custom games
+
+- Seat everyone in roster order for the Mad Scientist. Follow the cues on the phone, including the pauses for missing or blocked actors. Give private updates discreetly before showing the public result. The moderator handles physical actions, including the Little Girl’s peek, the Drunk’s gestures and the Alpha’s double weight and tie break during a hunt.
+- Role swaps happen before the hunt. The app tracks armor, potions, marks, infections, revivals and linked deaths. A player targeted tonight can still act. The Doctor and Witch can stop a hunt before a trap or Bodyguard takes the hit. The Tough Guy can survive to the end of the day.
+- On a Shadow Wolf day, have everyone close their eyes and select the people raising their hands. The app counts the weighted ballots privately. A Pacifist can cancel the vote. Players silenced by Grandma and a revealed Idiot cannot vote.
+- The linked pair wins with Cupid if no one else survives apart from Cupid. A Sect Leader wins with their recruits when they are the only team left. A Serial Killer or Arsonist wins in the final two without the other killer. If the President falls, the surviving pack takes priority, followed by a lone rival killer or the sect. A Lone Wolf takes a pack victory alone if no other wolf survives.
+
+See [the card catalog](src/games/werewolf/wolfRoles.ts), [turns and voting](src/games/werewolf/logic.ts) and [power resolution](src/games/werewolf/wolfPowers.ts) for the detailed rules.
 
 ## Charades
 

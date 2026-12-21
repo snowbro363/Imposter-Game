@@ -2,12 +2,12 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   // Relative asset URLs let the site run from any GitHub Pages subpath.
   base: './',
   plugins: [
     react(),
-    VitePWA({
+    mode !== 'android' && VitePWA({
       registerType: 'autoUpdate',
       injectRegister: false,
       includeAssets: ['ghost.svg', 'favicon.ico', 'apple-touch-icon-180x180.png'],
@@ -40,4 +40,4 @@ export default defineConfig({
     include: ['tests/**/*.test.{ts,tsx}'],
     setupFiles: ['tests/setup.ts'],
   },
-})
+}))

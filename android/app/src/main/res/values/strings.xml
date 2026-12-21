@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Party Games</string>
+    <string name="title_activity_main">Party Games</string>
+    <string name="package_name">io.github.snowbro363.partygames</string>
+    <string name="custom_url_scheme">io.github.snowbro363.partygames</string>
+</resources>

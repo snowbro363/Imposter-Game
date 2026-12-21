@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { playSound, stopSounds } from '../shared/audio/sounds'
 import { usePrefs } from '../shared/prefs'
 import { Background } from '../shared/ui/Background'
@@ -45,6 +45,21 @@ export function App() {
   }, [])
   const musicAction = music ? 'Stop music' : 'Play Littleroot Town on YouTube'
   const atSetup = !game || status.atSetup
+
+  useEffect(() => {
+    if (import.meta.env.MODE !== 'android') return
+    function back(event: Event) {
+      const dialog = document.querySelector('dialog[open]')
+      if (dialog) dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
+      else if (music) setMusic(false)
+      else if (!game) return
+      else if (atSetup || status.finished) navigate(null)
+      else setModal('games')
+      event.preventDefault()
+    }
+    window.addEventListener('party-back', back)
+    return () => window.removeEventListener('party-back', back)
+  }, [atSetup, game, music, navigate, status.finished])
 
   function showGames() {
     setModal(null)

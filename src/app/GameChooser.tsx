@@ -9,6 +9,16 @@ export function GameChooser({ games, choose, preload }: {
     <div className="chooser-title">
       <h1>Choose a game <Spark/></h1>
       <p>One phone. A room full of friends.</p>
+      {import.meta.env.MODE !== 'android' && <div className="android-download">
+        <a href={import.meta.env.BASE_URL + 'Party-Games.apk'} download="Party-Games.apk">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+          </svg>
+          Download for Android
+        </a>
+        <small>APK · Android 8.0+ · Play offline</small>
+      </div>}
     </div>
     <div className="game-cards">
       {games.map(game => {

@@ -2,9 +2,15 @@
 
 Choose **Imposter** (3–12 people), **Charades** (4–12 people), **Reverse Charades** (6–12 people), **Werewolf** (6–17 people), **Forehead Guess**, **Word Bomb**, **Beat Say**, **Mind Meld**, **On the Scale** or **Most Likely To** on the opening screen. All ten work on one shared phone. Use **Games** to switch and **How to play** for game-specific instructions. Each game has its own address (for example `#/imposter`), so refreshing keeps you in the same game. The site uses React 19, strict TypeScript, Vite, Motion and plain CSS. All game logic runs in the browser, and the site installs as an app and works offline.
 
+## Install on Android
+
+[Download Party-Games.apk](https://snowbro363.github.io/Imposter-Game/Party-Games.apk) on an Android 8.0 or newer phone with an up-to-date Android System WebView. If you download the repository ZIP, extract it and open `Party-Games.apk` at the top of the folder. Tap **Install**. If Android asks, allow your browser or file manager to install this APK only if you trust the source. You can revoke that permission afterward.
+
+Open **Party Games** from your launcher. All ten games and their prompts are included. The optional YouTube music player needs internet access. The Android app has its own settings, separate from the browser. Install newer signed APKs over the existing app to keep those settings.
+
 ## Run locally
 
-Use Node.js 22.12+ (CI uses 24) and npm. From the project folder run
+Use Node.js 24 and npm. From the project folder run
 
 ```sh
 npm install
@@ -25,6 +31,20 @@ npm run build
 Tests run in Vitest with jsdom and Testing Library (`npm run test:watch` while developing). The production command writes a complete static site to `dist/`, including the web app manifest and a service worker that precaches every asset. `npm run preview` serves that build locally. Vite uses relative URLs (`base: './'`), so a project subdirectory works without rewrite rules. The Nunito variable font is bundled from Fontsource, so nothing loads from Google.
 
 Commit `package-lock.json`. To regenerate the PNG app icons after changing `public/ghost.svg`, run `npx pwa-assets-generator`.
+
+## Build the Android installer
+
+The Android project uses Capacitor, JDK 21, Android SDK platform 37.0 and build tools 37.0.0. Set `JAVA_HOME` and `ANDROID_HOME` for your installation. From the repository root in Windows PowerShell, run these after installing dependencies.
+
+```powershell
+npm.cmd run android:sync
+.\android\gradlew.bat -p android :app:assembleRelease
+.\scripts\sign-android.ps1
+```
+
+The signing script checks the APK signature before replacing the copy in the repository. Keep a secure private backup of the **entire** ignored `.android-signing` folder. It holds the key and password needed to update existing installs. Never commit it. On a fresh clone, restore that folder before signing. For a new release, increment `versionCode` and update `versionName` in `android/app/build.gradle`, then rebuild and commit the updated APK alongside the source.
+
+The website build copies the signed installer into `dist`. Android builds use a separate `android-dist` folder so they never bundle their own installer or use the website's offline cache.
 
 ## Deploy to GitHub Pages
 

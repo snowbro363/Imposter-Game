@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- The site's ghost with room for the launcher's adaptive mask. -->
+    <group android:translateX="24" android:translateY="24" android:rotation="-9"
+        android:pivotX="30" android:pivotY="30">
+        <path android:pathData="M5 51Q7 42 7 28Q8 5 30 5Q53 5 53 30L55 49Q55 59 46 53L40 49Q38 48 34 53Q30 58 25 53Q20 47 18 49L11 54Q4 58 5 51">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startX="5" android:startY="5" android:endX="25" android:endY="55"
+                    android:startColor="#CEB0FF" android:endColor="#8041FF" android:type="linear"/>
+            </aapt:attr>
+        </path>
+        <path android:fillColor="#1C103E" android:pathData="M15 22L27 28Q26 37 19 34Q14 32 15 22M45 22L33 28Q34 37 41 34Q46 32 45 22"/>
+        <path android:strokeColor="#1C103E" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M26 37Q30 41 34 37"/>
+    </group>
+</vector>

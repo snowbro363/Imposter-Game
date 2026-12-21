@@ -6,3 +6,14 @@ dev-dist/
 .DS_Store
 Thumbs.db
 .playwright/
+.android-tools/
+.android-signing/
+android-dist/
+*.apk
+!/Party-Games.apk
+*.idsig
+*.aab
+*.keystore
+*.jks
+*.p12
+keystore.properties

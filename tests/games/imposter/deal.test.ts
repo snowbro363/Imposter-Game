@@ -159,18 +159,14 @@ describe('word bag', () => {
 })
 
 describe('hints', () => {
-  const entry = { word: 'Adobo', hint: 'Stew', clue: 'Vinegar and soy', tl: 'Ulam na maasim', level: 2 as const }
+  const entry = { word: 'Adobo', hint: 'Stew', clue: 'Vinegar and soy', level: 2 as const }
   const plain = { word: 'Sinigang', hint: 'Sour soup', level: 2 as const }
   test.each([
-    ['none', false, entry, null],
-    ['none', true, entry, null],
-    ['vague', false, entry, 'Stew'],
-    ['clear', false, entry, 'Vinegar and soy'],
-    ['clear', false, plain, 'Sour soup'],
-    ['vague', true, entry, 'Ulam na maasim'],
-    ['clear', true, entry, 'Ulam na maasim'],
-    ['vague', true, plain, 'Sour soup'],
-  ] as const)('%s, Taglish %s', (hints, taglish, value, hint) => {
-    expect(hintFor(value, { hints, taglish })).toBe(hint)
+    ['none', entry, null],
+    ['vague', entry, 'Stew'],
+    ['clear', entry, 'Vinegar and soy'],
+    ['clear', plain, 'Sour soup'],
+  ] as const)('%s', (hints, value, hint) => {
+    expect(hintFor(value, { hints })).toBe(hint)
   })
 })

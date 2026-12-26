@@ -157,10 +157,10 @@ describe('co-op', () => {
     expect(maxCoopScore).toBe(28)
     expect(rating(28).title).toBe('Spot on!')
     expect(rating(25).title).toBe('Spot on!')
-    expect(rating(24).title).toBe('Ang galing!')
-    expect(rating(13).title).toBe('Pwede na!')
-    expect(rating(7).title).toBe('Medyo malayo')
-    expect(rating(0).title).toBe('Ligaw!')
+    expect(rating(24).title).toBe('In sync!')
+    expect(rating(13).title).toBe('Good enough')
+    expect(rating(7).title).toBe('Way off')
+    expect(rating(0).title).toBe('Completely lost')
   })
 })
 
@@ -223,11 +223,11 @@ describe('dial geometry', () => {
 describe('content and packs', () => {
   const all = spectrumPacks.flatMap(p => p.spectra)
 
-  test('about 150 unique spectra, with Pinoy and 18+ packs', () => {
+  test('about 150 unique spectra, with dark humor and 18+ packs', () => {
     expect(all.length).toBeGreaterThanOrEqual(145)
     expect(new Set(all.map(spectrumId)).size).toBe(all.length)
     expect(all.every(([l, r]) => l.trim() && r.trim() && l !== r)).toBe(true)
-    expect(spectrumPacks.find(p => p.id === 'pinoy')!.spectra.length).toBeGreaterThanOrEqual(30)
+    expect(spectrumPacks.find(p => p.id === 'barkada')!.spectra.length).toBeGreaterThanOrEqual(30)
     expect(spectrumPacks.filter(p => p.audience === 'adult').length).toBe(1)
   })
 
@@ -264,8 +264,8 @@ describe('content and packs', () => {
 
 describe('saved settings', () => {
   test('saved setups load, broken ones fall back', () => {
-    localStorage.setItem(storageKey, JSON.stringify({ ...coop, packs: ['pinoy', 'gone'] }))
-    expect(loadSettings()).toMatchObject({ mode: 'coop', players: coop.players, packs: ['pinoy'] })
+    localStorage.setItem(storageKey, JSON.stringify({ ...coop, packs: ['barkada', 'pinoy'] }))
+    expect(loadSettings()).toMatchObject({ mode: 'coop', players: coop.players, packs: ['barkada'] })
     localStorage.setItem(storageKey, JSON.stringify({ ...teams, teams: 'nope' }))
     expect(loadSettings()).toEqual(initialSettings)
     expect(settingsError(initialSettings)).toBe('')

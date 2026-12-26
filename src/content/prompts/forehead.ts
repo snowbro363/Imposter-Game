@@ -1,11 +1,11 @@
 import type { PromptPack } from '../schema'
 
-// Forehead Guess packs. Every card must be something a Filipino barkada can shout clues about without
+// Forehead Guess packs. Every card must be something a group of friends can shout clues about without
 // looking anything up. Keep each pack at 60+ unique entries.
 // Sexual cards belong in After Dark, behind the 18+ switch.
 
 const icons: PromptPack = {
-  id: 'forehead-icons', name: 'Pinoy Celebrities & Icons', emoji: '🌟', prompts: [
+  id: 'forehead-icons', name: 'Filipino Celebrities', emoji: '🌟', offByDefault: true, prompts: [
     'Alden Richards', 'Alyssa Valdez', 'Andres Bonifacio', 'Angel Locsin', 'Anne Curtis', 'apl.de.ap',
     'Apolinario Mabini', 'Arnel Pineda', 'Bea Alonzo', 'Ben&Ben', 'BINI', 'Boy Abunda',
     'Carlos Yulo', 'Catriona Gray', 'Coco Martin', 'Cong TV', 'Cory Aquino', 'Daniel Padilla',
@@ -24,20 +24,20 @@ const icons: PromptPack = {
 
 const actions: PromptPack = {
   id: 'forehead-actions', name: 'Actions to Act Out', emoji: '🕺', prompts: [
-    'Accidentally liking an old photo', 'Answering the door naked', 'Bathing with a tabo in cold water',
+    'Accidentally liking an old photo', 'Answering the door naked', 'Taking a freezing cold shower',
     'Begging your ex to come back', 'Being possessed', 'Being seasick', 'Bribing a cop',
     'Changing a very dirty diaper', 'Cheating on an exam', 'Chickening out of a fight', 'Clogging the toilet',
-    'Committing a robbery', 'Crying at a wedding', 'Crying in the shower', 'Cutting your own bangs', 'Dancing budots',
-    'Dancing the tinikling badly', 'Digging a grave', 'Doing karaoke while drunk', 'Drowning',
-    'Drunk-texting your ex', 'Eating balut', 'Escaping from prison', 'Faking a heart attack',
-    'Falling down the stairs', 'Falling in love at first sight', 'Farting in an elevator', 'Fighting a flying ipis',
-    'Getting a tattoo', 'Getting arrested', 'Getting dumped', 'Getting electrocuted', 'Getting hit by a tsinelas',
-    'Getting robbed', 'Getting slapped by a kontrabida', 'Getting stuck in traffic while needing to pee',
-    'Getting waxed', 'Giving birth', 'Going to confession', 'Haggling at the palengke', 'Hiding a body',
+    'Committing a robbery', 'Crying at a wedding', 'Crying in the shower', 'Cutting your own bangs', 'Doing the robot',
+    'Doing ballet badly', 'Digging a grave', 'Doing karaoke while drunk', 'Drowning',
+    'Drunk-texting your ex', 'Eating a live bug', 'Escaping from prison', 'Faking a heart attack',
+    'Falling down the stairs', 'Falling in love at first sight', 'Farting in an elevator', 'Fighting a flying cockroach',
+    'Getting a tattoo', 'Getting arrested', 'Getting dumped', 'Getting electrocuted', 'Getting hit by a slipper',
+    'Getting robbed', 'Getting slapped by a soap opera villain', 'Getting stuck in traffic while needing to pee',
+    'Getting waxed', 'Giving birth', 'Going to confession', 'Haggling at a market', 'Hiding a body',
     'Hiding from a debt collector', 'Holding in a sneeze', 'Losing your phone', 'Milking a cow',
     'Missing the last trip home', 'Murdering a mosquito', 'Opening a coffin', 'Peeing in the pool',
     'Picking your nose', 'Picking a wedgie', 'Pole dancing', 'Pooping', 'Pretending to be sober',
-    'Proposing marriage', 'Pushing a stalled jeepney', 'Riding a habal-habal', 'Running from a zombie',
+    'Proposing marriage', 'Pushing a broken-down car', 'Riding a motorcycle', 'Running from a zombie',
     'Running from the police', 'Sacrificing a goat', 'Shaving your legs', 'Singing “My Way”', 'Sleeping in class',
     'Slipping in the bathroom', 'Smelling your own armpit', 'Sneaking home at 4 a.m.', 'Snoring',
     'Squeezing into tight jeans', 'Stabbing someone', 'Stealing a chicken', 'Stepping in dog poop',
@@ -48,31 +48,31 @@ const actions: PromptPack = {
 
 const characters: PromptPack = {
   id: 'forehead-characters', name: 'Famous Characters', emoji: '🦸', prompts: [
-    'Aladdin', 'Ang Panday', 'Ariel', 'Barbie', 'Batman', 'Black Panther',
-    'Buzz Lightyear', 'Captain America', 'Captain Barbell', 'Cinderella', 'Darna', 'Darth Vader',
+    'Aladdin', 'Homer Simpson', 'Ariel', 'Barbie', 'Batman', 'Black Panther',
+    'Buzz Lightyear', 'Captain America', 'Captain Hook', 'Cinderella', 'Chucky', 'Darth Vader',
     'Donald Duck', 'Doraemon', 'Dora the Explorer', 'Dracula', 'Elsa', 'Garfield',
     'Genie', 'Goku', 'Goofy', 'Harry Potter', 'Hello Kitty', 'Hermione Granger',
-    'Hulk', 'Iron Man', 'Jack Sparrow', 'Jollibee', 'Joker', 'Juan Tamad',
-    'Kung Fu Panda', 'Lastikman', 'Luffy', 'Luigi', 'Mario', 'Mickey Mouse',
+    'Hulk', 'Iron Man', 'Jack Sparrow', 'Pennywise', 'Joker', 'Deadpool',
+    'Kung Fu Panda', 'Gollum', 'Luffy', 'Luigi', 'Mario', 'Mickey Mouse',
     'Minions', 'Moana', 'Mr. Bean', 'Mulan', 'Naruto', 'Olaf',
-    'Pac-Man', 'Patrick Star', 'Pedro Penduko', 'Peter Pan', 'Pikachu', 'Pinocchio',
+    'Pac-Man', 'Patrick Star', 'Catwoman', 'Peter Pan', 'Pikachu', 'Pinocchio',
     'Rapunzel', 'Santa Claus', 'Scooby-Doo', 'Sherlock Holmes', 'Shrek', 'Simba',
     'Snoopy', 'Snow White', 'Sonic the Hedgehog', 'Spider-Man', 'SpongeBob SquarePants', 'Squidward',
-    'Superman', 'Thanos', 'Thor', 'Tinker Bell', 'Valentina', 'Voldemort',
+    'Superman', 'Thanos', 'Thor', 'Tinker Bell', 'Ursula', 'Voldemort',
     'Wednesday Addams', 'Winnie the Pooh', 'Wonder Woman', 'Woody', 'Yoda',
   ],
 }
 
 const familyActions: PromptPack = {
   id: 'forehead-family', name: 'Family-safe Actions', emoji: '🏡', offByDefault: true, prompts: [
-    'Answering a phone call', 'Bathing with a tabo', 'Blowing bubbles', 'Blowing out birthday candles', 'Bowling', 'Boxing',
+    'Answering a phone call', 'Washing your hair', 'Blowing bubbles', 'Blowing out birthday candles', 'Bowling', 'Boxing',
     'Brushing your teeth', 'Building a sandcastle', 'Carrying a sack of rice', 'Changing a diaper', 'Changing a flat tire', 'Climbing a coconut tree',
-    'Combing your hair', 'Conducting an orchestra', 'Crying', 'Dancing the tinikling', 'Doing jumping jacks', 'Doing push-ups',
-    'Driving a car', 'Eating balut', 'Eating with your hands', 'Fanning yourself in the heat', 'Feeding a baby', 'Fishing',
-    'Flying a kite', 'Frying an egg', 'Haggling at the palengke', 'Hailing a jeepney', 'Hammering a nail', 'Hanging laundry',
+    'Combing your hair', 'Conducting an orchestra', 'Crying', 'Doing ballet', 'Doing jumping jacks', 'Doing push-ups',
+    'Driving a car', 'Eating spaghetti', 'Eating with your hands', 'Fanning yourself in the heat', 'Feeding a baby', 'Fishing',
+    'Flying a kite', 'Frying an egg', 'Haggling at a market', 'Hailing a taxi', 'Hammering a nail', 'Hanging laundry',
     'Ironing clothes', 'Jogging', 'Laughing out loud', 'Lifting weights', 'Making the bed', 'Milking a cow',
-    'Mopping the floor', 'Opening a gift', 'Painting a wall', 'Paying the jeepney fare', 'Peeling a mango', 'Planting rice',
-    'Playing billiards', 'Playing the drums', 'Playing the guitar', 'Pushing a stalled jeepney', 'Putting on a tie', 'Putting on makeup',
+    'Mopping the floor', 'Opening a gift', 'Painting a wall', 'Paying the bus fare', 'Peeling a mango', 'Planting rice',
+    'Playing billiards', 'Playing the drums', 'Playing the guitar', 'Pushing a broken-down car', 'Putting on a tie', 'Putting on makeup',
     'Riding a bicycle', 'Riding a horse', 'Riding a tricycle', 'Riding an escalator', 'Rowing a boat', 'Sawing wood',
     'Serving a volleyball', 'Shaving', 'Shooting a three-pointer', 'Singing karaoke', 'Skateboarding', 'Skipping rope',
     'Sleepwalking', 'Slurping noodles', 'Sneezing', 'Surfing', 'Sweeping the floor', 'Swimming',

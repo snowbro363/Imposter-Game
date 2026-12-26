@@ -7,15 +7,13 @@
  * uses Tree, Ski and Three instead.
  */
 
-export type BeatSet = 'classic' | 'pinoy'
+export type BeatSet = 'classic'
 export type BeatLevel = 1 | 2 | 3 | 4 | 5 | 6
 
 export interface Picture {
   emoji: string
-  /** What the player says. Tagalog in the Pinoy set. */
+  /** What the player says. */
   word: string
-  /** English meaning of a Tagalog word, for the answer key. */
-  en?: string
 }
 
 export interface BeatGrid {
@@ -28,7 +26,6 @@ export interface BeatGrid {
 
 export const beatSets: { id: BeatSet; name: string; emoji: string; note: string }[] = [
   { id: 'classic', name: 'Classic', emoji: '🐱', note: 'say them in English' },
-  { id: 'pinoy', name: 'Pinoy', emoji: '🥭', note: 'say them in Tagalog' },
 ]
 
 const classic = {
@@ -50,35 +47,12 @@ const classic = {
   wine: ['🍷', 'Wine'],
 } satisfies Record<string, [emoji: string, word: string]>
 
-const pinoy = {
-  aso: ['🐶', 'Aso', 'Dog'], araw: ['☀️', 'Araw', 'Sun'], baboy: ['🐷', 'Baboy', 'Pig'], baka: ['🐮', 'Baka', 'Cow'],
-  bangka: ['🛶', 'Bangka', 'Boat'], bata: ['🧒', 'Bata', 'Child'], bituin: ['⭐', 'Bituin', 'Star'],
-  bota: ['👢', 'Bota', 'Boots'], buwan: ['🌙', 'Buwan', 'Moon'], daga: ['🐭', 'Daga', 'Mouse'],
-  dagat: ['🌊', 'Dagat', 'Sea'], dahon: ['🍃', 'Dahon', 'Leaf'], ibon: ['🐦', 'Ibon', 'Bird'],
-  isda: ['🐟', 'Isda', 'Fish'], itlog: ['🥚', 'Itlog', 'Egg'], kalabaw: ['🐃', 'Kalabaw', 'Water buffalo'],
-  kamay: ['✋', 'Kamay', 'Hand'], kambing: ['🐐', 'Kambing', 'Goat'], kamote: ['🍠', 'Kamote', 'Sweet potato'],
-  kanin: ['🍚', 'Kanin', 'Rice'], lamok: ['🦟', 'Lamok', 'Mosquito'], langgam: ['🐜', 'Langgam', 'Ant'],
-  lata: ['🥫', 'Lata', 'Can'], mangga: ['🥭', 'Mangga', 'Mango'], mani: ['🥜', 'Mani', 'Peanuts'],
-  manok: ['🐔', 'Manok', 'Chicken'], pagong: ['🐢', 'Pagong', 'Turtle'], pato: ['🦆', 'Pato', 'Duck'],
-  payong: ['☂️', 'Payong', 'Umbrella'], pera: ['💰', 'Pera', 'Money'], pinya: ['🍍', 'Pinya', 'Pineapple'],
-  pusa: ['🐱', 'Pusa', 'Cat'], puso: ['❤️', 'Puso', 'Heart'], saging: ['🍌', 'Saging', 'Banana'],
-  tandang: ['🐓', 'Tandang', 'Rooster'],
-} satisfies Record<string, [emoji: string, word: string, en: string]>
-
 type ClassicKey = keyof typeof classic
-type PinoyKey = keyof typeof pinoy
 
 function classicGrid(id: string, level: BeatLevel, cells: string): BeatGrid {
   return { id, level, set: 'classic', cells: cells.split(' ').map(key => {
     const [emoji, word] = classic[key as ClassicKey]
     return { emoji, word }
-  }) }
-}
-
-function pinoyGrid(id: string, level: BeatLevel, cells: string): BeatGrid {
-  return { id, level, set: 'pinoy', cells: cells.split(' ').map(key => {
-    const [emoji, word, en] = pinoy[key as PinoyKey]
-    return { emoji, word, en }
   }) }
 }
 
@@ -92,9 +66,8 @@ export const beatGrids: BeatGrid[] = [
   classicGrid('c1-pizza-cake', 1, 'pizza pizza pizza cake pizza pizza pizza cake'),
   classicGrid('c1-ball-star', 1, 'ball ball star star ball ball star star'),
   classicGrid('c1-duck-frog', 1, 'duck frog duck frog duck frog duck frog'),
-  pinoyGrid('p1-mangga-kanin', 1, 'mangga mangga kanin kanin mangga mangga kanin kanin'),
-  pinoyGrid('p1-aso-pusa', 1, 'aso aso pusa pusa aso aso pusa pusa'),
-  pinoyGrid('p1-manok-isda', 1, 'manok isda manok isda manok isda manok isda'),
+  classicGrid('c1-dog-duck', 1, 'dog duck dog duck dog duck dog duck'),
+  classicGrid('c1-tree-house', 1, 'tree tree house house tree tree house house'),
 
   // Level 2: the first rhymes, still only two or three pictures.
   classicGrid('c2-cat-hat', 2, 'cat hat cat hat cat cat hat hat'),
@@ -105,9 +78,8 @@ export const beatGrids: BeatGrid[] = [
   classicGrid('c2-moon-spoon', 2, 'moon spoon moon spoon spoon moon moon spoon'),
   classicGrid('c2-fruit', 2, 'apple grapes banana apple grapes banana apple apple'),
   classicGrid('c2-duck-truck', 2, 'duck truck duck truck truck duck duck truck'),
-  pinoyGrid('p2-saging-pinya', 2, 'saging pinya saging pinya pinya saging saging pinya'),
-  pinoyGrid('p2-langit', 2, 'araw buwan bituin araw buwan bituin araw araw'),
-  pinoyGrid('p2-bukid', 2, 'baboy baka kambing baboy baka kambing baka baka'),
+  classicGrid('c2-fox-box', 2, 'fox box fox box box fox fox box'),
+  classicGrid('c2-cake-snake', 2, 'cake snake cake snake snake cake cake snake'),
 
   // Level 3: rhyme triplets.
   classicGrid('c3-cat-hat-bat', 3, 'cat hat bat cat hat bat cat cat'),
@@ -118,9 +90,8 @@ export const beatGrids: BeatGrid[] = [
   classicGrid('c3-cake-snake', 3, 'cake snake pizza cake snake pizza snake cake'),
   classicGrid('c3-lemon-melon', 3, 'lemon melon lemon lemon melon lemon melon melon'),
   classicGrid('c3-sheep-ship', 3, 'sheep ship sheep ship ship sheep sheep ship'),
-  pinoyGrid('p3-pusa-puso', 3, 'pusa puso pusa puso puso pusa pusa puso'),
-  pinoyGrid('p3-ma', 3, 'manok mani mangga manok mani mangga mani mani'),
-  pinoyGrid('p3-daga-dagat', 3, 'daga dagat daga dagat dagat daga daga dagat'),
+  classicGrid('c3-pig-ship-fish', 3, 'pig ship fish pig ship fish ship ship'),
+  classicGrid('c3-dice-rice-nine', 3, 'dice rice nine dice nine rice dice dice'),
 
   // Level 4: four pictures, rhymes side by side.
   classicGrid('c4-at', 4, 'cat hat bat rat hat cat rat bat'),
@@ -131,9 +102,8 @@ export const beatGrids: BeatGrid[] = [
   classicGrid('c4-bell-ball', 4, 'bell shell ball bowl bell ball shell bowl'),
   classicGrid('c4-pie-tie', 4, 'pie tie eyes pie tie tie eyes pie'),
   classicGrid('c4-tree-three', 4, 'tree three tree three three tree tree three'),
-  pinoyGrid('p4-baka-bata-bota', 4, 'baka bata bota baka bota bata bata baka'),
-  pinoyGrid('p4-i', 4, 'ibon itlog isda ibon isda itlog itlog ibon'),
-  pinoyGrid('p4-ka', 4, 'kamay kamote kambing kalabaw kamote kamay kalabaw kambing'),
+  classicGrid('c4-oat', 4, 'boat goat coat boot goat boat boot coat'),
+  classicGrid('c4-ain', 4, 'plane train rain plane train snail rain snail'),
 
   // Level 5: four or five pictures with repeats off the pattern.
   classicGrid('c5-cap-map', 5, 'cat cap hat map cat hat cap map'),
@@ -144,9 +114,8 @@ export const beatGrids: BeatGrid[] = [
   classicGrid('c5-dice-rice', 5, 'dice rice nine wine dice nine rice wine'),
   classicGrid('c5-ain', 5, 'plane train rain plane rain train train plane'),
   classicGrid('c5-egg-leg', 5, 'egg leg bed bread egg bed leg bread'),
-  pinoyGrid('p5-manok-tandang', 5, 'manok tandang manok mani tandang mangga mani manok'),
-  pinoyGrid('p5-langgam-lamok', 5, 'langgam lamok lata langgam lata lamok lamok langgam'),
-  pinoyGrid('p5-payong-pagong', 5, 'payong pagong pato payong pagong pagong pato payong'),
+  classicGrid('c5-sun-spoon', 5, 'sun spoon moon star spoon sun star moon'),
+  classicGrid('c5-duck-truck', 5, 'duck truck socks lock truck duck lock clock'),
 
   // Level 6: vowel ladders and five or six sound-alikes.
   classicGrid('c6-b-ladder', 6, 'bat bed bird boot book bat boot bed'),
@@ -157,7 +126,6 @@ export const beatGrids: BeatGrid[] = [
   classicGrid('c6-lemon-lion', 6, 'lemon melon lion lemon lion melon melon lion'),
   classicGrid('c6-oon', 6, 'moon spoon balloon moon raccoon spoon balloon moon'),
   classicGrid('c6-ock', 6, 'fox box socks clock lock socks box fox'),
-  pinoyGrid('p6-a-ladder', 6, 'baka bata bota lata baka bota lata bata'),
-  pinoyGrid('p6-p', 6, 'pusa puso pato pera pusa pera puso pato'),
-  pinoyGrid('p6-dagat', 6, 'daga dagat dahon bangka daga bangka dagat dahon'),
+  classicGrid('c6-s-ladder', 6, 'star sun ski snake snail spoon star ski'),
+  classicGrid('c6-three-tree', 6, 'three tree tea two tree three key tea'),
 ]

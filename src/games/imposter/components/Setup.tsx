@@ -163,16 +163,8 @@ export function Setup({ settings: s, update, start }: Props) {
                 onClick={() => change({ hints: h })}>{hintLabels[h]}</Button>)}
             </div>
           </div>
-          <div className="setting">
-            <div className="label" id="taglish"><Icon name="edit"/>Taglish hints</div>
-            <div className="segments" role="group" aria-labelledby="taglish">
-              <Button aria-pressed={!s.taglish} disabled={s.hints === 'none'} onClick={() => change({ taglish: false })}>Off</Button>
-              <Button aria-pressed={s.taglish} disabled={s.hints === 'none'} onClick={() => change({ taglish: true })}>On</Button>
-            </div>
-          </div>
           <p className="note">{s.hints === 'none' ? 'Imposters get only the category.' :
-            (s.hints === 'vague' ? 'Imposters get a vague hint.' : 'Imposters get a clearer hint.') +
-            (s.taglish ? ' Taglish hints are used where a word has one.' : '')}</p>
+            s.hints === 'vague' ? 'Imposters get a vague hint.' : 'Imposters get a clearer hint.'}</p>
           <AdultToggle label="18+ categories"/>
           <div className="row history">
             <p className="note" aria-live="polite">{words.left.toLocaleString('en')} of {words.total.toLocaleString('en')} words not played yet</p>

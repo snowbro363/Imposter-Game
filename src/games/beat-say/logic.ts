@@ -11,8 +11,6 @@ export interface Settings {
   /** Solo practice: only the first name plays. */
   solo: boolean
   sets: BeatSet[]
-  /** Show the Tagalog word under each Pinoy picture. */
-  labels: boolean
 }
 
 export type Phase =
@@ -59,7 +57,7 @@ export const levels: { level: BeatLevel; bpm: number; name: string }[] = [
   { level: 1, bpm: 90, name: 'Warm-up' },
   { level: 2, bpm: 100, name: 'Chill' },
   { level: 3, bpm: 110, name: 'Groove' },
-  { level: 4, bpm: 120, name: 'Bilis' },
+  { level: 4, bpm: 120, name: 'Fast' },
   { level: 5, bpm: 130, name: 'Turbo' },
   { level: 6, bpm: 140, name: 'Beat Master' },
 ]
@@ -77,7 +75,6 @@ export const initialSettings: Settings = {
   players: ['Player 1', 'Player 2', 'Player 3'],
   solo: false,
   sets: beatSets.map(s => s.id),
-  labels: true,
 }
 
 /** The names that play this match. */
@@ -92,7 +89,7 @@ export function settingsError(s: Settings): string {
   const playing = roster(s)
   if (!playing.every(validName)) return 'Give every player a name.'
   if (new Set(playing.map(p => p.trim().toLowerCase())).size !== playing.length) return 'Give each player a different name.'
-  if (typeof s.solo !== 'boolean' || typeof s.labels !== 'boolean') return 'Check the settings.'
+  if (typeof s.solo !== 'boolean') return 'Check the settings.'
   if (!Array.isArray(s.sets) || !s.sets.length || !s.sets.every(id => beatSets.some(b => b.id === id)))
     return 'Choose at least one picture set.'
   return ''

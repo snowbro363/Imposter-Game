@@ -40,11 +40,11 @@ describe('settings', () => {
   })
 
   test('the last setup is restored and unknown packs are dropped', () => {
-    localStorage.setItem(storageKey, JSON.stringify({ ...bombSettings, packs: { bomb: ['pinoy', 'gone'], quick: ['quick'] } }))
+    localStorage.setItem(storageKey, JSON.stringify({ ...bombSettings, packs: { bomb: ['letters', 'pinoy'], quick: ['quick'] } }))
     const loaded = loadSettings()
     expect(loaded.players).toEqual(players)
     expect(loaded.strikes).toBe(2)
-    expect(loaded.packs.bomb).toEqual(['pinoy'])
+    expect(loaded.packs.bomb).toEqual(['letters'])
     localStorage.setItem(storageKey, JSON.stringify({ ...bombSettings, players: ['solo'] }))
     expect(loadSettings()).toEqual(initialSettings)
   })
@@ -208,9 +208,9 @@ describe('fuse', () => {
 })
 
 describe('prompts', () => {
-  test('content has about 400 unique prompts with 18+ packs marked', () => {
+  test('content has over 360 unique prompts with 18+ packs marked', () => {
     const total = wordBombPacks.reduce((n, p) => n + p.prompts.length, 0)
-    expect(total).toBeGreaterThanOrEqual(400)
+    expect(total).toBeGreaterThanOrEqual(360)
     for (const pack of wordBombPacks) expect(new Set(pack.prompts).size).toBe(pack.prompts.length)
     expect(new Set(wordBombPacks.map(p => p.id)).size).toBe(wordBombPacks.length)
     expect(wordBombPacks.filter(p => p.audience === 'adult').length).toBeGreaterThan(0)

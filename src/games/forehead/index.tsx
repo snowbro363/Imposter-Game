@@ -5,7 +5,7 @@ import './forehead.css'
 export const foreheadGuess: GameDefinition = {
   id: 'forehead-guess',
   name: 'Forehead Guess',
-  tagline: 'Phone on your forehead. Your barkada shouts clues. Tilt to score.',
+  tagline: 'Phone on your forehead. Your friends shout clues. Tilt to score.',
   players: [3, 12],
   theme: 'forehead',
   card: 'forehead-card',

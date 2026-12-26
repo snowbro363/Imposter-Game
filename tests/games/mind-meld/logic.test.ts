@@ -251,7 +251,7 @@ describe('settings and starter packs', () => {
     const all = starterPacks.flatMap(p => p.prompts)
     expect(all.length).toBeGreaterThanOrEqual(140)
     expect(new Set(all.map(w => w.toLowerCase())).size).toBe(all.length)
-    expect(starterPacks.map(p => p.id)).toEqual(['general', 'pinoy', 'pop', 'after-dark'])
+    expect(starterPacks.map(p => p.id)).toEqual(['general', 'pop', 'after-dark'])
   })
 
   test('starter words do not repeat until a pack runs out', () => {
@@ -264,9 +264,9 @@ describe('settings and starter packs', () => {
   })
 
   test('the last setup is restored and unknown packs are dropped', () => {
-    localStorage.setItem(storageKey, JSON.stringify({ ...settings(3), pairing: 'rounds', rounds: 3, packs: ['pinoy', 'gone'] }))
+    localStorage.setItem(storageKey, JSON.stringify({ ...settings(3), pairing: 'rounds', rounds: 3, packs: ['pop', 'pinoy'] }))
     const loaded = loadSettings()
-    expect(loaded).toMatchObject({ players: names(3), pairing: 'rounds', rounds: 3, packs: ['pinoy'] })
+    expect(loaded).toMatchObject({ players: names(3), pairing: 'rounds', rounds: 3, packs: ['pop'] })
     localStorage.setItem(storageKey, JSON.stringify({ ...settings(3), players: ['solo'] }))
     expect(loadSettings()).toEqual(initialSettings)
   })

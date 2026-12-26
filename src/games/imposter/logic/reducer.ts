@@ -10,9 +10,9 @@ import {
 
 export const defaults: Settings = {
   names: Array.from({ length: 5 }, (_, i) => 'Player ' + (i + 1)),
-  categories: ['barkada', 'crime', 'food', 'movies'],
+  categories: ['drama', 'crime', 'food', 'movies'],
   minutes: '3', loops: 1, imposters: null, inPerson: false,
-  difficulty: 'mixed', hints: 'vague', taglish: false, tieRule: 'revote',
+  difficulty: 'mixed', hints: 'vague', tieRule: 'revote',
 }
 
 export const difficulties: readonly Difficulty[] = ['easy', 'mixed', 'hard']
@@ -36,7 +36,7 @@ export function validate(s: Settings): string {
     return 'Choose Auto or a valid imposter count.'
   if (typeof s.inPerson !== 'boolean') return 'Choose a voting method.'
   if (!difficulties.includes(s.difficulty)) return 'Choose a difficulty.'
-  if (!hintLevels.includes(s.hints) || typeof s.taglish !== 'boolean') return 'Choose a hint level.'
+  if (!hintLevels.includes(s.hints)) return 'Choose a hint level.'
   if (!tieRules.includes(s.tieRule)) return 'Choose a tie rule.'
   return ''
 }
@@ -144,9 +144,8 @@ export function dealRound(s: Settings, history: History = emptyHistory, previous
 }
 
 /** The hint the imposter sees, or null for none. */
-export function hintFor(entry: Entry, s: Pick<Settings, 'hints' | 'taglish'>): string | null {
+export function hintFor(entry: Entry, s: Pick<Settings, 'hints'>): string | null {
   if (s.hints === 'none') return null
-  if (s.taglish && entry.tl?.trim()) return entry.tl.trim()
   return (s.hints === 'clear' ? entry.clue ?? entry.hint : entry.hint).trim() || null
 }
 

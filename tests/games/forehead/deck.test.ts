@@ -8,7 +8,7 @@ import { seeded } from '../../../src/shared/lib/rng'
 
 describe('content', () => {
   test('each Forehead Guess pack has 60+ unique cards', () => {
-    expect(foreheadPacks.map(p => p.name)).toEqual(['Pinoy Celebrities & Icons', 'Actions to Act Out', 'Famous Characters',
+    expect(foreheadPacks.map(p => p.name)).toEqual(['Filipino Celebrities', 'Actions to Act Out', 'Famous Characters',
       'Family-safe Actions', 'After Dark'])
     for (const pack of foreheadPacks) {
       expect(pack.prompts.length).toBeGreaterThanOrEqual(60)

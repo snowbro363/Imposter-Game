@@ -60,13 +60,13 @@ describe('the Imposter word bank', () => {
     expect(clashes).toEqual([])
   })
 
-  test('hints, clues and Taglish hints are 1–4 words and never give the answer away', () => {
+  test('hints and clues are 1–4 words and never give the answer away', () => {
     const problems: string[] = []
     for (const { category, entry } of entries) {
       const where = `${category.name}: ${entry.word}`
       if (!entry.clue) problems.push(`${where} has no clue`)
       if (entry.clue && key(entry.clue) === key(entry.hint)) problems.push(`${where} repeats its hint as the clue`)
-      for (const [field, text] of [['hint', entry.hint], ['clue', entry.clue], ['tl', entry.tl]] as const) {
+      for (const [field, text] of [['hint', entry.hint], ['clue', entry.clue]] as const) {
         if (text === undefined) continue
         const count = words(text)
         if (count < 1 || count > 4) problems.push(`${where} ${field} has ${count} words: "${text}"`)
@@ -81,11 +81,6 @@ describe('the Imposter word bank', () => {
 
   test('levels are 1, 2 or 3', () => {
     for (const { category, entry } of entries) expect([1, 2, 3], `${category.name}: ${entry.word}`).toContain(entry.level)
-  })
-
-  test('every Pinoy Life answer has a Taglish hint', () => {
-    const pinoy = categories.find(c => c.id === 'pinoy')!
-    expect(pinoy.words.filter(e => !e.tl).map(label)).toEqual([])
   })
 
   test('18+ categories live in After Dark and stay hidden until the gate is on', () => {

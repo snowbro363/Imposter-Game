@@ -88,17 +88,15 @@ function Ladder({ level }: { level: number }) {
   </ol>
 }
 
-function Board({ grid, cue, labels, answers }: { grid: BeatGrid; cue: Cue; labels: boolean; answers: boolean }) {
+function Board({ grid, cue, answers }: { grid: BeatGrid; cue: Cue; answers: boolean }) {
   const lit = cue.kind === 'cell' ? cue.cell : -1
   const over = cue.kind === 'done' && !answers
-  const words = answers || (labels && grid.set === 'pinoy')
   return <ol className={'bs-grid' + (cue.kind === 'count' ? ' counting' : '') + (answers ? ' answers' : '')}
     aria-label="Pictures, in reading order">
     {grid.cells.map((picture, i) => <li key={i} className={i === lit ? 'lit' : over || i < lit ? 'past' : ''}
       aria-current={i === lit || undefined}>
       <span className="bs-emoji" role="img" aria-label={picture.word}>{picture.emoji}</span>
-      {words && <span className="bs-word">{picture.word}</span>}
-      {answers && picture.en && <span className="bs-en">{picture.en}</span>}
+      {answers && <span className="bs-word">{picture.word}</span>}
     </li>)}
   </ol>
 }
@@ -210,7 +208,7 @@ function Run({ match, send, paused }: Props) {
         initial={i === counting ? { scale: 1.6 } : false} animate={{ scale: 1 }}>{i + 1}</motion.i>)}
       <span>{cue.kind === 'cell' ? 'Say it!' : 'Get ready'}</span>
     </div> : <h1 className="bs-ask">{solo ? 'Did you nail it?' : <>Did <strong>{name}</strong> nail it?</>}</h1>}
-    <Board grid={grid} cue={playing ? cue : { kind: 'done' }} labels={match.settings.labels} answers={!playing}/>
+    <Board grid={grid} cue={playing ? cue : { kind: 'done' }} answers={!playing}/>
     {playing ? <>
       <MutedNote/>
       {stopped ? <>

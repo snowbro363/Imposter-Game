@@ -1,5 +1,6 @@
 import { useEffect, useReducer, useRef } from 'react'
 import type { GameContext, GameController } from '../../app/types'
+import { categories as allCategories } from '../../content/words'
 import { playSound } from '../../shared/audio/sounds'
 import { loadPersisted, savePersisted, useSaveEffect } from '../../shared/hooks/usePersisted'
 import { readHistory, writeHistory } from '../../shared/lib/bag'
@@ -24,9 +25,12 @@ export function loadSettings(): Settings {
     if (typeof saved !== 'object' || saved === null) return undefined
     // Older saves lack newer settings (voting, difficulty, hints, tie rule), so merge in the
     // defaults, and some still carry the old sound flag, so keep only known fields.
-    const { names, categories, minutes, loops, imposters, inPerson, difficulty, hints, taglish, tieRule } =
+    const { names, categories, minutes, loops, imposters, inPerson, difficulty, hints, tieRule } =
       { ...defaults, ...saved } as Settings
-    const settings = { names, categories, minutes, loops, imposters, inPerson, difficulty, hints, taglish, tieRule }
+    // Drop categories that no longer exist, so an old pick never costs someone their player list.
+    const known = Array.isArray(categories) ? categories.filter(id => allCategories.some(c => c.id === id)) : []
+    const settings = { names, categories: known.length ? known : defaults.categories, minutes, loops, imposters, inPerson,
+      difficulty, hints, tieRule }
     return validate(settings) ? undefined : settings
   })
 }

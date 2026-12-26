@@ -21,7 +21,7 @@ const classic: SpectrumPack = {
   id: 'classic', name: 'Classic', emoji: '🎯', spectra: [
     ['Cold', 'Hot'], ['Underrated', 'Overrated'], ['Useless', 'Useful'], ['Cheap', 'Expensive'],
     ['Tiny', 'Huge'], ['Smells bad', 'Smells good'], ['Scary', 'Cute'], ['Ugly', 'Beautiful'],
-    ['Overpriced', 'Worth every peso'], ['Forgettable', 'Unforgettable'], ['Dangerous', 'Safe'],
+    ['Overpriced', 'Worth every cent'], ['Forgettable', 'Unforgettable'], ['Dangerous', 'Safe'],
     ['Villain', 'Hero'], ['Bad movie', 'Great movie'], ['Easy job', 'Hard job'],
     ['Bad superpower', 'Great superpower'], ['Trash', 'Treasure'], ['Cringe', 'Cool'], ['Calm', 'Chaotic'],
     ['Snack', 'Full meal'], ['Normal pet', 'Weird pet'], ['Better alone', 'Better with friends'],
@@ -51,35 +51,8 @@ const classic: SpectrumPack = {
   ],
 }
 
-const pinoy: SpectrumPack = {
-  id: 'pinoy', name: 'Pinoy', emoji: '🍚', spectra: [
-    ['Not Pinoy', 'Pinoy-coded'], ['Healthy', 'Sarap'], ['Pang-mayaman', 'Pang-masa'],
-    ['Probinsya vibes', 'Manila vibes'], ['Pang-Lola', 'Pang-Gen Z'], ['Malas', 'Swerte'],
-    ['Nakakahiya', 'Proud moment'], ['Bawal sa handaan', 'Must-have sa handaan'],
-    ['Easy pasalubong', 'Hassle pasalubong'], ['Hindi kailangan ng kanin', 'Kailangan ng kanin'],
-    ['Sablay na regalo sa ninong', 'Perfect na regalo sa ninong'], ['Walang tsismis', 'Puno ng tsismis'],
-    ['Corny banat', 'Smooth banat'], ['Wholesome videoke song', 'Hugot videoke song'],
-    ['Hindi takot si Nanay', 'Takot na takot si Nanay'], ['Kanto', 'Mall'], ['Bagets', 'Tito/Tita'],
-    ['Sinungaling na excuse', 'Valid na excuse'], ['Hindi pamahiin', 'Matinding pamahiin'],
-    ['Overrated na pasyalan', 'Underrated na pasyalan'], ['Tahimik na kapitbahay', 'Demonyong kapitbahay'],
-    ['Mabait na tita', 'Titang impakta'], ['Tsinelas lang ang palo', 'Hanger na ang palo'],
-    ['Pwedeng palampasin', 'Ipa-barangay mo na'], ['Pang-barangay na away', 'Pang-Supreme Court na away'],
-    ['Konting yabang', 'Sobrang yabang'], ['Bayad agad', 'Kalimutan mo na ’yang utang'],
-    ['Okay lang mangutang para dito', 'Tangina, ’wag kang mangutang para dito'],
-    ['Bait ng multo', 'Lipat-bahay na'], ['Safe na street food', 'Diretso ospital'],
-    ['Normal na lamay', 'Lamay na mas masaya pa sa birthday'], ['Honest na politiko', 'Kulong dapat'],
-    ['Chill na inuman', 'Inumang may ambulansya'], ['Kaya pang i-commute', 'Mag-resign ka na lang'],
-    ['Pang-extra', 'Pang-kontrabida'], ['Teleserye lang ’yan', 'Nangyayari talaga'],
-    ['Mura pero sulit', 'Mura kasi basura'], ['Hindi ka mahahalata', 'Halatang budol'],
-    ['Pwedeng i-flex', 'Itago mo sa hukay'], ['Pang-libing na kanta', 'Pang-kasal na kanta'],
-    ['Tamang init', 'Impyerno'], ['Isang beses lang', 'Araw-araw, walang sawa'],
-    ['Pang-sorry', 'Dagdag kasalanan'], ['Pasado kay Mama', 'Palalayasin ka ni Mama'],
-    ['Hindi nakakabusog', 'Food coma malala'],
-  ],
-}
-
-const barkada: SpectrumPack = {
-  id: 'barkada', name: 'Barkada & Dark Humor', emoji: '💀', spectra: [
+const dark: SpectrumPack = {
+  id: 'barkada', name: 'Dark Humor', emoji: '💀', spectra: [
     ['Red flag', 'Green flag'], ['Unproblematic', 'Problematic'], ['Flop', 'Iconic'],
     ['Worst first-date idea', 'Best first-date idea'], ['Group chat hero', 'Group chat villain'],
     ['Worst karaoke pick', 'Best karaoke pick'], ['Safe to post', 'Never post this'], ['Wholesome', 'Unhinged'],
@@ -100,13 +73,25 @@ const barkada: SpectrumPack = {
     ['Bad thing to find in your bed', 'Nice thing to find in your bed'], ['Mild insult', 'Fight me outside'],
     ['Cheap thrill', 'Expensive mistake'], ['Not actually a scam', 'Total scam'],
     ['You’d tell your mom', 'You’d take it to the grave'], ['Socially acceptable', 'Should be illegal'],
+    ['Pay them back today', 'They’re never seeing that money'], ['Harmless ghost', 'Move out tonight'],
+    ['Safe street food', 'Straight to the hospital'], ['Boring funeral', 'Better than most birthdays'],
+    ['Honest politician', 'Belongs in prison'], ['Chill night out', 'Ends in an ambulance'], ['Side character', 'Main villain'],
+    ['Only happens in soap operas', 'Happened in my family'], ['Cheap but good', 'Cheap because it’s garbage'],
+    ['Nobody would notice', 'Obviously fake'], ['Quiet neighbor', 'Neighbor from hell'], ['Sweet aunt', 'Evil aunt'],
+    ['Mom would approve', 'Mom would disown you'], ['Fixes the apology', 'Makes it so much worse'],
+    ['Let it go', 'Take them to court'], ['Settle it with a talk', 'Settle it with fists'],
+    ['Once in a lifetime', 'Every single day'], ['Worth getting fired for', 'Not worth losing your job'],
+    ['Good way to break up', 'Evil way to break up'], ['Fun drunk', 'Terrifying drunk'],
+    ['Easy to clean up', 'Burn the whole house down'], ['Weak curse', 'Ruins your whole bloodline'],
+    ['Cute stalking', 'Call the police'], ['Good reason to cry', 'Get over it'],
+    ['You’d survive it', 'Closed casket'],
   ],
 }
 
 const adult: SpectrumPack = {
   id: 'after-dark', name: 'After Dark', emoji: '🌙', audience: 'adult', spectra: [
     ['Turn-off', 'Turn-on'], ['Unsexy', 'Sexy'], ['Not flirting', 'Definitely flirting'],
-    ['Sober idea', 'Lasing idea'], ['Okay to text your ex', 'Never text your ex'], ['Clean joke', 'Green joke'],
+    ['Sober idea', 'Drunk idea'], ['Okay to text your ex', 'Never text your ex'], ['Clean joke', 'Dirty joke'],
     ['Rebound', 'The one'], ['Innocent emoji', 'Filthy emoji'], ['Vanilla', 'Kinky as hell'],
     ['Bad place to have sex', 'Great place to have sex'], ['Fine to say in bed', 'Ends the sex immediately'],
     ['Terrible song for sex', 'Perfect song for sex'], ['Sexy accent', 'Instantly dry'],
@@ -115,7 +100,7 @@ const adult: SpectrumPack = {
     ['Fine to moan', 'Never moan this'], ['One-night stand', 'Marry them'],
     ['Forgivable cheating', 'Set the car on fire'], ['Private', 'Post it on OnlyFans'],
     ['Awkward to walk in on', 'Traumatizing to walk in on'], ['Not a sex toy', 'Basically a sex toy'],
-    ['Worst job for a hot person', 'Hottest job'], ['Tell the barkada', 'Take it to the grave'],
+    ['Worst job for a hot person', 'Hottest job'], ['Tell your friends', 'Take it to the grave'],
     ['Bad stripper song', 'Great stripper song'], ['Quickie', 'All night long'],
     ['Foreplay', 'Already cheating'], ['Bad thing to wear to bed', 'Best thing to wear to bed'],
     ['Low body count behavior', 'High body count behavior'], ['Not worth the hangover', 'Worth the hangover'],
@@ -124,7 +109,7 @@ const adult: SpectrumPack = {
   ],
 }
 
-export const spectrumPacks: SpectrumPack[] = [classic, pinoy, barkada, adult]
+export const spectrumPacks: SpectrumPack[] = [classic, dark, adult]
 
 /** The card's id for bag history. */
 export const spectrumId = ([left, right]: Spectrum) => left + ' ↔ ' + right

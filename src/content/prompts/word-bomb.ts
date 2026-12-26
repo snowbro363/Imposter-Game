@@ -21,7 +21,7 @@ const general: PromptPack = {
     'An excuse for being late', 'A text that would ruin your day', 'Something you should never Google at work',
     'Something you do only when nobody’s watching', 'A cursed name for a baby', 'A terrible name for a restaurant',
     'A tattoo you’d regret', 'A terrible gift for your in-laws', 'Something you’d buy if you were disgustingly rich',
-    'Something you’d do for one million pesos', 'Something that smells like shit',
+    'Something you’d do for a million dollars', 'Something that smells like shit',
     'Something that makes you want to scream', 'A type of person you’d block immediately',
     'Something people say right before a fight', 'Something that’s legal but feels illegal',
     'Something a toxic person says', 'Something an annoying co-worker does',
@@ -32,32 +32,13 @@ const general: PromptPack = {
     'The worst place to run into your ex', 'A petty way to get revenge', 'A reason to get kicked out of a mall',
     'Another word for poop', 'A scam', 'Something you’d miss in prison', 'An animal you’d lose a fight to',
     'Something you’d confess only on your deathbed',
-  ],
-}
-
-const pinoy: PromptPack = {
-  id: 'pinoy', name: 'Pinoy', emoji: '🥭', prompts: [
-    'Something sold in a sari-sari store', 'A Pinoy swear word or insult',
-    'Something a tita asks at a reunion to ruin your day', 'An excuse for not paying your utang',
-    'A teleserye plot twist', 'Something a kontrabida would say', 'Something a Filipino mom yells',
-    'Something that flies at you when Mama is angry', 'A reason to get called to the barangay',
-    'Something you’ve seen on EDSA that made you say “tangina”', 'A Filipino dish', 'A pulutan',
-    'A Filipino street food that might kill you', 'Something you take home from a handaan',
-    'Something you’d find in Lola’s house', 'A Filipino pamahiin', 'A Filipino monster, ghost or engkanto',
-    'Something Lola says will cure anything', 'A politician’s excuse',
-    'Something a politician puts their own face on', 'A promise every candidate makes',
-    'Something that only happens at a lamay', 'A song that should be banned from videoke',
-    'Something you see inside a jeepney', 'Something you’d say to a holdaper',
-    'Something a Marites says before the chismis', 'A pet name couples use in the Philippines',
-    'A Pinoy nickname, like Jun-Jun or Bong', 'A place on a jeepney signboard', 'A city in Metro Manila',
-    'A Philippine province', 'A Philippine tourist spot that disappoints', 'A Filipino fast-food order',
-    'An OPM song to cry to', 'An OPM artist or band', 'A Filipino actor or actress',
-    'Something you can buy in Divisoria', 'A halo-halo ingredient', 'A kind of silog', 'Something from the panaderya',
-    'A larong Pinoy', 'Something in a balikbayan box', 'Something you do during a brownout',
-    'A sign that a Filipino house is haunted', 'Something you say when you’re not really on the way',
-    'A sign that someone is about to borrow money', 'Something a drunk tito says',
-    'Something that breaks out at a barangay liga', 'A canned good', 'A Pinoy catchphrase or meme',
-    'A Filipino Christmas tradition', 'A word from a Philippine language other than Tagalog',
+    'Something your mom yells when she’s angry', 'Something an aunt asks to ruin the reunion', 'A soap opera plot twist',
+    'Something a drunk uncle says', 'A politician’s excuse', 'A promise every politician breaks', 'A superstition',
+    'Something you’d say to a mugger', 'A song that should be banned from karaoke', 'An excuse for not paying someone back',
+    'Something you’d sneak out of a buffet', 'A sign that a house is haunted', 'Something to do in a power outage',
+    'A sign that someone is about to borrow money', 'Something you say when you’re not really on the way',
+    'A terrible name for a boat', 'Something you’d find under a teenager’s bed', 'A terrible first date',
+    'Something you’d hear in a divorce court', 'A reason to fake your own death',
   ],
 }
 
@@ -72,16 +53,16 @@ const letters: PromptPack = {
     'Something in a haunted house that starts with C', 'Something you’d scream that starts with A',
     'A bad habit that starts with S', 'Something you lose when you’re drunk that starts with P',
     'A name for your worst ex that starts with J', 'A name that sounds rich and starts with C',
-    'A name you’d never give your child that starts with B', 'A Tagalog insult that starts with B',
-    'A Tagalog word that starts with M', 'A Tagalog word that starts with “Ka”',
-    'A Tagalog word that starts with “Pa”', 'A Tagalog word that starts with T',
+    'A name you’d never give your child that starts with B', 'An animal you’d insult someone with that starts with P',
+    'A reason to cry that starts with M', 'A type of criminal that starts with K',
+    'Something you’d do at a party that starts with D', 'Something you’d steal that starts with T',
     'A word people only say in an argument that starts with N', 'A food that starts with K',
-    'A food that starts with P', 'A Filipino dish that starts with S',
+    'A food that starts with P', 'A dish that starts with S',
     'An animal that could kill you and starts with S', 'An animal that starts with B', 'An animal that starts with C',
     'A brand that starts with S', 'A brand that starts with N', 'A job that starts with P',
     'A job you’d hate that starts with T', 'Something at home you could throw that starts with C',
     'A body part that starts with T', 'Something you wear that starts with S', 'A drink that starts with C',
-    'A movie that starts with T', 'A place in the Philippines that starts with B',
+    'A movie that starts with T', 'A city that starts with B',
     'A country you’d flee to that starts with S', 'A word that rhymes with “duck”', 'A word that rhymes with “hell”',
     'A word that rhymes with “dead”', 'A word that ends in “-tion”', 'A word with the letter Z',
   ],
@@ -90,7 +71,7 @@ const letters: PromptPack = {
 const family: PromptPack = {
   id: 'classic', name: 'Family-safe', emoji: '🏡', offByDefault: true, prompts: [
     'Something you find in a kitchen', 'An animal that lives in the sea', 'A fruit', 'A vegetable', 'A country',
-    'A city outside the Philippines', 'Something you wear', 'A job', 'A sport', 'A musical instrument',
+    'A city in another country', 'Something you wear', 'A job', 'A sport', 'A musical instrument',
     'Something that is red', 'Something that is round', 'Something in a bathroom', 'A car brand', 'A cartoon character',
     'A superhero', 'A body part', 'Something with wheels', 'Something in a school bag', 'A board or card game',
     'Something you plug into the wall', 'A pizza topping', 'An ice cream flavor', 'A bird', 'An insect or bug',
@@ -105,7 +86,7 @@ const family: PromptPack = {
 const partyBomb: PromptPack = {
   id: 'party', name: 'After Dark', emoji: '🍹', audience: 'adult', prompts: [
     'Another word for penis', 'Another word for boobs', 'Another word for sex', 'A sex position, real or invented',
-    'Something you never want to hear during sex', 'Something you’d say during sex and also at Jollibee',
+    'Something you never want to hear during sex', 'Something you’d say during sex and also at a drive-thru',
     'Something you’d say during sex and also at a job interview', 'A terrible place to have sex',
     'A place people have definitely had sex in this city', 'A kink', 'A safe word', 'Something in a motel room',
     'Something you’d hide before your mom visits', 'A bad thing to use as lube',
@@ -117,8 +98,8 @@ const partyBomb: PromptPack = {
     'A dirty pickup line', 'A food that looks like a private part', 'Something you regret after a night of drinking',
     'A bad reason to text your ex', 'A red flag you’d ignore because they’re hot', 'An excuse for that hickey',
     'An excuse for coming home at 6 a.m.', 'Something people do at a club that they’d deny tomorrow',
-    'A drinking game', 'A cocktail, beer or liquor brand', 'A pulutan with a dirty double meaning',
-    'A pet name for your jowa', 'A celebrity you’d leave your jowa for', 'A stripper name',
+    'A drinking game', 'A cocktail, beer or liquor brand', 'A food with a dirty name',
+    'A pet name for your partner', 'A celebrity you’d leave your partner for', 'A stripper name',
     'A body part people like to bite', 'Something you’d find in a sex shop', 'A reason to stop halfway',
   ],
 }
@@ -147,24 +128,11 @@ const quick: PromptPack = {
     'Name 3 things you can’t do with a hangover', 'Name 3 body parts you could live without',
     'Name 3 things you’d save from a fire before your friends', 'Name 3 weapons for a zombie apocalypse',
     'Name 3 songs for your enemy’s funeral', 'Name 3 reasons to fake your own death',
-  ],
-}
-
-const quickPinoy: PromptPack = {
-  id: 'quick-pinoy', name: 'Pinoy Three', emoji: '🍗', prompts: [
-    'Name 3 Pinoy swear words', 'Name 3 things your mom yells at you', 'Name 3 questions titas ask to ruin a reunion',
-    'Name 3 excuses for not paying utang', 'Name 3 things you smuggle out of a handaan',
-    'Name 3 teleserye plot twists', 'Name 3 lines a kontrabida would say',
-    'Name 3 reasons to get called to the barangay', 'Name 3 Filipino monsters',
-    'Name 3 things Lola uses to cure everything', 'Name 3 things politicians put their face on',
-    'Name 3 songs people murder at videoke', 'Name 3 things you’d never take out in a jeepney',
-    'Name 3 nicknames like Jun-Jun', 'Name 3 things you can finish in EDSA traffic',
-    'Name 3 things a drunk tito says', 'Name 3 things people do at a lamay', 'Name 3 pamahiin',
-    'Name 3 things that hit you when Mama is mad', 'Name 3 Pinoy insults', 'Name 3 things to say to a holdaper',
-    'Name 3 things to do in a brownout', 'Name 3 pulutan', 'Name 3 Jollibee menu items', 'Name 3 kinds of silog',
-    'Name 3 things sold in a sari-sari store', 'Name 3 Filipino street foods', 'Name 3 Philippine provinces',
-    'Name 3 cities in Metro Manila', 'Name 3 OPM artists or bands', 'Name 3 MRT or LRT stations',
-    'Name 3 Filipino chichirya',
+    'Name 3 things your mom yells at you', 'Name 3 questions relatives ask to ruin a reunion', 'Name 3 excuses for not paying someone back',
+    'Name 3 soap opera plot twists', 'Name 3 superstitions', 'Name 3 songs people murder at karaoke', 'Name 3 things a drunk uncle says',
+    'Name 3 things to say to a mugger', 'Name 3 lies politicians tell', 'Name 3 things to do in a power outage',
+    'Name 3 insults for a bad driver', 'Name 3 things you’d do as a ghost', 'Name 3 terrible wedding gifts',
+    'Name 3 reasons to call in sick', 'Name 3 things you’d sneak out of a buffet',
   ],
 }
 
@@ -192,7 +160,7 @@ const partyQuick: PromptPack = {
     'Name 3 things you’d find in a sex shop', 'Name 3 lies people tell on dating apps',
     'Name 3 people you’ve regretted kissing, no names needed', 'Name 3 red flags you’ve ignored',
     'Name 3 reasons to text your ex', 'Name 3 reasons not to text your ex', 'Name 3 excuses for a hickey',
-    'Name 3 celebrities you’d cheat with', 'Name 3 dirty words in Tagalog', 'Name 3 foods that look dirty',
+    'Name 3 celebrities you’d cheat with', 'Name 3 dirty words in another language', 'Name 3 foods that look dirty',
     'Name 3 noises you’d hear through a motel wall', 'Name 3 signs of bad sex', 'Name 3 terrible names to moan',
     'Name 3 body parts you like being kissed on', 'Name 3 drinks that make you horny', 'Name 3 drinking games',
     'Name 3 hangover cures', 'Name 3 excuses for coming home at 6 a.m.',
@@ -201,8 +169,8 @@ const partyQuick: PromptPack = {
 
 /** Packs for each mode. Filter `audience: 'adult'` packs by the shared 18+ preference. */
 export const promptPacks: Record<WordBombMode, PromptPack[]> = {
-  bomb: [general, pinoy, letters, family, partyBomb],
-  quick: [quick, quickPinoy, quickFamily, partyQuick],
+  bomb: [general, letters, family, partyBomb],
+  quick: [quick, quickFamily, partyQuick],
 }
 
 export const wordBombPacks: PromptPack[] = [...promptPacks.bomb, ...promptPacks.quick]

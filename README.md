@@ -114,7 +114,7 @@ The eight packs in [src/content/prompts/charades.ts](src/content/prompts/charade
 - Edit the names, choose one or more categories, then set the discussion time, loops, imposter count, voting method, tie rule, difficulty and hint level. **Random** selects one category. The pencil sets a custom time of 1–60 whole minutes. Names must be distinct ignoring case and surrounding spaces.
 - Auto assigns one imposter for 3–6 people and two for 7–12. Manual selection allows up to `floor((players - 1) / 2)`. Players who were imposter in recent rounds are less likely to be picked again, and the same lineup is never dealt twice in a row.
 - **No repeat words:** each category remembers which words were played, across visits. A word comes back only after every word in the selected categories (and difficulty) has been played. **Reset word history** starts over sooner.
-- **Difficulty** filters by word level: Easy (well known), Mixed (all) or Hard (less common). **Imposter hint** gives imposters no hint, a vague hint or a clearer one; **Taglish hints** use a Tagalog/Taglish hint where the word has one.
+- **Difficulty** filters by word level: Easy (well known), Mixed (all) or Hard (less common). **Imposter hint** gives imposters no hint, a vague hint or a clearer one.
 - Each player taps to flip their own card, then taps **Got it, hide** before passing the phone. Tapping the card again or leaving the tab hides its contents. Hidden cards contain no secret text in the page.
 - A random crew member gives the first clue, never an imposter. Follow the roster in order, wrapping around. Everyone gives one spoken clue per loop. Discuss after all loops.
 - Choose **On phone** for private voting or **In person** to enter the group's decision once. You can switch methods before a ballot starts.
@@ -127,7 +127,7 @@ The eight packs in [src/content/prompts/charades.ts](src/content/prompts/charade
 
 A forehead guessing game. The guesser holds the phone on their forehead in landscape while the group shouts clues. Tilt the phone down for **Correct** and up to **Pass**. The large tap zones on screen do the same on phones without motion sensors, or when motion access is declined. iPhones ask for motion permission when a turn starts.
 
-Play as two teams or free-for-all. Turns last 60 or 90 seconds after a 3-2-1 lead-in, and the recap lists every correct and passed card. Decks mix easy Imposter categories with packs made for acting out and Pinoy icons. **Family-safe Actions** swaps in clean cards to act out. Cards don't repeat across games until a pack runs out.
+Play as two teams or free-for-all. Turns last 60 or 90 seconds after a 3-2-1 lead-in, and the recap lists every correct and passed card. Decks mix easy Imposter categories with packs made for acting out and, if you pick it, Filipino celebrities. **Family-safe Actions** swaps in clean cards to act out. Cards don't repeat across games until a pack runs out.
 
 ## Word Bomb
 
@@ -139,7 +139,7 @@ Both modes have a **Family-safe** pack, off until you pick it.
 
 ## Beat Say
 
-Say each picture on the beat. Eight emoji pictures appear, an original synthesized drum loop counts in four beats, then a highlight steps across the pictures one beat at a time. Say each picture's name exactly when it lights up, watching for sound-alikes like Cat, Hat and Bat. The group judges **Nailed it** (move up a level) or **Slipped** (your run ends). Six levels run from 90 to 140 BPM, and the highest level wins. A Pinoy set is said in Tagalog. Play with 1–12 people, or solo to practice.
+Say each picture on the beat. Eight emoji pictures appear, an original synthesized drum loop counts in four beats, then a highlight steps across the pictures one beat at a time. Say each picture's name exactly when it lights up, watching for sound-alikes like Cat, Hat and Bat. The group judges **Nailed it** (move up a level) or **Slipped** (your run ends). Six levels run from 90 to 140 BPM, and the highest level wins. Play with 1–12 people, or solo to practice.
 
 ## Mind Meld
 
@@ -153,7 +153,7 @@ Each card is a scale with two ends, like Petty crime ↔ Life sentence. The clue
 
 A card reads "Who's most likely to… laugh at a funeral and blame it on grief?". In **Point** mode everyone points at once after a countdown and you tap who got the most fingers. In **Phone vote** mode everyone votes in private and the results appear as a bar chart. After 10, 15 or 20 prompts (or whenever an endless game ends), each player gets a title from the prompt they won most. Play with 3–12 people.
 
-The Barkada, Pinoy life and Work & Org packs swear and joke about crime, death and bad exes. For kids and lolas, pick only **Family-safe**. Sexual prompts stay in **After Dark**, behind the 18+ switch.
+The Friends, Bad Decisions and Work & Org packs swear and joke about crime, death and bad exes. For kids and grandparents, pick only **Family-safe**. Sexual prompts stay in **After Dark**, behind the 18+ switch.
 
 ## Character Draft
 
@@ -211,16 +211,16 @@ The timer uses a deadline to avoid accumulating drift. Screen wake locks, vibrat
 
 ## Imposter word bank
 
-Open **Browse all** to choose individual categories or select a whole group. The count shows the size of the selected pool without revealing answers. The bank has 39 categories and 2,167 answers; every category has at least 50. The After Dark group appears only after someone turns on **18+ categories** and confirms everyone playing is an adult. Turning it off removes those categories from the selection.
+Open **Browse all** to choose individual categories or select a whole group. The count shows the size of the selected pool without revealing answers. The bank has 37 categories and 2,054 answers; every category has at least 50. The After Dark group appears only after someone turns on **18+ categories** and confirms everyone playing is an adult. Turning it off removes those categories from the selection.
 
 | Group | Categories |
 | --- | --- |
-| Everyday life | Brands & Logos, Everyday Objects, Fashion & Beauty, Fast Food & Snacks, Food & Drinks, Holidays & Celebrations, Occupations, School Life |
-| Pinoy favorites | Kakanin & Pinoy Desserts, OPM & Pinoy Artists, Paskong Pinoy, PH Places & Provinces, Pinoy Gen-Z Slang, Pinoy Life, Teleserye & PH TV |
+| Everyday life | Brands & Logos, Everyday Objects, Fashion & Beauty, Fast Food & Snacks, Food & Drinks, Friend Drama, Holidays & Celebrations, Occupations, School Life |
 | Around the world | Animals, Countries, Famous Places & Landmarks, Nature & Plants, Science & Space, Sports, Travel & Transport |
-| Entertainment | Anime & Manga, Board & Card Games, Fantasy & Mythology, K-pop & K-drama, Movies, Music & Artists, Superheroes & Villains, TV Shows & Cartoons, Video Games |
+| Entertainment | Anime & Manga, Board & Card Games, Crime & Dark Humor, Fantasy & Mythology, K-pop & K-drama, Movies, Music & Artists, Superheroes & Villains, TV Shows & Cartoons, Video Games |
 | Internet & nostalgia | Internet Culture & Slang, Internet Memes, Social Media & Apps, Trends & Viral Moments, Y2K & 2000s Nostalgia |
-| After Dark (18+) | Awkward Adult Moments, Dating & Romance, Nightlife & Inuman |
+| Philippines | Filipino Artists, Philippine Places |
+| After Dark (18+) | Awkward Adult Moments, Dating & Romance, In the Bedroom, Nightlife & Drinking |
 
 ### Add a category
 
@@ -239,4 +239,4 @@ export const instruments: Category = {
 },
 ```
 
-Keep each `hint` (vague), `clue` (clearer) and `tl` (Taglish) to 1–4 words, never containing any word of the answer. Add `aliases` for other accepted spellings. Each answer must be unique across all groups. Run `npm test` to check the data. The picker and the game use the same category lists. The five initial shortcuts are defined in [CategoryPicker.tsx](src/games/imposter/components/CategoryPicker.tsx).
+All content is in plain English; a test rejects Tagalog. Keep each `hint` (vague) and `clue` (clearer) to 1–4 words, never containing any word of the answer. Add `aliases` for other accepted spellings. Each answer must be unique across all groups. Run `npm test` to check the data. The picker and the game use the same category lists. The five initial shortcuts are defined in [CategoryPicker.tsx](src/games/imposter/components/CategoryPicker.tsx).

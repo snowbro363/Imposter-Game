@@ -18,8 +18,6 @@ export interface Settings {
   inPerson: boolean
   difficulty: Difficulty
   hints: HintLevel
-  /** Show the Tagalog/Taglish hint when an entry has one. */
-  taglish: boolean
   tieRule: TieRule
 }
 

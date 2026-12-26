@@ -36,7 +36,7 @@ export const nature: Category = {
     { word: "Mushroom", hint: "Forest umbrella", clue: "Edible fungus", level: 1, aliases: ["Kabute"] },
     { word: "Oak", hint: "Acorn source", clue: "Mighty hardwood", level: 2 },
     { word: "Ocean", hint: "Salty expanse", clue: "Vast sea", level: 1, aliases: ["Karagatan"] },
-    { word: "Orchid", hint: "Delicate petals", clue: "Exotic bloom", level: 2, tl: "Tulad ng waling-waling" },
+    { word: "Orchid", hint: "Delicate petals", clue: "Exotic bloom", level: 2 },
     { word: "Palm tree", hint: "Tropical shade", clue: "Coconut grower", level: 1 },
     { word: "Pebble", hint: "Smooth stone", clue: "Tiny river rock", level: 1 },
     { word: "Pinecone", hint: "Woody scales", clue: "Evergreen seed", level: 2, aliases: ["Pine cone"] },

@@ -217,10 +217,10 @@ export function winner(match: Match): number | undefined {
 /** Co-op rating for a total out of 28. */
 export function rating(total: number): { title: string; line: string } {
   if (total >= 25) return { title: 'Spot on!', line: 'Mind readers. Are you sharing one brain?' }
-  if (total >= 19) return { title: 'Ang galing!', line: 'Totally in sync. Your barkada gets each other.' }
-  if (total >= 13) return { title: 'Pwede na!', line: 'Close enough most of the time. Not bad at all.' }
-  if (total >= 7) return { title: 'Medyo malayo', line: 'You live on the same planet, just different provinces.' }
-  return { title: 'Ligaw!', line: 'Lost on the dial. Time for a rematch.' }
+  if (total >= 19) return { title: 'In sync!', line: 'You all get each other. Suspiciously well.' }
+  if (total >= 13) return { title: 'Good enough', line: 'Close enough most of the time. Not bad at all.' }
+  if (total >= 7) return { title: 'Way off', line: 'You live on the same planet, just different continents.' }
+  return { title: 'Completely lost', line: 'Lost on the dial. Time for a rematch.' }
 }
 
 export const maxCoopScore = coopCards * bands[0].points

@@ -184,10 +184,10 @@ b1-ChxaldmieFlQ.png | Spike Spiegel | 40 50 72 48 1 86 | 47 | classic | Broke bo
 b145341-CuPldCLZMvvf.png | Mikey | 62 74 48 60 2 92 | 53 | delinquent | Tiny gang leader, nuclear kick
 b145345-zyirrSsKIDCb.png | Draken | 60 46 58 62 1 78 | 45 | delinquent | The gang's only responsible adult
 b310-3GLKM2I3EiRf.png | Sakuragi | 52 54 10 58 1 60 | 34 | delinquent,classic | Self-declared basketball genius
-b729-V6GlADOEZv3x.png | Yusuke (Eugene) | 82 80 30 84 86 86 | 86 | classic,delinquent | Ghost Fighter. Ray Gun! Every batang 90s knows
-b732-rg4H7yyv3LRo.png | Hiei (Vincent) | 58 92 70 60 84 88 | 82 | classic,swords | Three eyes, black dragon, bad attitude
-n730-H6SRWfoiFjBR.jpg | Kuwabara (Alfred) | 62 48 16 68 60 64 | 57 | classic,delinquent | Spirit sword and a pure heart
-7176.jpg | Toguro (Taguro) | 96 78 60 94 62 92 | 88 | classic,villains | One hundred percent muscle
+b729-V6GlADOEZv3x.png | Yusuke Urameshi | 82 80 30 84 86 86 | 86 | classic,delinquent | Dead delinquent with a finger gun
+b732-rg4H7yyv3LRo.png | Hiei | 58 92 70 60 84 88 | 82 | classic,swords | Three eyes, black dragon, bad attitude
+n730-H6SRWfoiFjBR.jpg | Kuwabara | 62 48 16 68 60 64 | 57 | classic,delinquent | Spirit sword and a pure heart
+7176.jpg | Toguro | 96 78 60 94 62 92 | 88 | classic,villains | One hundred percent muscle
 b1353-xsZhvfi7IFzT.png | Inuyasha | 74 70 14 80 78 72 | 77 | classic,swords | Half dog. SIT!
 b1358-oR7bIGfc5pnX.png | Sesshomaru | 82 86 80 84 88 90 | 89 | classic,swords | Gorgeous dog demon, hates everyone
 b2030-GQvVYPEYkXCy.jpg | Sailor Moon | 24 48 10 70 98 26 | 90 | classic | Crybaby who can purify a galaxy

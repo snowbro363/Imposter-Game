@@ -93,7 +93,7 @@ function Setup({ settings, packs, update, start }: {
   }
   return <div className="fg-setup">
     <div className="hero">
-      <div><h1>Forehead Guess <Spark/></h1><p>Phone on your forehead. Your barkada shouts clues.</p></div>
+      <div><h1>Forehead Guess <Spark/></h1><p>Phone on your forehead. Your friends shout clues.</p></div>
       <div className="fg-hero-art"><ForeheadArt/></div>
     </div>
     <section className="panel fg-mode">

@@ -39,7 +39,7 @@ export const countries: Category = {
     { word: "Nigeria", hint: "Afrobeats", clue: "Lagos's nation", level: 2 },
     { word: "Norway", hint: "Fjords", clue: "Oslo's nation", level: 1 },
     { word: "Peru", hint: "Machu Picchu home", clue: "Lima's nation", level: 1 },
-    { word: "Philippines", hint: "7,641 islands", clue: "Pearl of the Orient", level: 1, aliases: ["Pilipinas"], tl: "Bayang magiliw" },
+    { word: "Philippines", hint: "7,641 islands", clue: "Pearl of the Orient", level: 1, aliases: ["Pilipinas"] },
     { word: "Poland", hint: "Pierogi land", clue: "Warsaw's nation", level: 2 },
     { word: "Portugal", hint: "Ronaldo's homeland", clue: "Lisbon's nation", level: 1 },
     { word: "Qatar", hint: "2022 World Cup", clue: "Doha's nation", level: 2 },

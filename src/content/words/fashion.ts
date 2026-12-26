@@ -59,7 +59,7 @@ export const fashion: Category = {
     { word: "Piercing", hint: "Metal stud", clue: "Ear or nose hole", level: 1 },
     { word: "Ponytail", hint: "Tied back", clue: "Scrunchie-held style", level: 1 },
     { word: "Puffer jacket", hint: "Quilted warmth", clue: "Padded winter coat", level: 1 },
-    { word: "Rebond", hint: "Pinoy salon staple", clue: "Chemical straightening", level: 1, aliases: ["Rebonding"], tl: "Pantanggal ng kulot" },
+    { word: "Rebond", hint: "Filipino salon staple", clue: "Chemical straightening", level: 1, aliases: ["Rebonding"] },
     { word: "Runway", hint: "Model walk", clue: "Fashion show strip", level: 1, aliases: ["Catwalk"] },
     { word: "Scarf", hint: "Neck wrap", clue: "Winter knit", level: 1 },
     { word: "Scrunchie", hint: "Fabric hair tie", clue: "Elastic fabric ring", level: 1 },

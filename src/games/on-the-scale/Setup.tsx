@@ -134,7 +134,7 @@ export function Setup({ settings: s, update, start }: {
             ? 'After each guess, the other team calls whether the target is left or right of the needle for 1 bonus point.'
             : 'Only the guessing team scores.'}</p>
         </>}
-        {!teams && <p className="note">Score up to 4 points per card, {coopCards * 4} in all. See how in sync your barkada is.</p>}
+        {!teams && <p className="note">Score up to 4 points per card, {coopCards * 4} in all. See how in sync your group is.</p>}
         <AdultToggle label="18+ pack"/>
       </section>
       <section className="panel sk-packs">

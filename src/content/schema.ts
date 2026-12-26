@@ -16,8 +16,6 @@ export interface Entry {
   /** Other accepted spellings for guess checks, e.g. "Monsters Inc" for "Monsters, Inc.". */
   aliases?: string[]
   level: Level
-  /** Optional Tagalog/Taglish hint. */
-  tl?: string
 }
 
 export interface Category {

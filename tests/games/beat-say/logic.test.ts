@@ -38,8 +38,11 @@ describe('settings', () => {
   })
 
   test('the last setup is restored and unknown sets are dropped', () => {
-    localStorage.setItem(storageKey, JSON.stringify({ ...settings, sets: ['pinoy', 'gone'], labels: false }))
-    expect(loadSettings()).toMatchObject({ players: settings.players, sets: ['pinoy'], labels: false })
+    localStorage.setItem(storageKey, JSON.stringify({ ...settings, sets: ['pinoy', 'classic'], labels: false }))
+    expect(loadSettings()).toMatchObject({ players: settings.players, sets: ['classic'] })
+    // A setup saved with only the old Tagalog set falls back to the pictures that remain.
+    localStorage.setItem(storageKey, JSON.stringify({ ...settings, sets: ['pinoy'] }))
+    expect(loadSettings()).toMatchObject({ players: settings.players, sets: ['classic'] })
     localStorage.setItem(storageKey, JSON.stringify({ ...settings, players: [] }))
     expect(loadSettings()).toEqual(initialSettings)
   })
@@ -202,12 +205,7 @@ describe('grids', () => {
     expect(average(maxLevel)).toBeGreaterThanOrEqual(4)
   })
 
-  test('Pinoy pictures carry an English meaning for the answer key', () => {
-    for (const cell of beatGrids.filter(g => g.set === 'pinoy').flatMap(g => g.cells)) expect(cell.en, cell.word).toBeTruthy()
-    const words = beatGrids.filter(g => g.set === 'pinoy').flatMap(g => g.cells.map(c => c.word))
-    expect(words).toEqual(expect.arrayContaining(['Mangga', 'Kanin', 'Manok']))
   })
-})
 
 describe('grid draws', () => {
   test('no grid repeats until its pool runs out, even across visits', () => {
@@ -224,19 +222,19 @@ describe('grid draws', () => {
     expect(readHistory(historyKey('classic', 3))).toEqual([next.id])
   })
 
-  test('two sets share a level without repeats, and levels keep separate histories', () => {
+  test('levels keep separate histories', () => {
     const random = seeded(3)
-    const pool = [...gridsFor('classic', 5), ...gridsFor('pinoy', 5)]
-    const drawn = pool.map(() => drawGrid(['classic', 'pinoy'], 5, random)!)
+    const pool = gridsFor('classic', 5)
+    const drawn = pool.map(() => drawGrid(['classic'], 5, random)!)
     expect(new Set(drawn.map(g => g.id)).size).toBe(pool.length)
     expect(drawn.every(g => g.level === 5)).toBe(true)
-    drawGrid(['classic', 'pinoy'], 1, random)
-    expect(readHistory(historyKey('classic', 5)).length + readHistory(historyKey('pinoy', 5)).length).toBe(pool.length)
+    drawGrid(['classic'], 1, random)
+    expect(readHistory(historyKey('classic', 5))).toHaveLength(pool.length)
   })
 
   test('only the chosen sets are drawn', () => {
     const random = seeded(11)
-    for (let i = 0; i < 8; i++) expect(drawGrid(['pinoy'], 4, random)!.set).toBe('pinoy')
+    for (let i = 0; i < 8; i++) expect(drawGrid(['classic'], 4, random)!.set).toBe('classic')
     expect(poolLevel([], 3)).toBeUndefined()
     expect(drawGrid([], 3, random)).toBeUndefined()
   })

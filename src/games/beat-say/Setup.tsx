@@ -48,7 +48,7 @@ export function Setup({ settings: s, update, start }: {
         {!s.solo && <Button className="add" onClick={add} disabled={size >= max}>
           {size < max ? <><Icon name="plus"/> Add player</> : max + ' player limit'}
         </Button>}
-        <p className="note">{s.solo ? 'Practice on your own. Your barkada list is kept for later.' : 'Turns go in this order.'}</p>
+        <p className="note">{s.solo ? 'Practice on your own. Your player list is kept for later.' : 'Turns go in this order.'}</p>
       </section>
       <div className="options">
         <section className="panel rules bs-options">
@@ -56,24 +56,16 @@ export function Setup({ settings: s, update, start }: {
           <div className="setting">
             <div className="label" id="bs-mode"><Icon name="users"/>Play</div>
             <div className="segments" role="group" aria-labelledby="bs-mode">
-              <Button aria-pressed={!s.solo} onClick={() => change({ solo: false })}>Barkada</Button>
+              <Button aria-pressed={!s.solo} onClick={() => change({ solo: false })}>Group</Button>
               <Button aria-pressed={s.solo} onClick={() => change({ solo: true })}>Solo practice</Button>
             </div>
           </div>
-          <div className="setting">
-            <div className="label" id="bs-labels"><Icon name="edit"/>Tagalog labels</div>
-            <div className="segments" role="group" aria-labelledby="bs-labels">
-              <Button aria-pressed={!s.labels} onClick={() => change({ labels: false })}>Off</Button>
-              <Button aria-pressed={s.labels} onClick={() => change({ labels: true })}>On</Button>
-            </div>
-          </div>
-          <p className="note">Labels show the Tagalog word under each Pinoy picture.</p>
           <div className="setting">
             <div className="label"><Icon name="music"/>Tempo</div>
             <span className="bs-tempo">{maxLevel} levels · {bpmFor(1)} → {bpmFor(maxLevel)} BPM</span>
           </div>
         </section>
-        <section className="panel bs-sets">
+        {beatSets.length > 1 && <section className="panel bs-sets">
           <div className="row"><h2><Icon name="grids" size={24}/>Picture sets</h2><p className="note">{count} grids</p></div>
           <div className="chips">
             {beatSets.map(set => {
@@ -86,7 +78,7 @@ export function Setup({ settings: s, update, start }: {
             })}
           </div>
           <p className="note">{beatSets.map(set => set.name + ': ' + set.note).join('. ')}.</p>
-        </section>
+        </section>}
       </div>
     </div>
     <div className="launch">

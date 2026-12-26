@@ -103,7 +103,7 @@ test('a team turn: drag and key the needle, call a side, see the reveal', async 
 test('the 18+ pack shows only when the 18+ setting is on', async () => {
   await open(false)
   expect(screen.queryByRole('button', { name: /After Dark/ })).toBeNull()
-  expect(screen.getByRole('button', { name: /Pinoy/ })).toBeTruthy()
+  expect(screen.getByRole('button', { name: /Dark Humor/ })).toBeTruthy()
 })
 
 test('the 18+ pack is on and can be switched off once the 18+ setting is on', async () => {

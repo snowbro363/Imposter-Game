@@ -63,7 +63,7 @@ test('Fisher–Yates swaps including index zero without mutating input', () => {
 test('settings enforce names, categories, time and minority limits', () => {
   for (const patch of [{ names: ['a','b',' A '] }, { names: ['a','b',' '] }, { categories: [] },
     { minutes: '' }, { minutes: '61' }, { loops: 4 }, { imposters: 3 }, { imposters: 0 },
-    { difficulty: 'expert' }, { hints: 'loud' }, { taglish: 'yes' }, { tieRule: 'coin' }]) {
+    { difficulty: 'expert' }, { hints: 'loud' }, { tieRule: 'coin' }]) {
     assert.ok(validate({ ...defaults, ...patch } as Settings))
   }
   assert.equal(validate(defaults), '')

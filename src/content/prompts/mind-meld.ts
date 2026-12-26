@@ -2,7 +2,7 @@ import type { PromptPack } from '../schema'
 
 // Mind Meld starter words. On a pair's first try the phone can show one of these, and both players
 // say the first word it brings to mind. Keep them short, concrete and rich in associations, so
-// two people have a fair chance of landing on the same word. Loaded words (Funeral, Utang) start better chains
+// two people have a fair chance of landing on the same word. Loaded words (Funeral, Debt) start better chains
 // than neutral ones (Library). Sexual words belong in After Dark.
 
 const general: PromptPack = {
@@ -12,22 +12,9 @@ const general: PromptPack = {
     'Knife', 'Mafia', 'Heartbreak', 'Gym', 'Therapy', 'Payday', 'Lawyer', 'Devil', 'Fart', 'Secret', 'Volcano',
     'Alibi', 'Robbery', 'Poison', 'Vampire', 'Boss', 'Traffic', 'Diarrhea', 'Karma', 'Tattoo', 'Casino', 'Clown',
     'Mother-in-law', 'Kidney', 'Witness', 'Chocolate', 'Dog', 'Moon',
-  ],
-}
-
-const pinoy: PromptPack = {
-  id: 'pinoy', name: 'Pinoy', emoji: '🥭', prompts: [
-    // Pagkain
-    'Adobo', 'Sinigang', 'Lechon', 'Halo-halo', 'Balut', 'Pandesal', 'Sisig', 'Kare-kare', 'Taho', 'Turon',
-    'Lumpia', 'Bibingka', 'Silog', 'Chickenjoy', 'Mangga', 'Kwek-kwek', 'Ensaymada', 'Isaw',
-    // Lugar
-    'Boracay', 'Baguio', 'Divisoria', 'EDSA', 'Intramuros', 'Palawan', 'Tagaytay', 'Cebu', 'Siargao', 'Sari-sari store',
-    'Jeepney', 'Videoke', 'Fiesta', 'Simbang Gabi', 'Barangay', 'Tricycle',
-    // Teleserye vibes
-    'Sampalan', 'Kontrabida', 'Amnesia', 'Long-lost twin', 'Mana', 'Kabit', 'Hacienda', 'Love team',
-    // Kanto
-    'Utang', 'Chismis', 'Lamay', 'Holdap', 'Aswang', 'Tsinelas', 'Tanod', 'Budots', 'Sabong', 'Red Horse', 'Kulam', 'Politiko',
-    'Tita', 'Lola', 'Balikbayan box', 'Pasalubong',
+    'Debt', 'Gossip', 'Mugging', 'Curse', 'Beer', 'Politician', 'Grandma', 'Affair', 'Evil twin', 'Inheritance', 'Karaoke',
+    'Roommate', 'Hostage', 'Butcher', 'Graveyard', 'Shark', 'Lottery', 'Rat', 'Taxi', 'Blood', 'Church', 'Spider', 'Lie',
+    'Knockout', 'Refund', 'Garbage', 'Nightmare', 'Bribe', 'Explosion', 'Slap',
   ],
 }
 
@@ -42,11 +29,11 @@ const pop: PromptPack = {
 
 const afterDark: PromptPack = {
   id: 'after-dark', name: 'After Dark', emoji: '🍹', audience: 'adult', prompts: [
-    'First date', 'Hangover', 'Tequila', 'Ex', 'Kiss', 'Tinder', 'Honeymoon', 'Inuman', 'Red flag', 'Motel',
-    'Walk of shame', 'Body shot', 'Situationship', 'Landi', 'Massage', 'Pickup line', 'Bed', 'Condom', 'Handcuffs',
+    'First date', 'Hangover', 'Tequila', 'Ex', 'Kiss', 'Tinder', 'Honeymoon', 'Beer goggles', 'Red flag', 'Motel',
+    'Walk of shame', 'Body shot', 'Situationship', 'Flirt', 'Massage', 'Pickup line', 'Bed', 'Condom', 'Handcuffs',
     'Threesome', 'Nudes', 'Orgasm', 'Moan', 'Stripper', 'Lube', 'Hickey', 'Banana', 'Viagra', 'Kink', 'Shower',
     'Underwear', 'Quickie', 'Cheating', 'Porn', 'Back seat', 'Lap dance',
   ],
 }
 
-export const starterPacks: PromptPack[] = [general, pinoy, pop, afterDark]
+export const starterPacks: PromptPack[] = [general, pop, afterDark]

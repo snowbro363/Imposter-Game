@@ -164,9 +164,9 @@ Build and Team can keep each roll or pick one of three, allow 0–2 re-rolls, an
 
 **How the roll works:** the result is drawn from the device's cryptographic random source when you tap Stop, so timing cannot steer it. **Balanced** luck deals every player the same mix of strong and weak characters in a shuffled order. **Random** gives everyone available an equal base chance. Both favor characters you have not seen in recent matches.
 
-**Characters:** [src/content/universes/marvel.ts](src/content/universes/marvel.ts) holds 137 Marvel characters, one per line. The ratings are this game's own opinions. To add another universe, such as an anime, write a file like it and add it to [src/content/universes/index.ts](src/content/universes/index.ts).
+**Characters:** [src/content/universes/marvel.ts](src/content/universes/marvel.ts) holds 137 Marvel characters and [anime.ts](src/content/universes/anime.ts) holds 198 anime characters, one per line. Pick the universe in setup. The ratings are this game's own opinions. To add another universe, write a file like these and add it to [src/content/universes/index.ts](src/content/universes/index.ts).
 
-**Portraits** load from the public [Superhero API data set](https://github.com/akabab/superhero-api) through the jsDelivr CDN and are not stored in this repository. The website saves the ones a device has loaded for offline play, and a drawn card stands in for any that are missing. Marvel characters and artwork belong to Marvel. This is an unofficial fan game.
+**Portraits** load from the public [Superhero API data set](https://github.com/akabab/superhero-api) through the jsDelivr CDN, or from [AniList](https://anilist.co) for anime, and are not stored in this repository. The website saves the ones a device has loaded for offline play, and a drawn card stands in for any that are missing. Marvel characters and artwork belong to Marvel. Anime characters and artwork belong to their creators and publishers. This is an unofficial fan game.
 
 ## Music
 

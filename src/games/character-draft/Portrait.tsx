@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Character, Universe } from '../../content/universes/types'
 
-const initials = (name: string) => name.replace(/^The /, '').split(/[\s-]+/).map(w => w[0]).join('').slice(0, 2).toUpperCase()
+const initials = (name: string) => name.replace(/^The | \(.*\)$/g, '').split(/[\s-]+/).map(w => w[0]).join('').slice(0, 2).toUpperCase()
 const hue = (id: string) => [...id].reduce((sum, ch) => (sum * 31 + ch.charCodeAt(0)) % 360, 7)
 
 function Picture({ src }: { src: string }) {

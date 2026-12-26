@@ -9,37 +9,44 @@ export interface DraftQuestion {
 
 const rated: Record<StatId | 'overall', string[]> = {
   overall: [
-    'Who wins in an all-out fight?', 'Who would you want on your side in a war?', 'Who survives a fight with Thanos longer?',
-    'Who wins if they both get a day to prepare?', 'Who is harder to beat in their own home?', 'Who saves the city first?',
+    'Who wins in a fight to the death?', 'Who wins if they both get a day to prepare?', 'Who do you want beside you when the zombies come?',
+    'Who takes over the Philippines faster?', 'Who wins if they’re both drunk?', 'Who wins if the loser’s whole family gets deleted?',
+    'Who survives longer as the final boss?', 'Who would the UN declare war on first?',
   ],
   strength: [
-    'Who wins at arm wrestling?', 'Who carries more groceries in one trip?', 'Who wins at tug of war?', 'Who moves your fridge alone?',
+    'Who wins at arm wrestling, loser loses the arm?', 'Who throws your ex farther?', 'Who slaps harder?',
+    'Who carries a passed-out friend up five floors?', 'Who rips a jeepney in half first?',
   ],
   speed: [
-    'Who wins a race across the city?', 'Who gets through EDSA traffic first?', 'Who catches the last bus?', 'Who wins at tag?',
+    'Who gets away from the cops?', 'Who beats EDSA traffic on a Friday payday?', 'Who runs away faster when the bill arrives?',
+    'Who gets home before their partner checks the location?', 'Who escapes a horror movie killer?',
   ],
   intellect: [
-    'Who escapes an escape room first?', 'Who wins a quiz night?', 'Who comes up with the better plan?', 'Who would you copy homework from?',
+    'Who gets away with murder?', 'Who runs the better scam?', 'Who wins an argument with your titas?', 'Who plans the better bank robbery?',
+    'Who talks their way out of prison?', 'Who starts the more successful cult?',
   ],
   durability: [
-    'Who lasts longer on a desert island?', 'Who walks away from a car crash?', 'Who eats the spicier noodles without crying?',
-    'Who survives a horror movie?',
+    'Who takes longer to kill?', 'Who survives a night of Red Horse and gin?', 'Who survives a week in a Philippine jail?',
+    'Who can take more slaps before crying?', 'Who eats the street food and lives?', 'Who survives getting hit by a bus?',
   ],
   powers: [
-    'Whose powers would you rather have for a day?', 'Whose powers are cooler?', 'Who does more damage from far away?',
-    'Whose powers are more useful at work?',
+    'Whose powers would you abuse the most?', 'Whose powers are more illegal?', 'Who destroys the city by accident first?',
+    'Whose powers would ruin your love life faster?', 'Whose powers would make you richer by tomorrow?',
   ],
   fighting: [
-    'Who wins a fistfight with no powers?', 'Who wins a boxing match?', 'Who would be the better bodyguard?', 'Who trains you to fight better?',
+    'Who wins a bar fight?', 'Who wins with no powers, only fists?', 'Who beats up more tambays before getting tired?',
+    'Who do you call when your ex shows up with friends?', 'Who wins a slipper fight against an angry Filipino mom?',
   ],
 }
 
 const opinions = [
-  'Who has the better costume?', 'Who is the better leader?', 'Who would be the better roommate?', 'Who gives better advice?',
-  'Who would be more fun at karaoke?', 'Who would you trust with your phone unlocked?', 'Who deserves their own movie more?',
-  'Who is the better best friend?', 'Who would be the worse boss?', 'Who throws the better party?', 'Who has the better backstory?',
-  'Who would your mom like more?', 'Who would go viral first?', 'Who is more overrated?', 'Who would win more votes for mayor?',
-  'Who would be better in a group project?',
+  'Who is worse to have as an ex?', 'Who is more likely to cheat?', 'Who would ghost you after one date?', 'Who has more bodies in the basement?',
+  'Who would sell you out for ₱500?', 'Who borrows money and never pays it back?', 'Who is the bigger red flag?', 'Who cries more when drunk?',
+  'Who would get canceled first?', 'Who needs therapy more?', 'Who starts the fight at the family reunion?', 'Who is secretly the villain?',
+  'Who would you rather be handcuffed to for a week?', 'Whose funeral has the better chismis?', 'Who would survive as your roommate?',
+  'Who would make a worse president?', 'Who is carried by plot armor?', 'Who has the more embarrassing search history?',
+  'Who leaves you on seen the longest?', 'Who would eat you first on a deserted island?', 'Who would your mom like more, and why is she wrong?',
+  'Who is more overrated?', 'Who would ruin a wedding faster?', 'Who would you trust to hide a body?',
 ]
 
 export const draftQuestions: DraftQuestion[] = [

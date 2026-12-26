@@ -5,7 +5,7 @@ import './character-draft.css'
 export const characterDraft: GameDefinition = {
   id: 'character-draft',
   name: 'Character Draft',
-  tagline: 'Stop the roll, draft Marvel characters and find out whose lineup is best.',
+  tagline: 'Stop the roll, draft Marvel or anime characters, then fight over whose lineup is best.',
   players: [1, 8],
   theme: 'character-draft',
   card: 'draft',

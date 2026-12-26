@@ -450,5 +450,5 @@ export function winners(match: Match, table = standings(match)): number[] {
   return top > 0 ? table.filter(r => r.score === top).map(r => r.player) : []
 }
 
-const ranks: [min: number, name: string][] = [[88, 'Cosmic'], [80, 'Legendary'], [70, 'Heroic'], [58, 'Solid'], [0, 'Needs training']]
-export const rankName = (score: number, max: number) => ranks.find(([min]) => score / max * 100 >= min)?.[1] ?? 'Needs training'
+const ranks: [min: number, name: string][] = [[88, 'Cosmic'], [80, 'Legendary'], [70, 'Heroic'], [58, 'Solid'], [0, 'Rookie']]
+export const rankName = (score: number, max: number) => ranks.find(([min]) => score / max * 100 >= min)?.[1] ?? 'Rookie'

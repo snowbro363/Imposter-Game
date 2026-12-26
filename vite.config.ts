@@ -38,11 +38,11 @@ export default defineConfig(({ mode }) => ({
         clientsClaim: true,
         // Character Draft portraits are fetched, not bundled. Keep the ones this device has seen.
         runtimeCaching: [{
-          urlPattern: /^https:\/\/cdn\.jsdelivr\.net\/gh\/akabab\/superhero-api@/,
+          urlPattern: /^https:\/\/(cdn\.jsdelivr\.net\/gh\/akabab\/superhero-api@|s4\.anilist\.co\/file\/anilistcdn\/character\/)/,
           handler: 'CacheFirst',
           options: {
             cacheName: 'character-portraits',
-            expiration: { maxEntries: 400, purgeOnQuotaError: true },
+            expiration: { maxEntries: 800, purgeOnQuotaError: true },
             cacheableResponse: { statuses: [200] },
           },
         }],

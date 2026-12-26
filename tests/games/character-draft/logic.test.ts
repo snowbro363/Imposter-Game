@@ -189,6 +189,14 @@ describe('scoring', () => {
 })
 
 describe('whole matches', () => {
+  test.each(universes)('a full table can play every mode with $name', universe => {
+    for (const mode of ['build', 'team', 'versus', 'ranking'] as const) {
+      const match = playOut(setup({ mode, universe: universe.id, players: names(8), pick: 'three', rankings: 3 }), seeded(6))
+      expect(match.phase).toBe('results')
+      for (const id of match.boards.flat()) expect(universe.characters.some(c => c.id === id)).toBe(true)
+    }
+  })
+
   test.each(['build', 'team', 'versus', 'ranking'] as const)('%s reaches results with a winner', mode => {
     const match = playOut(setup({ mode, rankings: 2 }), seeded(4))
     expect(match.phase).toBe('results')

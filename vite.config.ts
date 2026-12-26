@@ -32,6 +32,10 @@ export default defineConfig(({ mode }) => ({
         // Precache the whole app (fonts included) so it plays offline. YouTube music stays online-only.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         navigateFallback: 'index.html',
+        // Let a new release replace the saved copy at once. The plugin only sets these itself when it
+        // injects the registration script; without them a returning visitor stays on the old version.
+        skipWaiting: true,
+        clientsClaim: true,
         // Character Draft portraits are fetched, not bundled. Keep the ones this device has seen.
         runtimeCaching: [{
           urlPattern: /^https:\/\/cdn\.jsdelivr\.net\/gh\/akabab\/superhero-api@/,

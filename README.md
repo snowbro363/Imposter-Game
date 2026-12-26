@@ -28,7 +28,7 @@ npm test
 npm run build
 ```
 
-Tests run in Vitest with jsdom and Testing Library (`npm run test:watch` while developing). The production command writes a complete static site to `dist/`, including the web app manifest and a service worker that precaches every asset. `npm run preview` serves that build locally. Vite uses relative URLs (`base: './'`), so a project subdirectory works without rewrite rules. The Nunito variable font is bundled from Fontsource, so nothing loads from Google.
+Tests run in Vitest with jsdom and Testing Library (`npm run test:watch` while developing). The production command writes a complete static site to `dist/`, including the web app manifest and a service worker that precaches every asset. Returning visitors open their saved copy first, and the page reloads once when a newer release has downloaded. `npm run preview` serves that build locally. Vite uses relative URLs (`base: './'`), so a project subdirectory works without rewrite rules. The Nunito variable font is bundled from Fontsource, so nothing loads from Google.
 
 Commit `package-lock.json`. To regenerate the PNG app icons after changing `public/ghost.svg`, run `npx pwa-assets-generator`.
 

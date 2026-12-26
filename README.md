@@ -1,12 +1,12 @@
 # Party Games
 
-Choose **Imposter** (3–12 people), **Charades** (4–12 people), **Reverse Charades** (6–12 people), **Werewolf** (6–17 people), **Forehead Guess**, **Word Bomb**, **Beat Say**, **Mind Meld**, **On the Scale** or **Most Likely To** on the opening screen. All ten work on one shared phone. Use **Games** to switch and **How to play** for game-specific instructions. Each game has its own address (for example `#/imposter`), so refreshing keeps you in the same game. The site uses React 19, strict TypeScript, Vite, Motion and plain CSS. All game logic runs in the browser, and the site installs as an app and works offline.
+Choose **Imposter** (3–12 people), **Charades** (4–12 people), **Reverse Charades** (6–12 people), **Werewolf** (6–17 people), **Forehead Guess**, **Word Bomb**, **Beat Say**, **Mind Meld**, **On the Scale**, **Most Likely To** or **Character Draft** on the opening screen. All eleven work on one shared phone. Use **Games** to switch and **How to play** for game-specific instructions. Each game has its own address (for example `#/imposter`), so refreshing keeps you in the same game. The site uses React 19, strict TypeScript, Vite, Motion and plain CSS. All game logic runs in the browser, and the site installs as an app and works offline.
 
 ## Install on Android
 
 [Download Party-Games.apk](https://snowbro363.github.io/Imposter-Game/Party-Games.apk) on an Android 8.0 or newer phone with an up-to-date Android System WebView. If you download the repository ZIP, extract it and open `Party-Games.apk` at the top of the folder. Tap **Install**. If Android asks, allow your browser or file manager to install this APK only if you trust the source. You can revoke that permission afterward.
 
-Open **Party Games** from your launcher. All ten games and their prompts are included. The optional YouTube music player needs internet access. The Android app has its own settings, separate from the browser. Install newer signed APKs over the existing app to keep those settings.
+Open **Party Games** from your launcher. The games and their prompts are included. The optional YouTube music player and Character Draft portraits need internet access. The Android app has its own settings, separate from the browser. Install newer signed APKs over the existing app to keep those settings.
 
 ## Run locally
 
@@ -151,11 +151,28 @@ Each card is a scale with two ends, like Cold ↔ Hot. The clue-giver privately 
 
 A card reads "Who's most likely to… cry at a teleserye finale?". In **Point** mode everyone points at once after a countdown and you tap who got the most fingers. In **Phone vote** mode everyone votes in private and the results appear as a bar chart. After 10, 15 or 20 prompts (or whenever an endless game ends), each player gets a title from the prompt they won most. Play with 3–12 people.
 
+## Character Draft
+
+Characters roll past until you tap **Stop**. Play with 1–8 people in one of four modes:
+
+- **Build a Hero:** lock each character into Strength, Speed, Intellect, Durability, Powers or Fighting. You only get their rating for that slot, and the best total wins.
+- **Team Draft** (2+): fill Captain, Tank, Powerhouse, Speedster and Fighter in snake order. Nobody can draft a character twice. Each extra member of a lineup's most common team adds 5 points.
+- **Who's Better** (3+): two players get characters of similar power and a question to argue over. The group votes.
+- **Blind Ranking:** rank five characters one at a time without seeing who is next. Each pair in the right order is worth 10 points.
+
+Build and Team can keep each roll or pick one of three, allow 0–2 re-rolls, and let the ratings or your friends decide the winner. Results also show the best score the same characters could have made.
+
+**How the roll works:** the result is drawn from the device's cryptographic random source when you tap Stop, so timing cannot steer it. **Balanced** luck deals every player the same mix of strong and weak characters in a shuffled order. **Random** gives everyone available an equal base chance. Both favor characters you have not seen in recent matches.
+
+**Characters:** [src/content/universes/marvel.ts](src/content/universes/marvel.ts) holds 137 Marvel characters, one per line. The ratings are this game's own opinions. To add another universe, such as an anime, write a file like it and add it to [src/content/universes/index.ts](src/content/universes/index.ts).
+
+**Portraits** load from the public [Superhero API data set](https://github.com/akabab/superhero-api) through the jsDelivr CDN and are not stored in this repository. The website saves the ones a device has loaded for offline play, and a drawn card stands in for any that are missing. Marvel characters and artwork belong to Marvel. This is an unofficial fan game.
+
 ## Music
 
 Tap the music note to open the [Littleroot Town video](https://www.youtube.com/watch?v=im6tbN9SZXs) in YouTube’s embedded player. It stays open across turns and rounds and is set to loop. If playback does not start, tap Play in the player. Use its controls to pause, or tap the note again to stop and close it. The speaker controls game effects separately.
 
-Music is opt-in each time the page loads. It requires internet access and YouTube playback availability. The game only connects to YouTube when you open the player or follow the link. No music file is bundled.
+Music is opt-in each time the page loads. It requires internet access and YouTube playback availability. The site only connects to YouTube when you open the player or follow the link. No music file is bundled.
 
 ## Project structure
 
@@ -172,7 +189,7 @@ src/
     engines/          two-team timed-turn reducer
     prefs.tsx         shared sound and 18+ preferences
   games/<id>/         one folder per game: index (GameDefinition), logic, components, rules, CSS
-  content/            word banks and prompt decks, typed by content/schema.ts
+  content/            word banks and prompt decks, typed by content/schema.ts, and draft rosters in universes/
 tests/                mirrors src/
 ```
 

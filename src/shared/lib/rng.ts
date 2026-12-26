@@ -49,3 +49,9 @@ export function weightedSample<T>(values: readonly T[], count: number, weight: (
   }
   return chosen
 }
+
+/** Random numbers from the device's cryptographic source, falling back to Math.random. */
+export const secureRandom: Random = () => {
+  if (typeof crypto === 'undefined' || !crypto.getRandomValues) return Math.random()
+  return crypto.getRandomValues(new Uint32Array(1))[0]! / 4294967296
+}

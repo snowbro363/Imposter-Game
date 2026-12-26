@@ -1,4 +1,5 @@
 import { beatSay } from '../games/beat-say'
+import { characterDraft } from '../games/character-draft'
 import { charades, reverseCharades } from '../games/charades'
 import { foreheadGuess } from '../games/forehead'
 import { imposter } from '../games/imposter'
@@ -24,6 +25,7 @@ export const games: GameDefinition[] = [
   mindMeld,
   onTheScale,
   mostLikely,
+  characterDraft,
 ]
 
 export const gameIds = games.map(game => game.id)

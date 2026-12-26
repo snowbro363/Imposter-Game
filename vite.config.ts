@@ -32,6 +32,16 @@ export default defineConfig(({ mode }) => ({
         // Precache the whole app (fonts included) so it plays offline. YouTube music stays online-only.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         navigateFallback: 'index.html',
+        // Character Draft portraits are fetched, not bundled. Keep the ones this device has seen.
+        runtimeCaching: [{
+          urlPattern: /^https:\/\/cdn\.jsdelivr\.net\/gh\/akabab\/superhero-api@/,
+          handler: 'CacheFirst',
+          options: {
+            cacheName: 'character-portraits',
+            expiration: { maxEntries: 400, purgeOnQuotaError: true },
+            cacheableResponse: { statuses: [200] },
+          },
+        }],
       },
     }),
   ],

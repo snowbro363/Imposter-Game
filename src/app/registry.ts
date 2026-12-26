@@ -2,10 +2,12 @@ import { beatSay } from '../games/beat-say'
 import { characterDraft } from '../games/character-draft'
 import { charades, reverseCharades } from '../games/charades'
 import { foreheadGuess } from '../games/forehead'
+import { higherLower } from '../games/higher-lower'
 import { imposter } from '../games/imposter'
 import { mindMeld } from '../games/mind-meld'
 import { onTheScale } from '../games/on-the-scale'
 import { mostLikely } from '../games/most-likely'
+import { rareAnswer } from '../games/rare-answer'
 import { werewolf } from '../games/werewolf'
 import { wordBomb } from '../games/word-bomb'
 import type { GameDefinition } from './types'
@@ -26,6 +28,8 @@ export const games: GameDefinition[] = [
   onTheScale,
   mostLikely,
   characterDraft,
+  higherLower,
+  rareAnswer,
 ]
 
 export const gameIds = games.map(game => game.id)

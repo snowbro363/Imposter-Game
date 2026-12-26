@@ -1,6 +1,6 @@
 # Party Games
 
-Choose **Imposter** (3–12 people), **Charades** (4–12 people), **Reverse Charades** (6–12 people), **Werewolf** (6–17 people), **Forehead Guess**, **Word Bomb**, **Beat Say**, **Mind Meld**, **On the Scale**, **Most Likely To** or **Character Draft** on the opening screen. All eleven work on one shared phone. Use **Games** to switch and **How to play** for game-specific instructions. Each game has its own address (for example `#/imposter`), so refreshing keeps you in the same game. The site uses React 19, strict TypeScript, Vite, Motion and plain CSS. All game logic runs in the browser, and the site installs as an app and works offline.
+Choose **Imposter** (3–12 people), **Charades** (4–12 people), **Reverse Charades** (6–12 people), **Werewolf** (6–17 people), **Forehead Guess**, **Word Bomb**, **Beat Say**, **Mind Meld**, **On the Scale**, **Most Likely To**, **Character Draft**, **Higher or Lower** or **Rare Answer** on the opening screen. All thirteen work on one shared phone. Use **Games** to switch and **How to play** for game-specific instructions. Each game has its own address (for example `#/imposter`), so refreshing keeps you in the same game. The site uses React 19, strict TypeScript, Vite, Motion and plain CSS. All game logic runs in the browser, and the site installs as an app and works offline.
 
 ## Install on Android
 
@@ -172,6 +172,25 @@ Build and Team can keep each roll or pick one of three, allow 0–2 re-rolls, an
 
 **Portraits** load from the public [Superhero API data set](https://github.com/akabab/superhero-api) through the jsDelivr CDN, or from [AniList](https://anilist.co) for anime, and are not stored in this repository. The website saves the ones a device has loaded for offline play, and a drawn card stands in for any that are missing. Marvel characters and artwork belong to Marvel. Anime characters and artwork belong to their creators and publishers. This is an unofficial fan game.
 
+## Higher or Lower
+
+Two things, one number showing. Guess if the hidden one is higher or lower. Play with 1–12 people:
+
+- **Hot Streak:** keep going until you miss (up to 20). The longest streak wins.
+- **Last One Standing** (2+): one guess each, and a miss costs a life.
+- **Betting:** start with 100 points and stake 10, 25, 50 or everything on each guess.
+
+There are ten decks, plus an 18+ one. Two use the Marvel and anime ratings from Character Draft. The rest hold rounded real figures in [src/content/prompts/higher-lower.ts](src/content/prompts/higher-lower.ts), checked in December 2026 against the source named on each deck (WHO, World Bank, Wikidata, Wikipedia, USDA). Update them there when they change. A coin flip decides whether each answer is higher or lower, numbers get closer as the game goes on, and values too close to call are never paired.
+
+## Rare Answer
+
+Everyone answers the same question, like "A fruit" or "A famous killer". Play with 2–10 people.
+
+- **Secret:** pass the phone and type in private. A rare answer scores 3, an obvious one 1, and matching someone else scores nothing.
+- **Out Loud** (3+): everyone shouts at once, then tap whoever was unique for a point.
+
+The last round counts double. The phone matches answers across plurals, spacing and small typos, and the group can overrule it: tap an answer to rule it out, merge or split it. The questions and their obvious answers are in [src/content/prompts/rare-answer.ts](src/content/prompts/rare-answer.ts).
+
 ## Music
 
 Tap the music note to open the [Littleroot Town video](https://www.youtube.com/watch?v=im6tbN9SZXs) in YouTube’s embedded player. It stays open across turns and rounds and is set to loop. If playback does not start, tap Play in the player. Use its controls to pause, or tap the note again to stop and close it. The speaker controls game effects separately.
@@ -186,7 +205,7 @@ src/
   app/                shell: header, dialogs, music, hash routing, game chooser
     registry.ts       the one list of games shown on the chooser
   shared/             code any game can use
-    ui/               Button, Icon, Modal, Timer, Ghost art, PassScreen (tap-to-reveal card)
+    ui/               Button, Icon, Modal, Timer, Ghost art, PassScreen (tap-to-reveal card), setup-screen parts
     hooks/            useTimer, useWakeLock, usePersisted
     audio/            sound cues and a look-ahead beat scheduler with synth drums
     lib/              seeded RNG, shuffle, no-repeat "bag" draws with saved history, text matching

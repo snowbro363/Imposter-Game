@@ -1,0 +1,57 @@
+/* Rare Answer */
+.game-card.deep { --tint:#8fd8ff; border-color:#5fb8ff5c; background:linear-gradient(145deg,#123a63,#171c40 90%) }
+.deep .game-art { background:linear-gradient(#7fd6ff,#1c7fc4 38%,#0a2a5c) }
+.deep .game-copy p { color:#cfe2f3 }
+.deep .primary, .rare-answer .primary {
+  color:#06263f; text-shadow:none; background:linear-gradient(110deg,#9be7ff,#5db8ff);
+  box-shadow:0 7px 25px #5db8ff1f,inset 0 -3px 0 #1a5f9c55; border-color:#cff2ff99;
+}
+.ra-art { position:relative; height:100%; overflow:hidden }
+.game-art .ra-art { position:absolute; inset:0 }
+.ra-water { position:absolute; inset:26% 0 0; background:linear-gradient(#ffffff40,transparent 8%) ; border-top:3px solid #ffffff80 }
+.ra-float { position:absolute; width:12%; top:9%; animation:bob 2.6s ease-in-out infinite alternate; opacity:.95 }
+.ra-float.f0 { left:8% } .ra-float.f1 { left:24%; animation-delay:-1s } .ra-float.f2 { left:63%; animation-delay:-1.7s } .ra-float.f3 { left:80%; animation-delay:-.5s }
+.ra-diver { position:absolute; width:17%; left:41%; top:43%; rotate:155deg; animation:ra-dive 2.8s ease-in-out infinite alternate }
+.ra-gem { position:absolute; width:11%; left:44.5%; bottom:4%; filter:drop-shadow(0 0 12px #ffe08a) }
+@keyframes ra-dive { from { translate:0 -14% } to { translate:0 12% } }
+
+.rare-answer { --accent:#8fd8ff }
+.rare-answer .eyebrow, .rare-answer .stage h1 strong { color:#a5e1ff }
+.rare-answer .segments button[aria-pressed=true] { background:linear-gradient(#9be7ff,#4fa9f2); color:#06263f; box-shadow:inset 0 1px 2px #ffffff50,0 2px 9px #1a5f9c55 }
+.rare-answer .label > svg, .rare-answer h2 svg { color:#8fd8ff }
+.rare-answer .add { border-color:#8fd8ff80; color:#cbeeff; background:#5db8ff09 }
+.rare-answer .counter { color:#cbeeff; background:#5db8ff21; border-color:#8fd8ff2b }
+.rare-answer .text { color:#a5e1ff }
+.rare-answer .choices [aria-pressed=true] { background:#1c6fb0; box-shadow:inset 0 0 0 2px #a5e1ff }
+.ra-hero { justify-content:space-between }
+.ra-hero .ra-art { width:clamp(150px,30vw,270px); flex:none; border-radius:20px; background:linear-gradient(#4fb3ea,#145a99 40%,#0a2a5c); height:86% }
+
+.ra-question { display:grid; place-items:center; min-height:clamp(150px,26vh,230px); margin-top:14px; padding:20px 16px; border-radius:22px; background:radial-gradient(ellipse at 50% 0,#2a6fb0,#152a5a); border:1px solid #8fd8ff80 }
+.stage .ra-question h1 { margin:0; font-size:clamp(27px,7vw,42px); text-wrap:balance }
+.ra-question + p { margin-top:14px }
+.ra-question.small { min-height:0; padding:14px } .stage .ra-question.small h1 { font-size:clamp(20px,5.4vw,26px) }
+.rare-answer form input { font-size:22px; font-weight:900; text-align:center; user-select:text }
+.rare-answer form input:focus { outline:0; border-color:#8fd8ff; box-shadow:0 0 0 3px #5db8ff33 }
+.ra-clock { display:flex; align-items:center; gap:12px; margin-top:14px; font-weight:900; color:#a5e1ff }
+.ra-clock .track { flex:1; height:11px; border-radius:8px; background:var(--inset); overflow:hidden } .ra-clock .fill { display:block; height:100%; background:linear-gradient(90deg,#5db8ff,#9be7ff) }
+.ra-clock .text { width:auto; min-height:34px } .ra-clock.danger { color:#ff93a6 } .ra-clock.danger .fill { background:#ff748c }
+.ra-count { font-size:clamp(96px,30vw,150px); font-weight:1000; line-height:1.1; color:#a5e1ff }
+.ra-now { font-size:clamp(50px,15vw,76px); font-weight:1000; line-height:1.1; margin-top:14px; color:#ffe08a }
+.stage h2.ra-ask { justify-content:center; font-size:19px; margin-top:8px }
+
+.ra-answers { list-style:none; margin:16px 0 8px; padding:0; display:grid; gap:9px }
+.ra-answers button { width:100%; justify-content:space-between; gap:12px; padding:11px 15px; border-radius:16px; text-align:left; background:var(--inset); border:2px solid #ffffff1a }
+.ra-answers .rare { border-color:#ffe08a; background:#ffd34d24; box-shadow:0 0 20px #ffd34d2e } .ra-answers .obvious { border-color:#8fd8ff66 }
+.ra-answers .same, .ra-answers .none { color:#b9b4cf } .ra-answers .none .ra-said b { text-decoration:line-through }
+.ra-answers [aria-pressed=true] { outline:3px solid #fff; outline-offset:2px }
+.ra-said { display:grid; min-width:0 } .ra-said b { font-size:20px; line-height:1.15; overflow-wrap:anywhere } .ra-answers small { color:#c9c4de; font-weight:700; font-size:13px }
+.ra-worth { flex:none; display:grid; justify-items:end } .ra-worth b { font-size:23px; line-height:1.1 } .ra-answers .rare .ra-worth b { color:#ffe08a }
+.ra-tools { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; min-height:52px; align-items:center }
+.ra-tools .secondary { width:auto; min-height:42px; height:42px; font-size:14px } .ra-tools .note { width:100% }
+.ra-table { list-style:none; margin:16px 0 0; padding:0; display:grid; gap:8px }
+.ra-table li { display:flex; align-items:center; gap:10px; text-align:left; padding:8px 14px; border-radius:15px; background:var(--inset); border:1px solid #ffffff14 }
+.ra-table .ghost { width:30px } .ra-table b { flex:1; min-width:0; font-size:17px; overflow-wrap:anywhere } .ra-table em { font-style:normal; font-weight:900; color:#ffe08a }
+.ra-table small { color:var(--muted); font-weight:700 } .stage .ra-table strong { min-width:32px; text-align:right; font-size:22px; color:#fff }
+.ra-table .won { border-color:#ffe08a; background:#ffd34d1f }
+@media (max-width:560px) { .rare-answer .stage { margin-top:14px; padding:16px } .ra-hero p { max-width:none } .ra-hero .ra-art { width:38% } }
+@media (prefers-reduced-motion:reduce) { .ra-diver, .ra-float { animation:none } }

@@ -3,9 +3,11 @@ import * as beatSay from '../../src/content/prompts/beat-say'
 import * as charades from '../../src/content/prompts/charades'
 import * as draft from '../../src/content/prompts/draft-questions'
 import * as forehead from '../../src/content/prompts/forehead'
+import * as higherLower from '../../src/content/prompts/higher-lower'
 import * as mindMeld from '../../src/content/prompts/mind-meld'
 import * as mostLikely from '../../src/content/prompts/most-likely'
 import * as scale from '../../src/content/prompts/on-the-scale'
+import * as rareAnswer from '../../src/content/prompts/rare-answer'
 import * as wordBomb from '../../src/content/prompts/word-bomb'
 import { universes } from '../../src/content/universes'
 import { categories } from '../../src/content/words'
@@ -32,7 +34,7 @@ function strings(value: unknown): string[] {
   return Object.entries(value).flatMap(([key, v]) => key === 'id' || key === 'aliases' ? [] : strings(v))
 }
 
-test.each(Object.entries({ beatSay, charades, draft, forehead, mindMeld, mostLikely, scale, wordBomb, universes, categories }))(
+test.each(Object.entries({ beatSay, charades, draft, forehead, higherLower, mindMeld, mostLikely, rareAnswer, scale, wordBomb, universes, categories }))(
   '%s has no Tagalog', (_, content) => {
     const all = strings({ ...content })
     expect(all.length).toBeGreaterThan(20)

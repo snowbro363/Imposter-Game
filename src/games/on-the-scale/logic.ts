@@ -1,4 +1,5 @@
 import { spectrumPacks, type Spectrum, type SpectrumPack } from '../../content/prompts/on-the-scale'
+import { defaultPacks } from '../../content/schema'
 import type { Team } from '../../shared/engines/teamTurns'
 import { randomInt, type Random } from '../../shared/lib/rng'
 
@@ -146,7 +147,7 @@ export const initialSettings: Settings = {
   goal: 'points',
   target: 10,
   bonus: true,
-  packs: spectrumPacks.filter(p => p.audience !== 'adult').map(p => p.id),
+  packs: defaultPacks(spectrumPacks),
 }
 
 const validName = (name: unknown) => typeof name === 'string' && name.trim() !== '' && name.length <= 24

@@ -1,5 +1,5 @@
 import { starterPacks } from '../../content/prompts/mind-meld'
-import type { PromptPack } from '../../content/schema'
+import { defaultPacks, type PromptPack } from '../../content/schema'
 import { shuffle } from '../../shared/lib/shuffle'
 import type { Random } from '../../shared/lib/rng'
 
@@ -79,7 +79,7 @@ export const initialSettings: Settings = {
   pairing: 'everyone',
   rounds: 2,
   starter: true,
-  packs: starterPacks.filter(p => p.audience !== 'adult').map(p => p.id),
+  packs: defaultPacks(starterPacks),
 }
 
 /** Points for a pair that matched on try number `attempts`. A miss scores 0. */

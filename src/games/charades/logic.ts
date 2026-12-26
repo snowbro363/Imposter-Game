@@ -1,4 +1,5 @@
 import { promptPacks, type CharadesVariant } from '../../content/prompts/charades'
+import { defaultPacks, type PromptPack } from '../../content/schema'
 import { createTurnEngine, type Mark, type Team, type TurnAction, type TurnMatch, type TurnSettings } from '../../shared/engines/teamTurns'
 import type { Random } from '../../shared/lib/rng'
 import { shuffle } from '../../shared/lib/shuffle'
@@ -21,7 +22,7 @@ export const initialSettings: CharadesSettings = {
   ],
   rounds: 3,
   seconds: 60,
-  packs: promptPacks.reverse.map(pack => pack.id),
+  packs: defaultPacks(promptPacks.reverse),
 }
 export const classicSettings: CharadesSettings = {
   ...initialSettings,
@@ -31,7 +32,7 @@ export const classicSettings: CharadesSettings = {
     { name: 'Team Berry', players: ['Player 3', 'Player 4'] },
   ],
   rounds: 2,
-  packs: promptPacks.classic.map(pack => pack.id),
+  packs: defaultPacks(promptPacks.classic),
 }
 
 const validName = (name: string) => typeof name === 'string' && name.trim() && name.length <= 24
@@ -56,9 +57,18 @@ export function settingsError(settings: CharadesSettings) {
   return ''
 }
 
-export function makeDeck(settings: CharadesSettings, random: Random = Math.random) {
-  const packs = promptPacks[settings.variant]
-  return shuffle(packs.filter(p => settings.packs.includes(p.id)).flatMap(p => p.prompts), random)
+/** Packs a player can pick, with 18+ packs only when the gate is on. */
+export function visiblePacks(variant: CharadesVariant, adult: boolean): PromptPack[] {
+  return promptPacks[variant].filter(p => adult || p.audience !== 'adult')
+}
+
+/** The selected packs that can actually be played right now. */
+export function activePacks(settings: CharadesSettings, adult: boolean): PromptPack[] {
+  return visiblePacks(settings.variant, adult).filter(p => settings.packs.includes(p.id))
+}
+
+export function makeDeck(settings: CharadesSettings, adult: boolean, random: Random = Math.random) {
+  return shuffle(activePacks(settings, adult).flatMap(p => p.prompts), random)
 }
 
 const engine = createTurnEngine<CharadesSettings>({ validate: settingsError, passLimit: () => 1 })

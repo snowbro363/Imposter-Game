@@ -10,7 +10,7 @@ import {
 
 export const defaults: Settings = {
   names: Array.from({ length: 5 }, (_, i) => 'Player ' + (i + 1)),
-  categories: ['animals', 'food', 'movies'],
+  categories: ['barkada', 'crime', 'food', 'movies'],
   minutes: '3', loops: 1, imposters: null, inPerson: false,
   difficulty: 'mixed', hints: 'vague', taglish: false, tieRule: 'revote',
 }

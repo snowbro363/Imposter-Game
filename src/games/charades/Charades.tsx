@@ -1,11 +1,13 @@
 import { useEffect, useRef, type Dispatch } from 'react'
 import { motion } from 'motion/react'
-import { promptPacks, type CharadesVariant } from '../../content/prompts/charades'
+import type { CharadesVariant } from '../../content/prompts/charades'
 import { useTimer } from '../../shared/hooks/useTimer'
 import { useWakeLock } from '../../shared/hooks/useWakeLock'
-import { durations, makeDeck, minPlayers, roundOptions, settingsError, turnInfo,
+import { activePacks, durations, makeDeck, minPlayers, roundOptions, settingsError, turnInfo, visiblePacks,
   type CharadesSettings, type Mark, type Match, type MatchAction, type Team } from './logic'
 import { playSound } from '../../shared/audio/sounds'
+import { usePrefs } from '../../shared/prefs'
+import { AdultToggle } from '../../shared/ui/AdultToggle'
 import { Ghost, Spark } from '../../shared/ui/Background'
 import { Button, Icon } from '../../shared/ui/UI'
 
@@ -49,9 +51,10 @@ function TeamEditor({ index, team, minimum, nextName, change }: {
 function CharadesSetup({ settings, update, start }: {
   settings: CharadesSettings; update: (s: CharadesSettings) => void; start: () => void
 }) {
-  const error = settingsError(settings)
+  const { adultContent } = usePrefs()
+  const error = settingsError(settings) || (activePacks(settings, adultContent).length ? '' : 'Choose at least one prompt pack.')
   const classic = settings.variant === 'classic'
-  const packs = promptPacks[settings.variant]
+  const packs = visiblePacks(settings.variant, adultContent)
   const names = settings.teams.flatMap(t => t.players.map(p => p.trim().toLowerCase()))
   let nextNumber = 1
   while (names.includes('player ' + nextNumber)) nextNumber++
@@ -85,6 +88,7 @@ function CharadesSetup({ settings, update, start }: {
               onClick={() => update({ ...settings, rounds })}>{rounds}</Button>)}
           </div>
         </div>
+        <AdultToggle label="18+ pack"/>
       </div>
       <p className="note">Both teams play once per round. {classic ? 'Actors' : 'Guessers'} rotate in the order above.</p>
       <div className="row"><h2><Icon name="grids"/>Prompt packs</h2><p className="note">{count} prompts</p></div>
@@ -166,9 +170,10 @@ function Scores({ game }: { game: Match }) {
 export function Charades(props: Props) {
   const { game, send, muted, home } = props
   const { phase, settings, scores } = game
+  const { adultContent } = usePrefs()
   function start() {
     playSound('start', muted)
-    send({ type: 'start', deck: makeDeck(settings) })
+    send({ type: 'start', deck: makeDeck(settings, adultContent) })
   }
   if (phase === 'setup') return <CharadesSetup settings={settings} update={settings => send({ type: 'configure', settings })} start={start}/>
   const { teamIndex, team, player, round, correct, fouls, points, last } = turnInfo(game)

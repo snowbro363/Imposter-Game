@@ -106,10 +106,10 @@ test('the 18+ pack shows only when the 18+ setting is on', async () => {
   expect(screen.getByRole('button', { name: /Pinoy/ })).toBeTruthy()
 })
 
-test('the 18+ pack can be picked once the 18+ setting is on', async () => {
+test('the 18+ pack is on and can be switched off once the 18+ setting is on', async () => {
   await open(true)
   const chip = screen.getByRole('button', { name: /After Dark/ })
-  expect(chip.getAttribute('aria-pressed')).toBe('false')
-  fireEvent.click(chip)
   expect(chip.getAttribute('aria-pressed')).toBe('true')
+  fireEvent.click(chip)
+  expect(chip.getAttribute('aria-pressed')).toBe('false')
 })

@@ -40,5 +40,15 @@ export interface PromptPack {
   name: string
   emoji: string
   audience?: Audience
+  /** Left out of a new setup until someone picks it: the family-safe decks and plain word lists. */
+  offByDefault?: boolean
   prompts: string[]
+}
+
+/**
+ * The packs a new setup starts with. 18+ packs are included: they stay hidden and unplayed until the
+ * 18+ switch is on, and then join in without another tap.
+ */
+export function defaultPacks(packs: readonly { id: string; offByDefault?: boolean }[]): string[] {
+  return packs.filter(p => !p.offByDefault).map(p => p.id)
 }

@@ -2,15 +2,16 @@ import type { PromptPack } from '../schema'
 
 // Mind Meld starter words. On a pair's first try the phone can show one of these, and both players
 // say the first word it brings to mind. Keep them short, concrete and rich in associations, so
-// two people have a fair chance of landing on the same word.
+// two people have a fair chance of landing on the same word. Loaded words (Funeral, Utang) start better chains
+// than neutral ones (Library). Sexual words belong in After Dark.
 
 const general: PromptPack = {
   id: 'general', name: 'General', emoji: '🌎', prompts: [
-    'Beach', 'Rain', 'Birthday', 'Coffee', 'School', 'Pizza', 'Moon', 'Dog', 'Cat', 'Ocean',
-    'Hospital', 'Winter', 'Airport', 'Wedding', 'Money', 'Music', 'Fire', 'Garden', 'Library', 'Kitchen',
-    'Chocolate', 'Monday', 'Sunrise', 'Camera', 'Doctor', 'Phone', 'Bicycle', 'Rainbow', 'Pillow', 'Snake',
-    'Treasure', 'Castle', 'Robot', 'Volcano', 'Circus', 'Picnic', 'Ghost', 'Honey', 'Mirror', 'Party',
-    'Breakfast', 'Gym', 'Clock', 'Island', 'Superhero',
+    'Funeral', 'Beach', 'Jail', 'Wedding', 'Divorce', 'Murder', 'Coffee', 'Money', 'Toilet', 'Hospital', 'Monday',
+    'Vomit', 'Snake', 'Cockroach', 'Coffin', 'Cult', 'Ghost', 'Revenge', 'Scam', 'Birthday', 'Airport', 'Fire',
+    'Knife', 'Mafia', 'Heartbreak', 'Gym', 'Therapy', 'Payday', 'Lawyer', 'Devil', 'Fart', 'Secret', 'Volcano',
+    'Alibi', 'Robbery', 'Poison', 'Vampire', 'Boss', 'Traffic', 'Diarrhea', 'Karma', 'Tattoo', 'Casino', 'Clown',
+    'Mother-in-law', 'Kidney', 'Witness', 'Chocolate', 'Dog', 'Moon',
   ],
 }
 
@@ -24,6 +25,8 @@ const pinoy: PromptPack = {
     'Jeepney', 'Videoke', 'Fiesta', 'Simbang Gabi', 'Barangay', 'Tricycle',
     // Teleserye vibes
     'Sampalan', 'Kontrabida', 'Amnesia', 'Long-lost twin', 'Mana', 'Kabit', 'Hacienda', 'Love team',
+    // Kanto
+    'Utang', 'Chismis', 'Lamay', 'Holdap', 'Aswang', 'Tsinelas', 'Tanod', 'Budots', 'Sabong', 'Red Horse', 'Kulam', 'Politiko',
     'Tita', 'Lola', 'Balikbayan box', 'Pasalubong',
   ],
 }
@@ -39,9 +42,10 @@ const pop: PromptPack = {
 
 const afterDark: PromptPack = {
   id: 'after-dark', name: 'After Dark', emoji: '🍹', audience: 'adult', prompts: [
-    'First date', 'Hangover', 'Tequila', 'Crush', 'Ex', 'Kiss', 'Tinder', 'Honeymoon', 'Bachelorette', 'Inuman',
-    'Pulutan', 'Red flag', 'Jowa', 'Lipstick', 'Motel', 'Walk of shame', 'Slow dance', 'Body shot', 'Situationship', 'Landi',
-    'Massage', 'Bubble bath', 'Pickup line', 'Bed', 'Valentine’s',
+    'First date', 'Hangover', 'Tequila', 'Ex', 'Kiss', 'Tinder', 'Honeymoon', 'Inuman', 'Red flag', 'Motel',
+    'Walk of shame', 'Body shot', 'Situationship', 'Landi', 'Massage', 'Pickup line', 'Bed', 'Condom', 'Handcuffs',
+    'Threesome', 'Nudes', 'Orgasm', 'Moan', 'Stripper', 'Lube', 'Hickey', 'Banana', 'Viagra', 'Kink', 'Shower',
+    'Underwear', 'Quickie', 'Cheating', 'Porn', 'Back seat', 'Lap dance',
   ],
 }
 

@@ -6,7 +6,7 @@ import { randomInt } from '../../../shared/lib/rng'
 import type { Category } from '../logic/types'
 import { Button, Icon, Modal } from '../../../shared/ui/UI'
 
-const featured = ['animals', 'food', 'movies', 'games', 'music']
+const featured = ['barkada', 'crime', 'food', 'movies', 'music']
 
 interface Props {
   selected: string[]

@@ -95,19 +95,19 @@ One person acts silently while the rest of their team guesses out loud.
 3. The opponent taps **Correct** for a point, **Pass** to skip once per turn or **Foul** to deduct a point if the actor speaks or mouths words. Use **Undo last** for a mistaken tap.
 4. The teams alternate turns. Each team changes actors every round. The highest total wins after equal turns.
 
-Charades has 300 prompts across six packs. It shares five packs with Reverse Charades and adds 50 **Solo stunts** in place of **Team scenes**. The two games save their teams and options separately.
+Charades has 400 prompts across eight packs of 50. It shares seven packs with Reverse Charades and has **Solo stunts** in place of **Team scenes**. A new setup starts with **Embarrassing moments**, **Solo stunts** and **Silly situations**. **Family-safe**, Animals, Occupations and Sports are one tap away, and **After Dark** joins in when the 18+ switch is on. The two games save their teams and options separately.
 
 ## Reverse Charades
 
 One guesser watches their teammates act out prompts. The game takes its core rules from the [Reverse Charades rulebook](https://www.rulespal.com/reverse-charades/rulebook) and the [publisher’s overview](https://www.eagle-gryphon.com/products/reverse-charades-junior-edition). The prompts, interface and scoring controls are original to this site.
 
-1. Make two teams of 3–6 people. Enter names in guessing order and select at least one of six prompt packs. Choose 1–6 rounds and 30, 60 or 90 seconds per turn. Defaults are three rounds and 60 seconds.
+1. Make two teams of 3–6 people. Enter names in guessing order and select at least one prompt pack. Choose 1–6 rounds and 30, 60 or 90 seconds per turn. Defaults are three rounds and 60 seconds.
 2. Have someone on the opposing team hold the phone behind the guesser with the screen facing the actors. Tap **Start turn** when everyone is ready. Only the guesser talks. Actors can use props.
 3. Tap **Correct** to score one point, **Pass** to skip once per turn, or **Foul** to subtract a point for talking or mouthing words. Each action advances the prompt. **Undo last** reverses a mistaken tap, including a pass. Scores can go below zero.
 4. Pause to conceal the prompt, resume or end the turn early. Leaving the tab pauses the turn. When time expires the card disappears and a recap shows the score.
 5. Both teams get one turn per round. Guessers rotate independently, wrapping around smaller teams. Highest total wins after equal turns. Equal totals are a draw. **Play again** resets the match and shuffles a new deck.
 
-The six packs in [src/content/prompts/charades.ts](src/content/prompts/charades.ts) include 150 actions, scenes and silly situations plus 150 playable words for Animals, Occupations and Sports. Charades keeps its own copies of these words, so Imposter word-bank edits never change the Charades decks. The deck cycles only after every selected prompt has appeared. Both Charades games run on the shared two-team turn engine in [src/shared/engines/teamTurns.ts](src/shared/engines/teamTurns.ts).
+The eight packs in [src/content/prompts/charades.ts](src/content/prompts/charades.ts) include 150 embarrassing moments, team scenes and silly situations, 150 plain words for Animals, Occupations and Sports, 50 family-safe prompts and 50 prompts for adults. Charades keeps its own copies of these words, so Imposter word-bank edits never change the Charades decks. The deck cycles only after every selected prompt has appeared. Both Charades games run on the shared two-team turn engine in [src/shared/engines/teamTurns.ts](src/shared/engines/teamTurns.ts).
 
 ## Imposter
 
@@ -127,13 +127,15 @@ The six packs in [src/content/prompts/charades.ts](src/content/prompts/charades.
 
 A forehead guessing game. The guesser holds the phone on their forehead in landscape while the group shouts clues. Tilt the phone down for **Correct** and up to **Pass**. The large tap zones on screen do the same on phones without motion sensors, or when motion access is declined. iPhones ask for motion permission when a turn starts.
 
-Play as two teams or free-for-all. Turns last 60 or 90 seconds after a 3-2-1 lead-in, and the recap lists every correct and passed card. Decks mix easy Imposter categories with packs made for acting out and Pinoy icons. Cards don't repeat across games until a pack runs out.
+Play as two teams or free-for-all. Turns last 60 or 90 seconds after a 3-2-1 lead-in, and the recap lists every correct and passed card. Decks mix easy Imposter categories with packs made for acting out and Pinoy icons. **Family-safe Actions** swaps in clean cards to act out. Cards don't repeat across games until a pack runs out.
 
 ## Word Bomb
 
-A hot-potato word game. A prompt appears ("Something sold in a sari-sari store"). Say a valid answer out loud, tap **Pass** and hand the phone on before the hidden fuse runs out. The fuse lasts 15–45 seconds, ticking faster as it burns. Whoever holds the phone at the boom gets a strike; **Wrong holder?** moves it. Players with all their strikes are out, and the last one standing wins.
+A hot-potato word game. A prompt appears ("Something you'd hide from your mom"). Say a valid answer out loud, tap **Pass** and hand the phone on before the hidden fuse runs out. The fuse lasts 15–45 seconds, ticking faster as it burns. Whoever holds the phone at the boom gets a strike; **Wrong holder?** moves it. Players with all their strikes are out, and the last one standing wins.
 
-**Quick Three** mode: each player gets a prompt like "Name 3 Jollibee menu items" and five seconds. The group taps **Got it** or **Missed**. First to the target score wins, or play a set number of rounds.
+**Quick Three** mode: each player gets a prompt like "Name 3 places to hide a body" and five seconds. The group taps **Got it** or **Missed**. First to the target score wins, or play a set number of rounds.
+
+Both modes have a **Family-safe** pack, off until you pick it.
 
 ## Beat Say
 
@@ -145,11 +147,13 @@ Two players count down and say a word at the same moment. If the words differ, b
 
 ## On the Scale
 
-Each card is a scale with two ends, like Cold ↔ Hot. The clue-giver privately sees where a hidden target sits on the dial and says one clue. Their team drags the needle to the spot, and the other team can call left or right for a bonus point. A bullseye scores 4, then 3, then 2. Play as two teams racing to a score or a set number of rounds, or co-op over 7 cards.
+Each card is a scale with two ends, like Petty crime ↔ Life sentence. The clue-giver privately sees where a hidden target sits on the dial and says one clue. Their team drags the needle to the spot, and the other team can call left or right for a bonus point. A bullseye scores 4, then 3, then 2. Play as two teams racing to a score or a set number of rounds, or co-op over 7 cards.
 
 ## Most Likely To
 
-A card reads "Who's most likely to… cry at a teleserye finale?". In **Point** mode everyone points at once after a countdown and you tap who got the most fingers. In **Phone vote** mode everyone votes in private and the results appear as a bar chart. After 10, 15 or 20 prompts (or whenever an endless game ends), each player gets a title from the prompt they won most. Play with 3–12 people.
+A card reads "Who's most likely to… laugh at a funeral and blame it on grief?". In **Point** mode everyone points at once after a countdown and you tap who got the most fingers. In **Phone vote** mode everyone votes in private and the results appear as a bar chart. After 10, 15 or 20 prompts (or whenever an endless game ends), each player gets a title from the prompt they won most. Play with 3–12 people.
+
+The Barkada, Pinoy life and Work & Org packs swear and joke about crime, death and bad exes. For kids and lolas, pick only **Family-safe**. Sexual prompts stay in **After Dark**, behind the 18+ switch.
 
 ## Character Draft
 

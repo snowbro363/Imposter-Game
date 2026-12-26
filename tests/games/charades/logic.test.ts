@@ -1,6 +1,7 @@
 import { test } from 'vitest'
 import assert from 'node:assert/strict'
-import { charadesReducer as reduce, classicSettings, initialSettings, makeDeck, newMatch, settingsError, turnInfo, type Match } from '../../../src/games/charades/logic'
+import { promptPacks } from '../../../src/content/prompts/charades'
+import { activePacks, charadesReducer as reduce, classicSettings, initialSettings, makeDeck, newMatch, settingsError, turnInfo, type Match } from '../../../src/games/charades/logic'
 
 const deck = ['One', 'Two', 'Three', 'Four']
 function start(rounds = 3) {
@@ -18,10 +19,11 @@ test('classic charades accepts pairs and deals solo stunts instead of team scene
   assert.ok(settingsError({ ...initialSettings, teams: [a, b] }))
   assert.ok(settingsError({ ...classicSettings, packs: ['scenes'] }))
   assert.ok(settingsError({ ...initialSettings, packs: ['solo'] }))
-  const all = makeDeck(classicSettings)
-  assert.equal(new Set(all).size, 300)
-  assert.ok(all.includes('Juggling oranges'))
-  assert.ok(!all.includes('A relay race'))
+  const all = makeDeck({ ...classicSettings, packs: promptPacks.classic.map(p => p.id) }, true)
+  assert.equal(all.length, 400)
+  assert.equal(new Set(all).size, 400)
+  assert.ok(all.includes('Digging a grave'))
+  assert.ok(!all.includes('A cult ritual'))
 })
 
 test('classic charades rotates the actor through both teams and scores a full match', () => {
@@ -44,12 +46,22 @@ test('reverse charades validates teams, packs and timings', () => {
   assert.ok(settingsError({ ...initialSettings, seconds: 0 }))
   assert.ok(settingsError({ ...initialSettings, rounds: -1 }))
   assert.ok(settingsError({ ...initialSettings, packs: [] }))
-  const all = makeDeck(initialSettings)
+  const all = makeDeck({ ...initialSettings, packs: promptPacks.reverse.map(p => p.id) }, true)
   assert.equal(new Set(all).size, all.length)
-  assert.ok(all.length >= 300)
-  const actions = makeDeck({ ...initialSettings, packs: ['actions'] })
+  assert.ok(all.length >= 400)
+  const actions = makeDeck({ ...initialSettings, packs: ['actions'] }, false)
   assert.equal(actions.length, 50)
-  assert.ok(actions.includes('Packing a suitcase'))
+  assert.ok(actions.includes('Stepping on a Lego'))
+})
+
+test('new setups start with the funny packs, and the 18+ pack joins only once the gate is on', () => {
+  assert.deepEqual(activePacks(initialSettings, false).map(p => p.id), ['actions', 'scenes', 'silly'])
+  assert.deepEqual(activePacks(classicSettings, false).map(p => p.id), ['actions', 'solo', 'silly'])
+  assert.deepEqual(activePacks(classicSettings, true).map(p => p.id), ['actions', 'solo', 'silly', 'after-dark'])
+  const adult = new Set(promptPacks.classic.find(p => p.id === 'after-dark')!.prompts)
+  const everything = { ...classicSettings, packs: promptPacks.classic.map(p => p.id) }
+  assert.ok(!makeDeck(everything, false).some(prompt => adult.has(prompt)))
+  assert.deepEqual(makeDeck({ ...classicSettings, packs: ['after-dark'] }, false), [])
 })
 
 test('reverse charades limits passes, allows undo, scores fouls and locks a closed turn', () => {

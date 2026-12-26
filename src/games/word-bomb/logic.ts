@@ -1,5 +1,5 @@
 import { promptPacks, type WordBombMode } from '../../content/prompts/word-bomb'
-import type { PromptPack } from '../../content/schema'
+import { defaultPacks, type PromptPack } from '../../content/schema'
 import { between, randomInt, type Random } from '../../shared/lib/rng'
 
 /**
@@ -86,8 +86,8 @@ export const initialSettings: Settings = {
   goal: 'points',
   target: 5,
   packs: {
-    bomb: promptPacks.bomb.filter(p => p.audience !== 'adult').map(p => p.id),
-    quick: promptPacks.quick.filter(p => p.audience !== 'adult').map(p => p.id),
+    bomb: defaultPacks(promptPacks.bomb),
+    quick: defaultPacks(promptPacks.quick),
   },
 }
 

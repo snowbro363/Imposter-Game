@@ -221,9 +221,10 @@ describe('word chain recap', () => {
 })
 
 describe('settings and starter packs', () => {
-  test('defaults are valid and skip 18+ packs', () => {
+  test('defaults are valid and play 18+ packs only once the gate is on', () => {
     expect(settingsError(initialSettings)).toBe('')
-    expect(activePacks(initialSettings, true).every(p => p.audience !== 'adult')).toBe(true)
+    expect(activePacks(initialSettings, false).some(p => p.audience === 'adult')).toBe(false)
+    expect(activePacks(initialSettings, true).some(p => p.audience === 'adult')).toBe(true)
   })
 
   test('player count and names are checked', () => {

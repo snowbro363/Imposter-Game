@@ -19,7 +19,7 @@ export function AdultToggle({ label = '18+ content' }: { label?: string }) {
       </div>
     </div>
     {confirming && <Modal title="Show 18+ content?" close={() => setConfirming(false)}>
-      <p>Adult decks have suggestive party humor about dating, nightlife and drinking. Turn this on only if everyone playing is 18 or older and okay with it. It applies to every game on this device until you turn it off.</p>
+      <p>Adult decks have explicit jokes about sex, dating and drinking. Turn this on only if everyone playing is 18 or older and okay with it. It applies to every game on this device until you turn it off.</p>
       <Button className="primary" onClick={() => {
         update({ adultContent: true })
         setConfirming(false)

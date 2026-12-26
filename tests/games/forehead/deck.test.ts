@@ -8,7 +8,8 @@ import { seeded } from '../../../src/shared/lib/rng'
 
 describe('content', () => {
   test('each Forehead Guess pack has 60+ unique cards', () => {
-    expect(foreheadPacks.map(p => p.name)).toEqual(['Pinoy Celebrities & Icons', 'Actions to Act Out', 'Famous Characters'])
+    expect(foreheadPacks.map(p => p.name)).toEqual(['Pinoy Celebrities & Icons', 'Actions to Act Out', 'Famous Characters',
+      'Family-safe Actions', 'After Dark'])
     for (const pack of foreheadPacks) {
       expect(pack.prompts.length).toBeGreaterThanOrEqual(60)
       expect(new Set(pack.prompts.map(p => p.toLowerCase())).size).toBe(pack.prompts.length)
@@ -20,7 +21,8 @@ describe('content', () => {
     const packs = deckPacks(false)
     const movies = categories.find(c => c.id === 'movies')!
     expect(packs.find(p => p.id === 'movies')!.cards).toEqual(movies.words.filter(w => w.level <= 2).map(w => w.word))
-    const adult = categories.filter(c => c.audience === 'adult').map(c => c.id)
+    const adult = [...categories, ...foreheadPacks].filter(c => c.audience === 'adult').map(c => c.id)
+    expect(adult).toContain('forehead-after-dark')
     expect(packs.some(p => adult.includes(p.id))).toBe(false)
     expect(new Set(deckPacks(true).map(p => p.id)).size).toBe(deckPacks(true).length)
   })

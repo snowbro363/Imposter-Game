@@ -2,9 +2,12 @@ import type { Category, CategoryGroup } from '../schema'
 import { animals } from './animals'
 import { anime } from './anime'
 import { awkward } from './awkward'
+import { barkada } from './barkada'
+import { bedroom } from './bedroom'
 import { boardgames } from './boardgames'
 import { brands } from './brands'
 import { countries } from './countries'
+import { crime } from './crime'
 import { dating } from './dating'
 import { fantasy } from './fantasy'
 import { fashion } from './fashion'
@@ -44,11 +47,11 @@ import { y2k } from './y2k'
 // Categories with audience 'adult' belong in the "After Dark" group only.
 export const categoryGroups: CategoryGroup[] = [
   { name: "Everyday life", categories: [brands, objects, fashion, fastfood, food, holidays, jobs, school] },
-  { name: "Pinoy favorites", categories: [kakanin, opm, pasko, phplaces, pinoyslang, pinoy, teleserye] },
+  { name: "Pinoy favorites", categories: [barkada, kakanin, opm, pasko, phplaces, pinoyslang, pinoy, teleserye] },
   { name: "Around the world", categories: [animals, countries, places, nature, science, sports, travel] },
-  { name: "Entertainment", categories: [anime, boardgames, fantasy, kpop, movies, music, heroes, tv, games] },
+  { name: "Entertainment", categories: [anime, boardgames, crime, fantasy, kpop, movies, music, heroes, tv, games] },
   { name: "Internet & nostalgia", categories: [slang, memes, social, viral, y2k] },
-  { name: "After Dark", categories: [awkward, dating, inuman] },
+  { name: "After Dark", categories: [awkward, dating, bedroom, inuman] },
 ]
 
 export const categories: Category[] = categoryGroups.flatMap(group => group.categories)

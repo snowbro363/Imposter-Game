@@ -17,9 +17,11 @@ const startBomb = (settings = bombSettings, first = 0) =>
 const light: Action = { type: 'light', fuse: 20000 }
 
 describe('settings', () => {
-  test('defaults are valid and skip 18+ packs', () => {
+  test('defaults are valid, play 18+ packs only once the gate is on and leave family-safe packs off', () => {
     expect(settingsError(initialSettings)).toBe('')
-    expect(activePacks(initialSettings, true).every(p => p.audience !== 'adult')).toBe(true)
+    expect(activePacks(initialSettings, false).some(p => p.audience === 'adult')).toBe(false)
+    expect(activePacks(initialSettings, true).some(p => p.audience === 'adult')).toBe(true)
+    expect(activePacks(initialSettings, true).some(p => p.offByDefault)).toBe(false)
   })
 
   test('player count, names and strikes are checked', () => {
@@ -206,9 +208,9 @@ describe('fuse', () => {
 })
 
 describe('prompts', () => {
-  test('content has about 250 unique prompts with 18+ packs marked', () => {
+  test('content has about 400 unique prompts with 18+ packs marked', () => {
     const total = wordBombPacks.reduce((n, p) => n + p.prompts.length, 0)
-    expect(total).toBeGreaterThanOrEqual(240)
+    expect(total).toBeGreaterThanOrEqual(400)
     for (const pack of wordBombPacks) expect(new Set(pack.prompts).size).toBe(pack.prompts.length)
     expect(new Set(wordBombPacks.map(p => p.id)).size).toBe(wordBombPacks.length)
     expect(wordBombPacks.filter(p => p.audience === 'adult').length).toBeGreaterThan(0)

@@ -1,4 +1,5 @@
 import { foreheadPacks } from '../../content/prompts/forehead'
+import { defaultPacks } from '../../content/schema'
 import { createTurnEngine, type Team, type TurnMatch, type TurnPhase, type TurnSettings } from '../../shared/engines/teamTurns'
 
 export type { Team }
@@ -28,7 +29,7 @@ export const initialSettings: ForeheadSettings = {
   players: ['Player 1', 'Player 2', 'Player 3', 'Player 4'],
   rounds: 2,
   seconds: 60,
-  packs: foreheadPacks.map(pack => pack.id),
+  packs: defaultPacks(foreheadPacks),
 }
 
 const validName = (name: unknown) => typeof name === 'string' && !!name.trim() && name.length <= 24

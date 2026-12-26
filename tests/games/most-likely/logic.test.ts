@@ -18,9 +18,11 @@ const voteRound = (match: Match, targets: number[]) => play(match, { type: 'go' 
   ...targets.flatMap((target): Action[] => [{ type: 'ready' }, { type: 'vote', target }]), { type: 'reveal' })
 
 describe('settings', () => {
-  test('defaults are valid and skip the 18+ pack', () => {
+  test('defaults are valid, play the 18+ pack only once the gate is on and leave Family-safe off', () => {
     expect(settingsError(initialSettings)).toBe('')
-    expect(activePacks(initialSettings, true).every(p => p.audience !== 'adult')).toBe(true)
+    expect(activePacks(initialSettings, false).some(p => p.audience === 'adult')).toBe(false)
+    expect(activePacks(initialSettings, true).some(p => p.audience === 'adult')).toBe(true)
+    expect(activePacks(initialSettings, true).some(p => p.offByDefault)).toBe(false)
   })
 
   test('players, rounds and mode are checked', () => {

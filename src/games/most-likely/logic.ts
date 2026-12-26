@@ -1,5 +1,5 @@
 import { mostLikelyPacks } from '../../content/prompts/most-likely'
-import type { PromptPack } from '../../content/schema'
+import { defaultPacks, type PromptPack } from '../../content/schema'
 
 /**
  * Most Likely To rules. The reducer is pure: prompts are drawn by the caller and sent in
@@ -84,7 +84,7 @@ export const initialSettings: Settings = {
   mode: 'point',
   rounds: 10,
   selfVote: false,
-  packs: mostLikelyPacks.filter(p => p.audience !== 'adult').map(p => p.id),
+  packs: defaultPacks(mostLikelyPacks),
 }
 
 const validName = (name: unknown) => typeof name === 'string' && name.trim() !== '' && name.length <= 24

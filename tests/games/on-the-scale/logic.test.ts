@@ -238,7 +238,9 @@ describe('content and packs', () => {
     expect(activePacks(withAdult, false).map(p => p.id)).not.toContain('after-dark')
     expect(activePacks(withAdult, true).map(p => p.id)).toContain('after-dark')
     expect(activePacks({ ...teams, packs: ['after-dark'] }, false)).toEqual([])
-    expect(initialSettings.packs).not.toContain('after-dark')
+    // A new setup includes it, so turning the gate on is enough to play it.
+    expect(activePacks(initialSettings, false).map(p => p.id)).not.toContain('after-dark')
+    expect(activePacks(initialSettings, true).map(p => p.id)).toContain('after-dark')
   })
 
   test('draws never repeat a card until its pack runs out', () => {
